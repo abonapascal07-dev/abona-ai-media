@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ABONA AI MEDIA creates premium AI-powered video advertisements for global brands and e-commerce businesses.">
+<title>ABONA AI MEDIA | Ads That Move Brands</title>
+<style>
+:root {
+  --bg:#080b14;
+  --panel:#111827;
+  --gold:#e8b85c;
+  --white:#f8fafc;
+  --muted:#a5adbd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,11,20,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #ffffff15;
+}
+nav{
+  max-width:1150px;margin:auto;padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:25px;align-items:center;font-size:14px}
+.navlinks a:hover{color:var(--gold)}
+.btn{
+  display:inline-block;padding:13px 23px;border-radius:7px;
+  background:var(--gold);color:#111;font-weight:800;
+  transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #e8b85c44}
+.hero{
+  min-height:650px;display:flex;align-items:center;
+  padding:90px 22px;
+  background:
+  radial-gradient(ellipse at 80% 40%,#8b5cf633,transparent 38%),
+  radial-gradient(ellipse at 20% 80%,#e8b85c16,transparent 40%);
+}
+.hero-inner{max-width:1150px;margin:auto;width:100%}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(43px,7vw,78px);line-height:1.06;max-width:800px;margin:22px 0}
+h1 span{color:var(--gold)}
+.hero p{max-width:590px;color:var(--muted);font-size:18px;margin-bottom:30px}
+.actions{display:flex;gap:15px;flex-wrap:wrap}
+.btn-outline{
+  border:1px solid #ffffff45;padding:12px 22px;border-radius:7px;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.trust{margin-top:65px;color:#8992a4;font-size:12px;letter-spacing:2px}
+section{padding:90px 22px}
+.container{max-width:1150px;margin:auto}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head h2{font-size:clamp(30px,4vw,45px);margin:10px 0}
+.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.panel{
+  background:var(--panel);border:1px solid #ffffff12;
+  padding:30px;border-radius:13px;transition:.3s;
+}
+.panel:hover{transform:translateY(-7px);border-color:#e8b85c66}
+.icon{font-size:30px;margin-bottom:18px}
+.panel h3{margin-bottom:10px}
+.panel p{color:var(--muted);font-size:14px}
+.workflow{background:#0d1220}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.number{color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:2px}
+.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.price-card{
+  background:var(--panel);padding:27px 21px;border-radius:13px;
+  border:1px solid #ffffff18;
+}
+.price-card.featured{border:1px solid var(--gold);transform:scale(1.03)}
+.price-card h3{font-size:19px}
+.price{font-size:37px;font-weight:900;margin:16px 0}
+.price small{font-size:13px;color:var(--muted)}
+.price-card ul{list-style:none;color:var(--muted);font-size:13px;margin:20px 0}
+.price-card li{margin:10px 0}
+.price-card li:before{content:"✓ ";color:var(--gold)}
+.price-card .btn{width:100%;text-align:center;font-size:13px}
+.note{color:var(--muted);font-size:12px;text-align:center;margin-top:25px}
+.cta{
+  text-align:center;
+  background:radial-gradient(ellipse at center,#72501e55,transparent 65%);
+}
+.cta h2{font-size:clamp(32px,5vw,52px);margin:15px 0}
+.cta p{color:var(--muted);margin-bottom:25px}
+footer{border-top:1px solid #ffffff15;padding:30px 22px;color:var(--muted);font-size:13px}
+.footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer strong{color:var(--white)}
+.reveal{animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+ .grid,.steps{grid-template-columns:1fr}
+ .pricing{grid-template-columns:repeat(2,1fr)}
+ .navlinks a:not(.btn){display:none}
+ .hero{min-height:580px}
+}
+@media(max-width:480px){
+ .pricing{grid-template-columns:1fr}
+ .price-card.featured{transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+  <a class="logo" href="#">ABONA<span> AI</span> MEDIA</a>
+  <div class="navlinks">
+    <a href="#services">Services</a>
+    <a href="#process">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a class="btn" href="#contact">Get Started</a>
+  </div>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-inner reveal">
+  <div class="eyebrow">The Future of Video Advertising</div>
+  <h1>Make Your Brand <span>Impossible</span> to Ignore.</h1>
+  <p>Premium AI-powered video advertisements designed to capture attention, showcase your products and help your business grow.</p>
+  <div class="actions">
+    <a class="btn" href="#pricing">Explore Our Plans →</a>
+    <a class="btn-outline" href="#services">Discover Our Services</a>
+  </div>
+  <div class="trust">CREATIVE THINKING · AI TECHNOLOGY · GLOBAL AMBITION</div>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+  <div class="section-head">
+    <div class="eyebrow">What We Create</div>
+    <h2>Advertising Built for Attention</h2>
+    <p>Creative video content for brands ready to stand out.</p>
+  </div>
+  <div class="grid">
+    <article class="panel">
+      <div class="icon">🎬</div>
+      <h3>AI Video Ads</h3>
+      <p>Engaging promotional videos created to introduce your products and capture attention.</p>
+    </article>
+    <article class="panel">
+      <div class="icon">🛍️</div>
+      <h3>Product Advertising</h3>
+      <p>Turn product images and ideas into compelling visual stories for your store.</p>
+    </article>
+    <article class="panel">
+      <div class="icon">🚀</div>
+      <h3>Social Media Content</h3>
+      <p>Short-form creative content for TikTok, Instagram, YouTube and other platforms.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="workflow" id="process">
+<div class="container">
+  <div class="section-head">
+    <div class="eyebrow">Simple Process</div>
+    <h2>From Idea to Video</h2>
+    <p>A straightforward creative process built around your brand.</p>
+  </div>
+  <div class="steps">
+    <article class="panel">
+      <div class="number">STEP 01</div>
+      <h3>Tell Us Your Vision</h3>
+      <p>Share your product, brand and advertising goals with our team.</p>
+    </article>
+    <article class="panel">
+      <div class="number">STEP 02</div>
+      <h3>We Create</h3>
+      <p>We develop your video concept and produce your AI-powered ad.</p>
+    </article>
+    <article class="panel">
+      <div class="number">STEP 03</div>
+      <h3>Review & Receive</h3>
+      <p>Review your video and request agreed revisions before delivery.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="container">
+  <div class="section-head">
+    <div class="eyebrow">Transparent Pricing</div>
+    <h2>Choose Your Creative Plan</h2>
+    <p>Flexible packages for businesses at every stage.</p>
+  </div>
+  <div class="pricing">
+    <article class="price-card">
+      <h3>Starter</h3>
+      <div class="price">$49</div>
+      <ul>
+        <li>1 AI video ad</li>
+        <li>Product-focused concept</li>
+        <li>One revision</li>
+        <li>Digital delivery</li>
+      </ul>
+      <a class="btn" href="#contact">Get Started</a>
+    </article>
+    <article class="price-card featured">
+      <h3>Growth</h3>
+      <div class="price">$199</div>
+      <ul>
+        <li>5 AI video ads</li>
+        <li>Creative concepts</li>
+        <li>One revision per video</li>
+        <li>Social media formats</li>
+      </ul>
+      <a class="btn" href="#contact">Choose Growth</a>
+    </article>
+    <article class="price-card">
+      <h3>Business</h3>
+      <div class="price">$599</div>
+      <ul>
+        <li>20 AI video ads</li>
+        <li>Product campaigns</li>
+        <li>Creative variations</li>
+        <li>Priority coordination</li>
+      </ul>
+      <a class="btn" href="#contact">Choose Business</a>
+    </article>
+    <article class="price-card">
+      <h3>Premium</h3>
+      <div class="price">$999<small> / month</small></div>
+      <ul>
+        <li>Monthly video package</li>
+        <li>Campaign planning</li>
+        <li>Creative variations</li>
+        <li>Dedicated coordination</li>
+      </ul>
+      <a class="btn" href="#contact">Contact Us</a>
+    </article>
+  </div>
+  <p class="note">Final deliverables, turnaround times and monthly video quantities are confirmed before payment.</p>
+</div>
+</section>
+
+<section class="cta" id="contact">
+<div class="container">
+  <div class="eyebrow">Let's Create Something Great</div>
+  <h2>Your Next Great Ad Starts Here.</h2>
+  <p>Tell us about your brand and the video you want to create.</p>
+  <a class="btn" href="mailto:YOUR_EMAIL_HERE?subject=ABONA%20AI%20MEDIA%20Project%20Inquiry">Start Your Project →</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="footer-inner">
+  <div><strong>ABONA AI MEDIA</strong> — AI-powered video advertising.</div>
+  <div>© 2026 ABONA AI MEDIA. All rights reserved.</div>
+</div>
+</footer>
+</body>
+</html>
