@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -256,7 +255,7 @@ footer strong{color:var(--white)}
   <div class="eyebrow">Let's Create Something Great</div>
   <h2>Your Next Great Ad Starts Here.</h2>
   <p>Tell us about your brand and the video you want to create.</p>
-  <a class="btn" href="mailto:YOUR_EMAIL_HERE?subject=ABONA%20AI%20MEDIA%20Project%20Inquiry">Start Your Project →</a>
+  <a class="btn" href="mailto:abonapascal07@gmail.com?subject=ABONA%20AI%20MEDIA%20Project%20Inquiry">Start Your Project →</a>
 </div>
 </section>
 </main>
