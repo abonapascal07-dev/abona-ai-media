@@ -6,21 +6,59 @@
 <style>
 :root{--bg:#080b12;--panel:#111722;--panel2:#151e2b;--line:#263244;--gold:#d8ad58;--muted:#9aa7b8;--white:#f5f7fb;--green:#65d6a1}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,Arial,sans-serif}
-button,a{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+button,a{font:inherit}button{cursor:pointer}
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 80% 15%,#352b1b 0,transparent 30%),var(--bg)}
+.auth-card{width:100%;max-width:460px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 25px 80px #0008}
+.auth-brand{font-weight:850;letter-spacing:2px;font-size:23px}.auth-brand span{color:var(--gold)}
+.auth-kicker{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:24px}
+.auth-card h1{font-size:27px;margin:7px 0}.auth-copy{color:var(--muted);margin:0 0 22px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.auth-tabs button{background:#0b111a;color:#c8d1dc;border:1px solid var(--line);padding:10px;border-radius:9px}
+.auth-tabs button.active{background:#2a2419;color:var(--gold);border-color:#8c713e}
+.auth-field{display:block;width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none;margin:8px 0 13px}
+.auth-field:focus{border-color:var(--gold)}.auth-label{font-size:12px;color:#c4ceda}
+.auth-submit{width:100%;background:var(--gold);color:#141414;border:0;border-radius:9px;padding:13px;font-weight:800;margin-top:5px}
+.auth-message{font-size:13px;min-height:20px;margin-top:13px;color:var(--muted)}
+.auth-foot{font-size:11px;color:#8491a2;margin-top:18px}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
 aside{background:#0c111a;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:25px}
 .brand{font-weight:800;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}.subbrand{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:-23px}
 .nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:#b7c2d0;text-align:left;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#1b2635;color:white}.nav b{color:var(--gold);margin-right:10px}
 .plan{margin-top:auto;background:linear-gradient(145deg,#1b2635,#111722);border:1px solid var(--line);border-radius:15px;padding:15px}.plan small{color:var(--muted)}.plan strong{display:block;margin:6px 0}.progress{height:6px;background:#2a3544;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;width:35%;height:100%;background:var(--gold)}
-main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:28px;margin:4px 0}.user{border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:30px;color:#dbe3ed}
+main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:28px;margin:4px 0}.user{border:1px solid var(--line);background:var(--panel);padding:7px 9px 7px 13px;border-radius:30px;color:#dbe3ed;display:flex;align-items:center;gap:10px;max-width:55%}.user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.logout{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:20px;padding:6px 10px;font-size:12px;flex-shrink:0}
 .grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px}.hero{background:radial-gradient(circle at 85% 10%,#493a20 0,transparent 35%),linear-gradient(125deg,#182334,#111722);padding:27px}.hero h2{font-size:26px;line-height:1.2;margin:8px 0}.hero p{color:#c0cad6;max-width:620px}.gold{background:var(--gold);color:#141414;border:0;border-radius:9px;padding:12px 17px;font-weight:750}.secondary{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:9px;padding:11px 15px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.card h3{margin:0 0 5px;font-size:17px}.muted{color:var(--muted)}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
-.field{width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none}.field:focus{border-color:var(--gold)}textarea.field{min-height:110px;resize:vertical}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.tool{background:#0d141f;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:white}.tool strong{display:block;margin:6px 0 2px}.tool small{color:var(--muted)}.socials{display:grid;gap:9px;margin-top:13px}.social{display:flex;justify-content:space-between;align-items:center;background:#0d141f;border:1px solid var(--line);border-radius:11px;padding:12px}.social button{background:transparent;border:1px solid #47556a;color:white;border-radius:8px;padding:7px 11px}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.sample{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141f}.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#28384a,#73562e);display:grid;place-items:center;font-size:28px}.sample div:last-child{padding:11px}.sample small{color:var(--muted)}
+.field{width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none}.field:focus{border-color:var(--gold)}textarea.field{min-height:110px;resize:vertical}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.tool{background:#0d141f;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:white}.tool strong{display:block;margin:6px 0 2px}.tool small{color:var(--muted)}.socials{display:grid;gap:9px;margin-top:13px}.social{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d141f;border:1px solid var(--line);border-radius:11px;padding:12px}.social button{background:transparent;border:1px solid #47556a;color:white;border-radius:8px;padding:7px 11px}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.sample{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141f}.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#28384a,#73562e);display:grid;place-items:center;font-size:28px}.sample div:last-child{padding:11px}.sample small{color:var(--muted)}
 .section{margin-top:20px}.hidden{display:none}.note{font-size:12px;color:var(--muted);margin-top:12px}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:14px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.subbrand{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.plan{display:none}main{padding:20px 15px}.grid{grid-template-columns:1fr}.top h1{font-size:23px}.tools{grid-template-columns:1fr}.samples{grid-template-columns:1fr 1fr}}
-@media(max-width:430px){.statrow{grid-template-columns:1fr 1fr}.samples{grid-template-columns:1fr}.hero h2{font-size:23px}}
+@media(max-width:430px){.statrow{grid-template-columns:1fr 1fr}.samples{grid-template-columns:1fr}.hero h2{font-size:23px}.auth-card{padding:23px}.user{max-width:62%}}
 </style>
 </head>
 <body>
-<div class="app">
+
+<section class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">ABONA<span> AI</span> MEDIA</div>
+    <div class="auth-kicker">Your creative command center</div>
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="auth-copy" id="authCopy">Sign in to continue to your video advertising studio.</p>
+    <div class="auth-tabs">
+      <button type="button" id="signInTab" class="active">Sign in</button>
+      <button type="button" id="signUpTab">Create account</button>
+    </div>
+    <form id="authForm">
+      <label class="auth-label" for="authEmail">Email address</label>
+      <input class="auth-field" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="auth-label" for="authPassword">Password</label>
+      <input class="auth-field" id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
+      <button class="auth-submit" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <button type="button" id="forgotPassword" style="background:none;border:0;color:var(--gold);padding:12px 0 0">Forgot password?</button>
+    <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+    <div class="auth-foot">Your account is protected by Supabase Authentication. Never share your password with anyone.</div>
+  </div>
+</section>
+
+<div class="app" id="appShell" style="display:none">
 <aside>
   <div class="brand">ABONA<span> AI</span></div><div class="subbrand">MEDIA STUDIO</div>
   <nav class="nav">
@@ -31,27 +69,106 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     <button data-page="ai"><b>◈</b> AI workspace</button>
     <button data-page="billing"><b>◇</b> Plan & billing</button>
   </nav>
-  <div class="plan"><small>YOUR FREE TRIAL</small><strong>3 / 10 video credits used</strong><div class="progress"><i></i></div><small>Demo display only — connect billing and usage tracking.</small></div>
+  <div class="plan"><small>YOUR FREE TRIAL</small><strong>Demo credits — not yet tracked</strong><div class="progress"><i></i></div><small>Credit usage will be activated when the video-generation and billing systems are connected.</small></div>
 </aside>
 <main>
-  <div class="top"><div><div class="eyebrow">Your creative command center</div><h1 id="pageTitle">Welcome to your studio</h1></div><div class="user">● &nbsp; My account</div></div>
+  <div class="top"><div><div class="eyebrow">Your creative command center</div><h1 id="pageTitle">Welcome to your studio</h1></div><div class="user">● <span id="accountEmail">My account</span><button class="logout" id="logoutBtn" type="button">Log out</button></div></div>
   <section id="overview" class="page">
     <div class="card hero"><div class="eyebrow">AI-powered video advertising</div><h2>Turn your product into a<br>high-converting video ad.</h2><p>Describe your product, choose a creative direction, and prepare a video ad for TikTok, Instagram, Facebook and YouTube Shorts.</p><div class="actions"><button class="gold" onclick="showPage('create')">＋ Create a video ad</button><button class="secondary" onclick="showPage('library')">View my videos</button></div></div>
-    <div class="statrow"><div class="stat"><strong>7</strong><span>Demo credits remaining</span></div><div class="stat"><strong>3</strong><span>Videos created</span></div><div class="stat"><strong>0</strong><span>Published campaigns</span></div></div>
+    <div class="statrow"><div class="stat"><strong>—</strong><span>Credits remaining</span></div><div class="stat"><strong>0</strong><span>Videos created</span></div><div class="stat"><strong>0</strong><span>Published campaigns</span></div></div>
     <div class="grid">
       <div class="card"><h3>Start creating</h3><p class="muted">Tell ABONA what you want to promote.</p><textarea class="field" placeholder="Example: Create a 20-second energetic video ad for my skincare product. Target audience: women aged 20–35..."></textarea><div class="actions"><button class="gold" onclick="showPage('create')">Open video creator</button></div></div>
       <div class="card"><h3>Connect your channels</h3><p class="muted">Connect accounts securely to prepare publishing.</p><div class="socials"><div class="social">TikTok <button onclick="showPage('connections')">Connect</button></div><div class="social">Facebook <button onclick="showPage('connections')">Connect</button></div><div class="social">YouTube <button onclick="showPage('connections')">Connect</button></div></div></div>
     </div>
     <div class="section card"><h3>Ad inspiration</h3><p class="muted">Example creative categories. Replace these placeholders with real ABONA demo videos.</p><div class="samples"><div class="sample"><div class="thumb">▶</div><div><b>Beauty & skincare</b><br><small>Product showcase</small></div></div><div class="sample"><div class="thumb">▶</div><div><b>Fashion & lifestyle</b><br><small>Vertical social ad</small></div></div><div class="sample"><div class="thumb">▶</div><div><b>Electronics</b><br><small>Feature-led commercial</small></div></div></div></div>
   </section>
-  <section id="create" class="page hidden"><div class="card"><div class="eyebrow">Video creation</div><h2>What are we advertising?</h2><p class="muted">Describe your product and the video you want to create.</p><input class="field" placeholder="Product name"><div style="height:10px"></div><input class="field" placeholder="Product or store URL (optional)"><div style="height:10px"></div><textarea class="field" placeholder="Describe your idea, audience, offer, style and key message..."></textarea><div class="tools"><button class="tool"><strong>⚡ TikTok Ad</strong><small>Vertical 9:16 video</small></button><button class="tool"><strong>▶ YouTube Short</strong><small>Vertical 9:16 video</small></button><button class="tool"><strong>▣ Facebook / Instagram</strong><small>Social media creative</small></button></div><div class="actions"><button class="gold" onclick="alert('Connect the secure ABONA video-generation API to activate this action.')">Generate my video</button></div><p class="note">Generation is a visual prototype until the video API, user authentication and credit system are connected.</p></div></section>
-  <section id="library" class="page hidden"><div class="card"><h2>My videos</h2><p class="muted">Your generated videos and approved versions will appear here.</p><div class="samples"><div class="sample"><div class="thumb">＋</div><div><b>Your first video</b><br><small>No video generated yet</small></div></div></div></div></section>
+  <section id="create" class="page hidden"><div class="card"><div class="eyebrow">Video creation</div><h2>What are we advertising?</h2><p class="muted">Describe your product and the video you want to create.</p><input class="field" placeholder="Product name"><div style="height:10px"></div><input class="field" placeholder="Product or store URL (optional)"><div style="height:10px"></div><textarea class="field" placeholder="Describe your idea, audience, offer, style and key message..."></textarea><div class="tools"><button class="tool"><strong>⚡ TikTok Ad</strong><small>Vertical 9:16 video</small></button><button class="tool"><strong>▶ YouTube Short</strong><small>Vertical 9:16 video</small></button><button class="tool"><strong>▣ Facebook / Instagram</strong><small>Social media creative</small></button></div><div class="actions"><button class="gold" onclick="alert('The secure ABONA video-generation API is not connected yet.')">Generate my video</button></div><p class="note">Video generation is not active yet. The secure generation API must be connected first.</p></div></section>
+  <section id="library" class="page hidden"><div class="card"><h2>My videos</h2><p class="muted">Your generated videos and approved versions will appear here once video generation and storage are connected.</p><div class="samples"><div class="sample"><div class="thumb">＋</div><div><b>Your first video</b><br><small>No video generated yet</small></div></div></div></div></section>
   <section id="connections" class="page hidden"><div class="card"><h2>Connect social accounts</h2><p class="muted">Authorize ABONA through each platform's official sign-in and permission screen. Never enter your social password into ABONA.</p><div class="socials"><div class="social"><span><b>TikTok</b><br><small class="muted">Video publishing permissions subject to approval</small></span><button onclick="alert('TikTok OAuth must be configured on the ABONA server first.')">Connect TikTok</button></div><div class="social"><span><b>Facebook / Instagram</b><br><small class="muted">Meta permissions and app review may be required</small></span><button onclick="alert('Meta OAuth must be configured on the ABONA server first.')">Connect Meta</button></div><div class="social"><span><b>YouTube</b><br><small class="muted">Google OAuth and YouTube API permissions</small></span><button onclick="alert('Google OAuth must be configured on the ABONA server first.')">Connect YouTube</button></div></div></div></section>
-  <section id="ai" class="page hidden"><div class="card"><h2>Choose your AI workspace</h2><p class="muted">Use ABONA AI inside this platform, or open an external AI service separately.</p><div class="socials"><div class="social"><span><b>✦ ABONA AI</b><br><small class="muted">Stay inside your ABONA workspace</small></span><button class="gold" onclick="alert('Connect OpenAI or Anthropic API on the secure server to activate ABONA AI.')">Use ABONA AI</button></div><div class="social"><span><b>ChatGPT</b><br><small class="muted">Opens ChatGPT separately; ABONA data is not transferred automatically.</small></span><button onclick="window.open('https://chatgpt.com/','_blank','noopener')">Open ChatGPT ↗</button></div><div class="social"><span><b>Claude</b><br><small class="muted">Opens Claude separately; ABONA data is not transferred automatically.</small></span><button onclick="window.open('https://claude.ai/','_blank','noopener')">Open Claude ↗</button></div></div></div></section>
-  <section id="billing" class="page hidden"><div class="card"><h2>Your plan</h2><p class="muted">Free demo access and paid packages will be connected to the ABONA billing system.</p><div class="socials"><div class="social"><span><b>Starter — $49</b><br><small class="muted">Starter package</small></span><a href="https://flutterwave.com/pay/pllcjmuepgqh" target="_blank" rel="noopener"><button>View checkout</button></a></div><div class="social"><span><b>Growth — $199</b><br><small class="muted">Growth package</small></span><a href="https://flutterwave.com/pay/ia9wxercdnib" target="_blank" rel="noopener"><button>View checkout</button></a></div><div class="social"><span><b>Business — $599</b><br><small class="muted">Business package</small></span><a href="https://flutterwave.com/pay/avsmtygeqvpu" target="_blank" rel="noopener"><button>View checkout</button></a></div><div class="social"><span><b>Premium — $999</b><br><small class="muted">Premium package</small></span><a href="https://flutterwave.com/pay/rmsrej0pvqtc" target="_blank" rel="noopener"><button>View checkout</button></a></div></div><p class="note">Confirm package contents, billing frequency and checkout details before publishing these offers.</p></div></section>
+  <section id="ai" class="page hidden"><div class="card"><h2>Choose your AI workspace</h2><p class="muted">Use ABONA AI inside this platform, or open an external AI service separately.</p><div class="socials"><div class="social"><span><b>✦ ABONA AI</b><br><small class="muted">Stay inside your ABONA workspace</small></span><button class="gold" onclick="alert('Connect an AI API on the secure ABONA server to activate this feature.')">Use ABONA AI</button></div><div class="social"><span><b>ChatGPT</b><br><small class="muted">Opens ChatGPT separately; ABONA data is not transferred automatically.</small></span><button onclick="window.open('https://chatgpt.com/','_blank','noopener')">Open ChatGPT ↗</button></div><div class="social"><span><b>Claude</b><br><small class="muted">Opens Claude separately; ABONA data is not transferred automatically.</small></span><button onclick="window.open('https://claude.ai/','_blank','noopener')">Open Claude ↗</button></div></div></div></section>
+  <section id="billing" class="page hidden"><div class="card"><h2>Your plan</h2><p class="muted">Choose a package below. Payment confirmation and automatic plan activation are not connected yet.</p><div class="socials"><div class="social"><span><b>Starter — $49</b><br><small class="muted">Starter package</small></span><a href="https://flutterwave.com/pay/pllcjmuepgqh" target="_blank" rel="noopener"><button>View checkout</button></a></div><div class="social"><span><b>Growth — $199</b><br><small class="muted">Growth package</small></span><a href="https://flutterwave.com/pay/ia9wxercdnib" target="_blank" rel="noopener"><button>View checkout</button></a></div><div class="social"><span><b>Business — $599</b><br><small class="muted">Business package</small></span><a href="https://flutterwave.com/pay/avsmtygeqvpu" target="_blank" rel="noopener"><button>View checkout</button></a></div><div class="social"><span><b>Premium — $999</b><br><small class="muted">Premium package</small></span><a href="https://flutterwave.com/pay/rmsrej0pvqtc" target="_blank" rel="noopener"><button>View checkout</button></a></div></div><p class="note">Check the package contents, billing frequency and final checkout amount before paying.</p></div></section>
 </main></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));const titles={overview:'Welcome to your studio',create:'Create a video ad',library:'My videos',connections:'Social accounts',ai:'AI workspace',billing:'Plan & billing'};document.getElementById('pageTitle').textContent=titles[id]||'Studio';}
+/* Public browser key only. Never put a Supabase service_role/secret key in this file. */
+const SUPABASE_URL = 'https://khdazaxbazxmgbjfnolg.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_UsvCU3PMfIpzQ9ngDXmDlA_l0u8F2vh';
+
+const authScreen = document.getElementById('authScreen');
+const appShell = document.getElementById('appShell');
+const authForm = document.getElementById('authForm');
+const authMessage = document.getElementById('authMessage');
+const authTitle = document.getElementById('authTitle');
+const authCopy = document.getElementById('authCopy');
+const authSubmit = document.getElementById('authSubmit');
+const forgotPassword = document.getElementById('forgotPassword');
+let authMode = 'signin';
+let supabaseClient = null;
+
+function setAuthMessage(message, isError=false) {
+  authMessage.textContent = message;
+  authMessage.style.color = isError ? '#ff9292' : '#9aa7b8';
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  const signingUp = mode === 'signup';
+  document.getElementById('signInTab').classList.toggle('active', !signingUp);
+  document.getElementById('signUpTab').classList.toggle('active', signingUp);
+  authTitle.textContent = signingUp ? 'Create your account' : 'Welcome back';
+  authCopy.textContent = signingUp ? 'Create an account to access your ABONA video studio.' : 'Sign in to continue to your video advertising studio.';
+  authSubmit.textContent = signingUp ? 'Create account' : 'Sign in';
+  document.getElementById('authPassword').autocomplete = signingUp ? 'new-password' : 'current-password';
+  forgotPassword.style.display = signingUp ? 'none' : 'inline-block';
+  setAuthMessage('');
+}
+function showAuthenticatedApp(user) {
+  authScreen.style.display = 'none';
+  appShell.style.display = 'grid';
+  document.getElementById('accountEmail').textContent = user.email || 'My account';
+}
+function showAuthentication() {
+  appShell.style.display = 'none';
+  authScreen.style.display = 'flex';
+}
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+  const titles={overview:'Welcome to your studio',create:'Create a video ad',library:'My videos',connections:'Social accounts',ai:'AI workspace',billing:'Plan & billing'};
+  document.getElementById('pageTitle').textContent=titles[id]||'Studio';
+}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-</script>
-</body></html>
+document.getElementById('signInTab').addEventListener('click',()=>setAuthMode('signin'));
+document.getElementById('signUpTab').addEventListener('click',()=>setAuthMode('signup'));
+
+if (!window.supabase || !window.supabase.createClient) {
+  setAuthMessage('Could not load the authentication service. Check your internet connection and refresh.', true);
+} else {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  authForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const email = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value;
+    authSubmit.disabled = true;
+    authSubmit.style.opacity = '.65';
+    setAuthMessage(authMode === 'signup' ? 'Creating your account…' : 'Signing you in…');
+    try {
+      if (authMode === 'signup') {
+        const { data, error } = await supabaseClient.auth.signUp({ email, password });
+        if (error) throw error;
+        if (data.session) {
+          setAuthMessage('Account created. Opening your studio…');
+        } else {
+          setAuthMessage('Account created. Check your email for the confirmation link, then sign in here.');
+        }
+      } else {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        setAuthMessage('Signed in successfully.');
+      }
+    } catch (error) {
+      setAuthMessage(error.message || 'Authentication failed. Please try again.', true);
+    } finally {
+      authSubmi
