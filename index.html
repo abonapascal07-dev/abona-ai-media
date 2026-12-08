@@ -96,6 +96,53 @@
     .card p { color: var(--muted); font-size: 0.92rem; }
     .step-num { color: var(--gold); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; margin-bottom: 6px; }
 
+    /* FREE DEMO FORM */
+    .demo-section { background: rgba(234, 179, 8, 0.025); }
+    .demo-form {
+      max-width: 650px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .demo-form label {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 15px 0 7px;
+    }
+    .demo-form input,
+    .demo-form textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #08090d;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+    .demo-form input:focus,
+    .demo-form textarea:focus {
+      border-color: var(--gold);
+    }
+    .demo-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .demo-form .btn {
+      width: 100%;
+      margin-top: 20px;
+    }
+    .demo-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 14px;
+    }
+
     .pricing { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
     .price-card {
       background: var(--card); border: 1px solid var(--border);
@@ -126,6 +173,10 @@
       padding: 28px 0; color: var(--muted); font-size: 0.85rem;
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
     }
+    @media (max-width: 600px) {
+      .demo-form { padding: 20px; }
+      .hero { padding-top: 52px; }
+    }
   </style>
 </head>
 <body>
@@ -152,6 +203,46 @@
         <span>Global Ambition</span>
       </div>
     </div>
+
+    <!-- FREE VIDEO DEMO -->
+    <section id="free-demo" class="demo-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Try Our Creative Service</div>
+          <h2>Get Your Free AI Video Demo</h2>
+          <p>Tell us about your product and our team will review your request. No payment or credit card required.</p>
+        </div>
+
+        <form class="demo-form"
+              name="free-demo"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field">
+
+          <input type="hidden" name="form-name" value="free-demo" />
+
+          <p hidden>
+            <label>Do not fill this out: <input name="bot-field" /></label>
+          </p>
+
+          <label for="demo-name">Your Name</label>
+          <input id="demo-name" type="text" name="name" placeholder="Your full name" required />
+
+          <label for="demo-email">Email Address</label>
+          <input id="demo-email" type="email" name="email" placeholder="you@example.com" required />
+
+          <label for="demo-product">Product or Store Website</label>
+          <input id="demo-product" type="url" name="product-url" placeholder="https://yourstore.com" required />
+
+          <label for="demo-description">Tell Us About Your Product</label>
+          <textarea id="demo-description" name="description" placeholder="Describe your product and the type of video you would like..." required></textarea>
+
+          <button type="submit" class="btn">Request My Free Demo →</button>
+
+          <p class="demo-note">One free demo request per business. No payment details required.</p>
+        </form>
+      </div>
+    </section>
 
     <section id="services">
       <div class="container">
