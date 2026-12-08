@@ -1,388 +1,57 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABONA AI MEDIA — AI Video Advertising Agency</title>
-  <style>
-    :root {
-      --bg: #08090d;
-      --bg-soft: #10131b;
-      --card: #131722;
-      --border: rgba(255, 255, 255, 0.08);
-      --gold: #eab308;
-      --gold-light: #facc15;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 80% 10%, rgba(139, 92, 246, 0.14), transparent 35%),
-                  radial-gradient(circle at 20% 25%, rgba(234, 179, 8, 0.08), transparent 35%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(8, 9, 13, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 70px;
-    }
-    .brand { font-weight: 800; letter-spacing: 0.06em; font-size: 1rem; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--gold); color: #090a0f;
-      font-weight: 700; font-size: 0.92rem;
-      padding: 12px 22px; border-radius: 10px;
-      border: none; cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .btn:hover { background: var(--gold-light); transform: translateY(-1px); }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
-
-    .hero { padding: 72px 0 56px; }
-    .eyebrow {
-      color: var(--gold); font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(2.3rem, 6vw, 4rem);
-      line-height: 1.08; font-weight: 800; letter-spacing: -0.02em;
-      max-width: 720px; margin-bottom: 20px;
-    }
-    h1 span { color: var(--gold); }
-    .lead {
-      color: var(--muted); font-size: 1.05rem; max-width: 600px; margin-bottom: 30px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 42px; }
-    .tags {
-      display: flex; flex-wrap: wrap; gap: 20px;
-      color: var(--muted); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-    }
-
-    section { padding: 64px 0; border-top: 1px solid var(--border); }
-    .section-head { text-align: center; max-width: 640px; margin: 0 auto 42px; }
-    .section-head h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); margin-bottom: 10px; }
-    .section-head p { color: var(--muted); font-size: 0.98rem; }
-
-    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 26px;
-    }
-    .icon-box {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; margin-bottom: 18px;
-    }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
-    .step-num { color: var(--gold); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; margin-bottom: 6px; }
-
-    /* FREE DEMO FORM */
-    .demo-section { background: rgba(234, 179, 8, 0.025); }
-    .demo-form {
-      max-width: 650px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid rgba(234, 179, 8, 0.3);
-      border-radius: 16px;
-      padding: 28px;
-    }
-    .demo-form label {
-      display: block;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin: 15px 0 7px;
-    }
-    .demo-form input,
-    .demo-form textarea {
-      width: 100%;
-      padding: 13px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #08090d;
-      color: var(--text);
-      font: inherit;
-      outline: none;
-    }
-    .demo-form input:focus,
-    .demo-form textarea:focus {
-      border-color: var(--gold);
-    }
-    .demo-form textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-    .demo-form .btn {
-      width: 100%;
-      margin-top: 20px;
-    }
-    .demo-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 14px;
-    }
-
-    .pricing { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .price-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 28px;
-      display: flex; flex-direction: column;
-    }
-    .price-card.featured { border-color: rgba(234, 179, 8, 0.65); }
-    .badge {
-      display: inline-block; align-self: flex-start;
-      background: rgba(234, 179, 8, 0.14); color: var(--gold);
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
-    }
-    .price { font-size: 2.2rem; font-weight: 800; margin: 10px 0 18px; }
-    .price small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
-    ul { list-style: none; margin-bottom: 24px; flex: 1; }
-    li { color: var(--muted); font-size: 0.92rem; padding: 6px 0; }
-    li::before { content: "✓ "; color: var(--gold); font-weight: 700; }
-    .price-card .btn { width: 100%; text-align: center; }
-    .note { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 24px; }
-
-    .cta { text-align: center; padding: 76px 0; }
-    .cta h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 12px; }
-    .cta p { color: var(--muted); max-width: 520px; margin: 0 auto 26px; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0; color: var(--muted); font-size: 0.85rem;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-    }
-    @media (max-width: 600px) {
-      .demo-form { padding: 20px; }
-      .hero { padding-top: 52px; }
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABONA AI MEDIA — Client Studio</title>
+<style>
+:root{--bg:#080b12;--panel:#111722;--panel2:#151e2b;--line:#263244;--gold:#d8ad58;--muted:#9aa7b8;--white:#f5f7fb;--green:#65d6a1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,Arial,sans-serif}
+button,a{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+aside{background:#0c111a;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:25px}
+.brand{font-weight:800;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}.subbrand{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:-23px}
+.nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:#b7c2d0;text-align:left;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#1b2635;color:white}.nav b{color:var(--gold);margin-right:10px}
+.plan{margin-top:auto;background:linear-gradient(145deg,#1b2635,#111722);border:1px solid var(--line);border-radius:15px;padding:15px}.plan small{color:var(--muted)}.plan strong{display:block;margin:6px 0}.progress{height:6px;background:#2a3544;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;width:35%;height:100%;background:var(--gold)}
+main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:28px;margin:4px 0}.user{border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:30px;color:#dbe3ed}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px}.hero{background:radial-gradient(circle at 85% 10%,#493a20 0,transparent 35%),linear-gradient(125deg,#182334,#111722);padding:27px}.hero h2{font-size:26px;line-height:1.2;margin:8px 0}.hero p{color:#c0cad6;max-width:620px}.gold{background:var(--gold);color:#141414;border:0;border-radius:9px;padding:12px 17px;font-weight:750}.secondary{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:9px;padding:11px 15px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.card h3{margin:0 0 5px;font-size:17px}.muted{color:var(--muted)}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
+.field{width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none}.field:focus{border-color:var(--gold)}textarea.field{min-height:110px;resize:vertical}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.tool{background:#0d141f;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:white}.tool strong{display:block;margin:6px 0 2px}.tool small{color:var(--muted)}.socials{display:grid;gap:9px;margin-top:13px}.social{display:flex;justify-content:space-between;align-items:center;background:#0d141f;border:1px solid var(--line);border-radius:11px;padding:12px}.social button{background:transparent;border:1px solid #47556a;color:white;border-radius:8px;padding:7px 11px}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.sample{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141f}.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#28384a,#73562e);display:grid;place-items:center;font-size:28px}.sample div:last-child{padding:11px}.sample small{color:var(--muted)}
+.section{margin-top:20px}.hidden{display:none}.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:14px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.subbrand{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.plan{display:none}main{padding:20px 15px}.grid{grid-template-columns:1fr}.top h1{font-size:23px}.tools{grid-template-columns:1fr}.samples{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.statrow{grid-template-columns:1fr 1fr}.samples{grid-template-columns:1fr}.hero h2{font-size:23px}}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">ABONA AI MEDIA</a>
-      <a href="#pricing" class="btn" style="padding: 9px 16px; font-size: 0.85rem;">Get Started</a>
+<div class="app">
+<aside>
+  <div class="brand">ABONA<span> AI</span></div><div class="subbrand">MEDIA STUDIO</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><b>⌂</b> Overview</button>
+    <button data-page="create"><b>✦</b> Create an ad</button>
+    <button data-page="library"><b>▣</b> My videos</button>
+    <button data-page="connections"><b>◎</b> Social accounts</button>
+    <button data-page="ai"><b>◈</b> AI workspace</button>
+    <button data-page="billing"><b>◇</b> Plan & billing</button>
+  </nav>
+  <div class="plan"><small>YOUR FREE TRIAL</small><strong>3 / 10 video credits used</strong><div class="progress"><i></i></div><small>Demo display only — connect billing and usage tracking.</small></div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">Your creative command center</div><h1 id="pageTitle">Welcome to your studio</h1></div><div class="user">● &nbsp; My account</div></div>
+  <section id="overview" class="page">
+    <div class="card hero"><div class="eyebrow">AI-powered video advertising</div><h2>Turn your product into a<br>high-converting video ad.</h2><p>Describe your product, choose a creative direction, and prepare a video ad for TikTok, Instagram, Facebook and YouTube Shorts.</p><div class="actions"><button class="gold" onclick="showPage('create')">＋ Create a video ad</button><button class="secondary" onclick="showPage('library')">View my videos</button></div></div>
+    <div class="statrow"><div class="stat"><strong>7</strong><span>Demo credits remaining</span></div><div class="stat"><strong>3</strong><span>Videos created</span></div><div class="stat"><strong>0</strong><span>Published campaigns</span></div></div>
+    <div class="grid">
+      <div class="card"><h3>Start creating</h3><p class="muted">Tell ABONA what you want to promote.</p><textarea class="field" placeholder="Example: Create a 20-second energetic video ad for my skincare product. Target audience: women aged 20–35..."></textarea><div class="actions"><button class="gold" onclick="showPage('create')">Open video creator</button></div></div>
+      <div class="card"><h3>Connect your channels</h3><p class="muted">Connect accounts securely to prepare publishing.</p><div class="socials"><div class="social">TikTok <button onclick="showPage('connections')">Connect</button></div><div class="social">Facebook <button onclick="showPage('connections')">Connect</button></div><div class="social">YouTube <button onclick="showPage('connections')">Connect</button></div></div></div>
     </div>
-  </header>
-
-  <main>
-    <div class="container hero">
-      <div class="eyebrow">The Future of Video Advertising</div>
-      <h1>Make Your Brand <span>Impossible to</span> Ignore.</h1>
-      <p class="lead">Premium AI-powered video advertisements designed to capture attention, showcase your products and help your business grow.</p>
-      <div class="hero-actions">
-        <a href="#pricing" class="btn">Explore Our Plans →</a>
-        <a href="#services" class="btn btn-outline">Discover Our Services</a>
-      </div>
-      <div class="tags">
-        <span>Creative Thinking</span>
-        <span>AI Technology</span>
-        <span>Global Ambition</span>
-      </div>
-    </div>
-
-    <!-- FREE VIDEO DEMO -->
-    <section id="free-demo" class="demo-section">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Try Our Creative Service</div>
-          <h2>Get Your Free AI Video Demo</h2>
-          <p>Tell us about your product and our team will review your request. No payment or credit card required.</p>
-        </div>
-
-        <form class="demo-form"
-              name="free-demo"
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field">
-
-          <input type="hidden" name="form-name" value="free-demo" />
-
-          <p hidden>
-            <label>Do not fill this out: <input name="bot-field" /></label>
-          </p>
-
-          <label for="demo-name">Your Name</label>
-          <input id="demo-name" type="text" name="name" placeholder="Your full name" required />
-
-          <label for="demo-email">Email Address</label>
-          <input id="demo-email" type="email" name="email" placeholder="you@example.com" required />
-
-          <label for="demo-product">Product or Store Website</label>
-          <input id="demo-product" type="url" name="product-url" placeholder="https://yourstore.com" required />
-
-          <label for="demo-description">Tell Us About Your Product</label>
-          <textarea id="demo-description" name="description" placeholder="Describe your product and the type of video you would like..." required></textarea>
-
-          <button type="submit" class="btn">Request My Free Demo →</button>
-
-          <p class="demo-note">One free demo request per business. No payment details required.</p>
-        </form>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">What We Create</div>
-          <h2>Advertising Built for Attention</h2>
-          <p>Creative video content for brands ready to stand out.</p>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <div class="icon-box">🎬</div>
-            <h3>AI Video Ads</h3>
-            <p>Engaging promotional videos created to introduce your products and capture attention.</p>
-          </div>
-          <div class="card">
-            <div class="icon-box">🛍️</div>
-            <h3>Product Advertising</h3>
-            <p>Turn product images and ideas into compelling visual stories for your store.</p>
-          </div>
-          <div class="card">
-            <div class="icon-box">🚀</div>
-            <h3>Social Media Content</h3>
-            <p>Short-form creative content for TikTok, Instagram, YouTube and other platforms.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="process">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Simple Process</div>
-          <h2>From Idea to Video</h2>
-          <p>A straightforward creative process built around your brand.</p>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <div class="step-num">STEP 01</div>
-            <h3>Tell Us Your Vision</h3>
-            <p>Share your product, brand and advertising goals with our team.</p>
-          </div>
-          <div class="card">
-            <div class="step-num">STEP 02</div>
-            <h3>We Create</h3>
-            <p>We develop your video concept and produce your AI-powered ad.</p>
-          </div>
-          <div class="card">
-            <div class="step-num">STEP 03</div>
-            <h3>Review &amp; Receive</h3>
-            <p>Review your video and request agreed revisions before delivery.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Transparent Pricing</div>
-          <h2>Choose Your Creative Plan</h2>
-          <p>Choose a package and pay securely through Flutterwave.</p>
-        </div>
-
-        <div class="pricing">
-          <article class="price-card">
-            <span class="badge">STARTER PACKAGE</span>
-            <h3>Starter</h3>
-            <div class="price">$49</div>
-            <ul>
-              <li>1 AI video ad</li>
-              <li>Product-focused concept</li>
-              <li>One revision</li>
-              <li>Digital delivery</li>
-            </ul>
-            <a class="btn" href="https://flutterwave.com/pay/pllcjmuepgqh" target="_blank" rel="noopener noreferrer">Buy Starter →</a>
-          </article>
-
-          <article class="price-card featured">
-            <span class="badge">POPULAR PACKAGE</span>
-            <h3>Growth</h3>
-            <div class="price">$199</div>
-            <ul>
-              <li>5 AI video ads</li>
-              <li>Creative concepts</li>
-              <li>One revision per video</li>
-              <li>Social media formats</li>
-            </ul>
-            <a class="btn" href="https://flutterwave.com/pay/ia9wxercdnib" target="_blank" rel="noopener noreferrer">Buy Growth →</a>
-          </article>
-
-          <article class="price-card">
-            <span class="badge">BUSINESS PACKAGE</span>
-            <h3>Business</h3>
-            <div class="price">$599</div>
-            <ul>
-              <li>20 AI video ads</li>
-              <li>Product campaigns</li>
-              <li>Creative variations</li>
-              <li>Priority coordination</li>
-            </ul>
-            <a class="btn" href="https://flutterwave.com/pay/avsmtygeqvpu" target="_blank" rel="noopener noreferrer">Buy Business →</a>
-          </article>
-
-          <article class="price-card">
-            <span class="badge">PREMIUM PACKAGE</span>
-            <h3>Premium</h3>
-            <div class="price">$999</div>
-            <ul>
-              <li>Monthly video package</li>
-              <li>Campaign planning</li>
-              <li>Creative variations</li>
-              <li>Dedicated coordination</li>
-            </ul>
-            <a class="btn" href="https://flutterwave.com/pay/rmsrej0pvqtc" target="_blank" rel="noopener noreferrer">Choose Premium →</a>
-          </article>
-        </div>
-
-        <p class="note">Secure payment processing by Flutterwave. Please check the amount and payment terms on the checkout page before paying.</p>
-      </div>
-    </section>
-
-    <section id="contact" class="cta">
-      <div class="container">
-        <div class="eyebrow">Let's Create Something Great</div>
-        <h2>Your Next Great Ad Starts Here.</h2>
-        <p>Have questions about a package or need a custom advertising solution? Reach out to our team.</p>
-        <a href="mailto:abonapascal07@gmail.com?subject=ABONA%20AI%20MEDIA%20-%20Project%20Inquiry" class="btn">Contact Us →</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container">
-    <span>© 2026 ABONA AI MEDIA. All rights reserved.</span>
-    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-      <a href="terms.html">Terms of Service</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="refund.html">Refund Policy</a>
-      <span>abonapascal07@gmail.com</span>
-    </div>
-  </footer>
-
-</body>
-</html>
+    <div class="section card"><h3>Ad inspiration</h3><p class="muted">Example creative categories. Replace these placeholders with real ABONA demo videos.</p><div class="samples"><div class="sample"><div class="thumb">▶</div><div><b>Beauty & skincare</b><br><small>Product showcase</small></div></div><div class="sample"><div class="thumb">▶</div><div><b>Fashion & lifestyle</b><br><small>Vertical social ad</small></div></div><div class="sample"><div class="thumb">▶</div><div><b>Electronics</b><br><small>Feature-led commercial</small></div></div></div></div>
+  </section>
+  <section id="create" class="page hidden"><div class="card"><div class="eyebrow">Video creation</div><h2>What are we advertising?</h2><p class="muted">Describe your product and the video you want to create.</p><input class="field" placeholder="Product name"><div style="height:10px"></div><input class="field" placeholder="Product or store URL (optional)"><div style="height:10px"></div><textarea class="field" placeholder="Describe your idea, audience, offer, style and key message..."></textarea><div class="tools"><button class="tool"><strong>⚡ TikTok Ad</strong><small>Vertical 9:16 video</small></button><button class="tool"><strong>▶ YouTube Short</strong><small>Vertical 9:16 video</small></button><button class="tool"><strong>▣ Facebook / Instagram</strong><small>Social media creative</small></button></div><div class="actions"><button class="gold" onclick="alert('Connect the secure ABONA video-generation API to activate this action.')">Generate my video</button></div><p class="note">Generation is a visual prototype until the video API, user authentication and credit system are connected.</p></div></section>
+  <section id="library" class="page hidden"><div class="card"><h2>My videos</h2><p class="muted">Your generated videos and approved versions will appear here.</p><div class="samples"><div class="sample"><div class="thumb">＋</div><div><b>Your first video</b><br><small>No video generated yet</small></div></div></div></div></section>
+  <section id="connections" class="page hidden"><div class="card"><h2>Connect social accounts</h2><p class="muted">Authorize ABONA through each platform's official sign-in and permission screen. Never enter your social password into ABONA.</p><div class="socials"><div class="social"><span><b>TikTok</b><br><small class="muted">Video publishing permissions subject to approval</small></span><button onclick="alert('TikTok OAuth must be configured on the ABONA server first.')">Connect TikTok</button></div><div class="social"><span><b>Facebook / Instagram</b><br><small class="muted">Meta permissions and app review may be required</small></span><button onclick="alert('Meta OAuth must be configured on the ABONA server first.')">Connect Meta</button></div><div class="social"><span><b>YouTube</b><br><small class="muted">Google OAuth and YouTube API permissions</small></span><button onclick="alert('Google OAuth must be configured on the ABONA server first.')">Connect YouTube</button></div></div></div></section>
+  <section id="ai" class="page hidden"><div class="card"><h2>Choose your AI workspace</h2><p class="muted">Use ABONA AI inside this platform, or open an external AI service separately.</p><div class="socials"><div class="social"><span><b>✦ ABONA AI</b><br><small class="muted">Stay inside your ABONA workspace</small></span><button class="gold" onclick="alert('Connect OpenAI or Anthropic API on the secure server to activate ABONA AI.')">Use ABONA AI</button></div><div class="social"><span><b>ChatGPT</b><br><small class="muted">Opens ChatGPT separately; ABONA data is not transferred automatically.</small></span><button onclick="window.open('https://chatgpt.com/','_blank','noopener')">Open ChatGPT ↗</button></div><div class="social"><span><b>Claude</b><br><small class="muted">Opens Claude separately; ABONA data is not transferred automatically.</small></span><button onclick="window.open('https://claude.ai/','_blank','noopener')">Open Claude ↗</button></div></div></div></section>
+  <section id="billing" class="page hidden"><div class="card"><h2>Your plan</h2><p class="muted">Free demo access and paid packages will be connected to the ABONA billing system.</p><div class="socials"><div class="social"><span><b>Starter — $49</b><br><small class="muted">Starter package</small></span><a href="https://flutterwave.com/pay/pllcjmuepgqh" target="_blank" rel="noopener"><button>View checkout</button></a></div><div class="social"><span><b>Growth — $199</b><br><small class="muted">Growth package</small></span><a href="https://flutterwave.com/pay/ia9wxercdnib" target="_blank" rel="noopener"><button>View checkout</button></a></div><div class="social"><span><b>Business — $599</b><br><small class="muted">Business package</small></span><a href="https://flutterwave.com/pay/avsmtygeqvpu" target="_blank" rel="noopener"><button>View checkout</button></a></div><div class="social"><span><b>Premium — $999</b><br><small class="muted">Premium package</small></span><a href="https://flutterwave.com/pay/rmsrej0pvqtc" target="_blank" rel="noopener"><button>View checkout</button></a></div></div><p class="note">Confirm package contents, billing frequency and checkout details before publishing these offers.</p></div></section>
+</main></div>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));const titles={overview:'Welcome to your studio',create:'Create a video ad',library:'My videos',connections:'Social accounts',ai:'AI workspace',billing:'Plan & billing'};document.getElementById('pageTitle').textContent=titles[id]||'Studio';}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+</script>
+</body></html>
