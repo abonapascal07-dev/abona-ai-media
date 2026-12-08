@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ABONA AI MEDIA — AI Video Advertising Agency</title>
-  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
   <style>
     :root {
       --bg: #08090d;
@@ -114,7 +114,7 @@
     ul { list-style: none; margin-bottom: 24px; flex: 1; }
     li { color: var(--muted); font-size: 0.92rem; padding: 6px 0; }
     li::before { content: "✓ "; color: var(--gold); font-weight: 700; }
-    .price-card .btn { width: 100%; }
+    .price-card .btn { width: 100%; text-align: center; }
     .note { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 24px; }
 
     .cta { text-align: center; padding: 76px 0; }
@@ -212,62 +212,64 @@
         <div class="section-head">
           <div class="eyebrow">Transparent Pricing</div>
           <h2>Choose Your Creative Plan</h2>
-          <p>Start with a 3-day free trial. Cancel anytime before the trial ends.</p>
+          <p>Choose a package and pay securely through Flutterwave.</p>
         </div>
+
         <div class="pricing">
           <article class="price-card">
-            <span class="badge">3-DAY FREE TRIAL</span>
+            <span class="badge">STARTER PACKAGE</span>
             <h3>Starter</h3>
-            <div class="price">$49<small> / month</small></div>
+            <div class="price">$49</div>
             <ul>
               <li>1 AI video ad</li>
               <li>Product-focused concept</li>
               <li>One revision</li>
               <li>Digital delivery</li>
             </ul>
-            <button type="button" class="btn" onclick="openPaddleCheckout('pri_01m998cvh8p3p9b04yfybdngw1')">Start 3-Day Free Trial</button>
+            <a class="btn" href="https://flutterwave.com/pay/pllcjmuepgqh" target="_blank" rel="noopener noreferrer">Buy Starter →</a>
           </article>
 
           <article class="price-card featured">
-            <span class="badge">3-DAY FREE TRIAL • POPULAR</span>
+            <span class="badge">POPULAR PACKAGE</span>
             <h3>Growth</h3>
-            <div class="price">$199<small> / month</small></div>
+            <div class="price">$199</div>
             <ul>
               <li>5 AI video ads</li>
               <li>Creative concepts</li>
               <li>One revision per video</li>
               <li>Social media formats</li>
             </ul>
-            <button type="button" class="btn" onclick="openPaddleCheckout('pri_01m998hkjcazke69fc18240vwf')">Start 3-Day Free Trial</button>
+            <a class="btn" href="https://flutterwave.com/pay/ia9wxercdnib" target="_blank" rel="noopener noreferrer">Buy Growth →</a>
           </article>
 
           <article class="price-card">
-            <span class="badge">3-DAY FREE TRIAL</span>
+            <span class="badge">BUSINESS PACKAGE</span>
             <h3>Business</h3>
-            <div class="price">$599<small> / month</small></div>
+            <div class="price">$599</div>
             <ul>
               <li>20 AI video ads</li>
               <li>Product campaigns</li>
               <li>Creative variations</li>
               <li>Priority coordination</li>
             </ul>
-            <button type="button" class="btn" onclick="openPaddleCheckout('pri_01m998mn7gtmz4hvhzw6crv2sg')">Start 3-Day Free Trial</button>
+            <a class="btn" href="https://flutterwave.com/pay/avsmtygeqvpu" target="_blank" rel="noopener noreferrer">Buy Business →</a>
           </article>
 
           <article class="price-card">
-            <span class="badge">3-DAY FREE TRIAL</span>
+            <span class="badge">PREMIUM PACKAGE</span>
             <h3>Premium</h3>
-            <div class="price">$999<small> / month</small></div>
+            <div class="price">$999</div>
             <ul>
               <li>Monthly video package</li>
               <li>Campaign planning</li>
               <li>Creative variations</li>
               <li>Dedicated coordination</li>
             </ul>
-            <button type="button" class="btn" onclick="openPaddleCheckout('pri_01m998r2xqw46hazm0jjvn6wzw')">Start 3-Day Free Trial</button>
+            <a class="btn" href="https://flutterwave.com/pay/rmsrej0pvqtc" target="_blank" rel="noopener noreferrer">Choose Premium →</a>
           </article>
         </div>
-        <p class="note">3-day free trial included on all plans. Automatic billing starts after 3 days unless canceled.</p>
+
+        <p class="note">Secure payment processing by Flutterwave. Please check the amount and payment terms on the checkout page before paying.</p>
       </div>
     </section>
 
@@ -275,7 +277,7 @@
       <div class="container">
         <div class="eyebrow">Let's Create Something Great</div>
         <h2>Your Next Great Ad Starts Here.</h2>
-        <p>Questions before starting your 3-day trial? Reach out directly to our team.</p>
+        <p>Have questions about a package or need a custom advertising solution? Reach out to our team.</p>
         <a href="mailto:abonapascal07@gmail.com?subject=ABONA%20AI%20MEDIA%20-%20Project%20Inquiry" class="btn">Contact Us →</a>
       </div>
     </section>
@@ -291,21 +293,5 @@
     </div>
   </footer>
 
-  <script>
-    Paddle.Initialize({
-      token: 'live_6d4811ad5ce7e7770f751d2fd9e'
-    });
-
-    function openPaddleCheckout(priceId) {
-      Paddle.Checkout.open({
-        items: [{ priceId: priceId, quantity: 1 }],
-        settings: {
-          displayMode: 'overlay',
-          theme: 'dark',
-          locale: 'en'
-        }
-      });
-    }
-  </script>
 </body>
 </html>
