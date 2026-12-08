@@ -43,7 +43,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 </style>
 </head>
 <body>
-
 <section class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="auth-brand">ABONA<span> AI</span> MEDIA</div>
@@ -103,7 +102,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       </div>
     </div>
 
-    <!-- OVERVIEW -->
     <section id="overview" class="page">
       <div class="card hero">
         <div class="eyebrow">AI-powered video advertising</div>
@@ -141,7 +139,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       </div>
     </section>
 
-    <!-- CREATE AN AD -->
     <section id="create" class="page hidden">
       <div class="card">
         <h3>Create a Video Ad Brief</h3>
@@ -187,7 +184,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       </div>
     </section>
 
-    <!-- MY VIDEOS -->
     <section id="library" class="page hidden">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
@@ -203,7 +199,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       </div>
     </section>
 
-    <!-- SOCIAL ACCOUNTS -->
     <section id="connections" class="page hidden">
       <div class="card">
         <h3>Social Accounts</h3>
@@ -225,7 +220,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       </div>
     </section>
 
-    <!-- AI WORKSPACE -->
     <section id="ai" class="page hidden">
       <div class="card">
         <h3>AI Script & Hook Workspace</h3>
@@ -241,8 +235,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         <p class="note">This template builder helps organize your copy. External LLM API generation is not yet connected to this tab.</p>
       </div>
     </section>
-
-    <!-- PLANS & BILLING -->
     <section id="billing" class="page hidden">
       <div class="card">
         <h3>Plans & Billing</h3>
@@ -323,7 +315,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     }
   });
 
-  let authMode = "signin"; // "signin" | "signup" | "recovery"
+  let authMode = "signin";
   let currentUser = null;
   let selectedStyle = "UGC Testimonial";
 
@@ -492,7 +484,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     showLoginScreen();
   });
 
-  // Navigation between dashboard pages
   const pageTitles = {
     overview: "Welcome to your studio",
     create: "Create a video ad",
@@ -518,7 +509,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     btn.addEventListener("click", () => showPage(btn.dataset.page));
   });
 
-  // Creative style selection
   document.querySelectorAll("#styleSelector .tool").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#styleSelector .tool").forEach((b) => b.classList.remove("selected"));
@@ -527,7 +517,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     });
   });
 
-  // Save Ad Brief to Supabase (with RLS)
   const adBriefForm = document.getElementById("adBriefForm");
   const saveBriefBtn = document.getElementById("saveBriefBtn");
   const briefMessage = document.getElementById("briefMessage");
@@ -624,7 +613,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     `).join("");
   }
 
-  // Local AI Script Structurer
   document.getElementById("generateScriptBtn").addEventListener("click", () => {
     const prod = document.getElementById("hookProduct").value.trim() || "your product";
     const ben = document.getElementById("hookBenefit").value.trim() || "solve your daily frustration fast";
@@ -638,7 +626,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     `;
   });
 
-  // Listen to Supabase Auth State & Email Recovery Links
   supabaseClient.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
       appShell.style.display = "none";
@@ -653,7 +640,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     }
   });
 
-  // Initial session check on page load
   (async function initSession() {
     const hash = window.location.hash || "";
     if (hash.includes("type=recovery")) {
@@ -670,4 +656,5 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 })();
 </script>
 </body>
-</html>
+  </html>
+  
