@@ -284,4 +284,391 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
               <ul class="plan-features">
                 <li>✓ 75 AI video ad briefs / mo</li>
                 <li>✓ Localized US/UK voice direction</li>
-       
+                <li>✓ Dedicated account support</li>
+              </ul>
+            </div>
+            <a class="secondary" href="REMPLACER_PAR_LIEN_FLUTTERWAVE_3" target="_blank" rel="noopener noreferrer" style="text-align:center">Select Pro</a>
+          </div>
+
+          <div class="plan-card">
+            <div>
+              <div class="eyebrow">Agency</div>
+              <div class="plan-price">$299 <small>/ month</small></div>
+              <p class="muted">For marketing agencies managing multiple client brands.</p>
+              <ul class="plan-features">
+                <li>✓ Unlimited ad briefs</li>
+                <li>✓ Multi-brand workspace</li>
+                <li>✓ White-label exports</li>
+              </ul>
+            </div>
+            <a class="secondary" href="REMPLACER_PAR_LIEN_FLUTTERWAVE_4" target="_blank" rel="noopener noreferrer" style="text-align:center">Select Agency</a>
+          </div>
+        </div>
+        <p class="note">Reminder: Replace the 4 placeholder URLs (REMPLACER_PAR_LIEN_FLUTTERWAVE_1 to 4) in the code with your exact Flutterwave checkout links and confirm your exact prices.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  const SUPABASE_URL = "https://khdazaxbazxmgbjfnolg.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UsvCU3PMfIpzQ9ngDXmDlA_l0u8F2vh";
+  const REDIRECT_URL = "https://abona-ai-media.netlify.app/";
+
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  });
+
+  let authMode = "signin"; // "signin" | "signup" | "recovery"
+  let currentUser = null;
+  let selectedStyle = "UGC Testimonial";
+
+  const authScreen = document.getElementById("authScreen");
+  const appShell = document.getElementById("appShell");
+  const authTitle = document.getElementById("authTitle");
+  const authCopy = document.getElementById("authCopy");
+  const authTabs = document.getElementById("authTabs");
+  const signInTab = document.getElementById("signInTab");
+  const signUpTab = document.getElementById("signUpTab");
+  const authForm = document.getElementById("authForm");
+  const emailGroup = document.getElementById("emailGroup");
+  const authEmail = document.getElementById("authEmail");
+  const passwordLabel = document.getElementById("passwordLabel");
+  const authPassword = document.getElementById("authPassword");
+  const authSubmit = document.getElementById("authSubmit");
+  const forgotPasswordBtn = document.getElementById("forgotPassword");
+  const authMessage = document.getElementById("authMessage");
+  const accountEmailEl = document.getElementById("accountEmail");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  function setAuthMessage(text, type) {
+    authMessage.textContent = text || "";
+    authMessage.className = "auth-message" + (type ? " " + type : "");
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    setAuthMessage("", "");
+    if (mode === "signin") {
+      authTabs.classList.remove("hidden");
+      emailGroup.classList.remove("hidden");
+      authEmail.required = true;
+      signInTab.classList.add("active");
+      signUpTab.classList.remove("active");
+      authTitle.textContent = "Welcome back";
+      authCopy.textContent = "Sign in to continue to your video advertising studio.";
+      passwordLabel.textContent = "Password";
+      authPassword.autocomplete = "current-password";
+      authSubmit.textContent = "Sign in";
+      forgotPasswordBtn.classList.remove("hidden");
+    } else if (mode === "signup") {
+      authTabs.classList.remove("hidden");
+      emailGroup.classList.remove("hidden");
+      authEmail.required = true;
+      signUpTab.classList.add("active");
+      signInTab.classList.remove("active");
+      authTitle.textContent = "Create your studio account";
+      authCopy.textContent = "Start organizing high-converting video ad briefs for your brand.";
+      passwordLabel.textContent = "Create password";
+      authPassword.autocomplete = "new-password";
+      authSubmit.textContent = "Create account";
+      forgotPasswordBtn.classList.add("hidden");
+    } else if (mode === "recovery") {
+      authTabs.classList.add("hidden");
+      emailGroup.classList.add("hidden");
+      authEmail.required = false;
+      authTitle.textContent = "Set a new password";
+      authCopy.textContent = "Enter your new password below to regain access to your studio.";
+      passwordLabel.textContent = "New password (min. 6 characters)";
+      authPassword.autocomplete = "new-password";
+      authPassword.value = "";
+      authSubmit.textContent = "Update password";
+      forgotPasswordBtn.classList.add("hidden");
+    }
+  }
+
+  function showDashboard(user) {
+    currentUser = user;
+    authScreen.style.display = "none";
+    appShell.style.display = "grid";
+    accountEmailEl.textContent = user.email || "My account";
+    loadAdBriefs();
+  }
+
+  function showLoginScreen() {
+    currentUser = null;
+    appShell.style.display = "none";
+    authScreen.style.display = "flex";
+    setAuthMode("signin");
+  }
+
+  signInTab.addEventListener("click", () => setAuthMode("signin"));
+  signUpTab.addEventListener("click", () => setAuthMode("signup"));
+
+  authForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    setAuthMessage("", "");
+    authSubmit.disabled = true;
+
+    try {
+      if (authMode === "recovery") {
+        const newPassword = authPassword.value.trim();
+        if (newPassword.length < 6) {
+          throw new Error("Password must be at least 6 characters.");
+        }
+        const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+        if (error) throw error;
+        setAuthMessage("Password updated! Opening your studio...", "success");
+        const { data } = await supabaseClient.auth.getUser();
+        if (data && data.user) {
+          setTimeout(() => showDashboard(data.user), 800);
+        } else {
+          setAuthMode("signin");
+        }
+        return;
+      }
+
+      const email = authEmail.value.trim();
+      const password = authPassword.value;
+
+      if (authMode === "signin") {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (data && data.user) {
+          setAuthMessage("Signed in successfully.", "success");
+          showDashboard(data.user);
+        }
+      } else if (authMode === "signup") {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: REDIRECT_URL }
+        });
+        if (error) throw error;
+        if (data && data.session && data.user) {
+          setAuthMessage("Account created! Entering studio...", "success");
+          showDashboard(data.user);
+        } else {
+          setAuthMessage("Account created! Please check your email inbox (and spam folder) to confirm your address before signing in.", "success");
+        }
+      }
+    } catch (err) {
+      setAuthMessage(err.message || "Authentication failed. Please check your credentials.", "error");
+    } finally {
+      authSubmit.disabled = false;
+    }
+  });
+
+  forgotPasswordBtn.addEventListener("click", async () => {
+    const email = authEmail.value.trim();
+    if (!email) {
+      setAuthMessage("Please enter your email address above first, then click Forgot password.", "error");
+      authEmail.focus();
+      return;
+    }
+    forgotPasswordBtn.disabled = true;
+    setAuthMessage("Sending password reset link...", "");
+    try {
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: REDIRECT_URL
+      });
+      if (error) throw error;
+      setAuthMessage("Password reset email sent! Check your inbox and click the recovery link.", "success");
+    } catch (err) {
+      setAuthMessage(err.message || "Could not send reset email.", "error");
+    } finally {
+      forgotPasswordBtn.disabled = false;
+    }
+  });
+
+  logoutBtn.addEventListener("click", async () => {
+    logoutBtn.disabled = true;
+    await supabaseClient.auth.signOut();
+    logoutBtn.disabled = false;
+    showLoginScreen();
+  });
+
+  // Navigation between dashboard pages
+  const pageTitles = {
+    overview: "Welcome to your studio",
+    create: "Create a video ad",
+    library: "My videos",
+    connections: "Social accounts",
+    ai: "AI workspace",
+    billing: "Plans & billing"
+  };
+
+  window.showPage = function (pageId) {
+    document.querySelectorAll(".page").forEach((el) => el.classList.add("hidden"));
+    const target = document.getElementById(pageId);
+    if (target) target.classList.remove("hidden");
+
+    document.querySelectorAll("#sidebarNav button").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.page === pageId);
+    });
+
+    document.getElementById("pageTitle").textContent = pageTitles[pageId] || "Studio";
+  };
+
+  document.querySelectorAll("#sidebarNav button").forEach((btn) => {
+    btn.addEventListener("click", () => showPage(btn.dataset.page));
+  });
+
+  // Creative style selection
+  document.querySelectorAll("#styleSelector .tool").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#styleSelector .tool").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedStyle = btn.dataset.style;
+    });
+  });
+
+  // Save Ad Brief to Supabase (with RLS)
+  const adBriefForm = document.getElementById("adBriefForm");
+  const saveBriefBtn = document.getElementById("saveBriefBtn");
+  const briefMessage = document.getElementById("briefMessage");
+
+  adBriefForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentUser) return;
+
+    const productName = document.getElementById("productName").value.trim();
+    const productDescription = document.getElementById("productDesc").value.trim();
+    const targetPlatform = document.getElementById("targetPlatform").value;
+
+    saveBriefBtn.disabled = true;
+    briefMessage.className = "auth-message";
+    briefMessage.textContent = "Saving brief to database...";
+
+    try {
+      const { error } = await supabaseClient.from("ad_requests").insert([{
+        user_id: currentUser.id,
+        product_name: productName,
+        product_description: productDescription,
+        creative_direction: selectedStyle,
+        target_platform: targetPlatform
+      }]);
+
+      if (error) throw error;
+
+      briefMessage.className = "auth-message success";
+      briefMessage.textContent = "Ad brief saved successfully! You can view it in My videos.";
+      adBriefForm.reset();
+      await loadAdBriefs();
+    } catch (err) {
+      briefMessage.className = "auth-message error";
+      briefMessage.textContent = "Database error: " + (err.message || "Make sure the ad_requests table and RLS policies are created.");
+    } finally {
+      saveBriefBtn.disabled = false;
+    }
+  });
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function loadAdBriefs() {
+    if (!currentUser) return;
+    const overviewRecentList = document.getElementById("overviewRecentList");
+    const videosGrid = document.getElementById("videosGrid");
+    const statSavedBriefs = document.getElementById("statSavedBriefs");
+
+    const { data, error } = await supabaseClient
+      .from("ad_requests")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      overviewRecentList.innerHTML = `<p class="muted">Database not ready yet (${escapeHtml(error.message)}).</p>`;
+      videosGrid.innerHTML = `<p class="muted">Run the SQL setup in Supabase to enable cloud storage for your briefs.</p>`;
+      return;
+    }
+
+    const items = data || [];
+    statSavedBriefs.textContent = String(items.length);
+
+    if (items.length === 0) {
+      overviewRecentList.innerHTML = `<p class="muted">No ad briefs saved yet. Click "Create a video ad" to start.</p>`;
+      videosGrid.innerHTML = `<p class="muted">Your saved video ad briefs will appear here.</p>`;
+      return;
+    }
+
+    overviewRecentList.innerHTML = items.slice(0, 3).map((item) => `
+      <div class="social">
+        <div>
+          <strong>${escapeHtml(item.product_name)}</strong><br>
+          <small class="muted">${escapeHtml(item.creative_direction)} • ${escapeHtml(item.target_platform)}</small>
+        </div>
+        <span style="color:var(--gold);font-size:12px">${escapeHtml(item.status)}</span>
+      </div>
+    `).join("");
+
+    videosGrid.innerHTML = items.map((item) => `
+      <div class="sample">
+        <div class="thumb">🎬</div>
+        <div class="sample-body">
+          <span class="badge">${escapeHtml(item.target_platform)}</span>
+          <strong>${escapeHtml(item.product_name)}</strong>
+          <p class="muted" style="font-size:13px;margin:6px 0">${escapeHtml(item.product_description)}</p>
+          <small>Style: ${escapeHtml(item.creative_direction)} • ${escapeHtml(item.status)}</small>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Local AI Script Structurer
+  document.getElementById("generateScriptBtn").addEventListener("click", () => {
+    const prod = document.getElementById("hookProduct").value.trim() || "your product";
+    const ben = document.getElementById("hookBenefit").value.trim() || "solve your daily frustration fast";
+    const out = document.getElementById("scriptOutput");
+    out.classList.remove("hidden");
+    out.innerHTML = `
+      <div class="eyebrow">Structured Ad Copy Draft</div>
+      <p><strong>0–3s Hook:</strong> "Stop wasting money on solutions that don't work—here is how ${escapeHtml(prod)} helps you ${escapeHtml(ben)}."</p>
+      <p><strong>3–12s Demonstration:</strong> Show ${escapeHtml(prod)} in action within the first 2 seconds of the clip with clear on-screen captions.</p>
+      <p><strong>12–15s Call-To-Action:</strong> "Tap below to get ${escapeHtml(prod)} today with fast shipping."</p>
+    `;
+  });
+
+  // Listen to Supabase Auth State & Email Recovery Links
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      appShell.style.display = "none";
+      authScreen.style.display = "flex";
+      setAuthMode("recovery");
+      return;
+    }
+    if (session && session.user) {
+      showDashboard(session.user);
+    } else {
+      showLoginScreen();
+    }
+  });
+
+  // Initial session check on page load
+  (async function initSession() {
+    const hash = window.location.hash || "";
+    if (hash.includes("type=recovery")) {
+      setAuthMode("recovery");
+      return;
+    }
+    const { data } = await supabaseClient.auth.getSession();
+    if (data && data.session && data.session.user) {
+      showDashboard(data.session.user);
+    } else {
+      showLoginScreen();
+    }
+  })();
+})();
+</script>
+</body>
+</html>
