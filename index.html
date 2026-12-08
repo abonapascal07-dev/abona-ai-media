@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABONA AI MEDIA — Client Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#080b12;--panel:#111722;--panel2:#151e2b;--line:#263244;--gold:#d8ad58;--muted:#9aa7b8;--white:#f5f7fb;--green:#65d6a1}
+:root{--bg:#080b12;--panel:#111722;--panel2:#151e2b;--line:#263244;--gold:#d8ad58;--muted:#9aa7b8;--white:#f5f7fb;--green:#65d6a1;--red:#f27474}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,Arial,sans-serif}
 button,a{font:inherit}
 button{cursor:pointer}
+a{text-decoration:none}
 .auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 80% 15%,#352b1b 0,transparent 30%),var(--bg)}
 .auth-card{width:100%;max-width:460px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 25px 80px #0008}
 .auth-brand{font-weight:850;letter-spacing:2px;font-size:23px}.auth-brand span{color:var(--gold)}
@@ -23,18 +25,21 @@ button{cursor:pointer}
 .auth-submit{width:100%;background:var(--gold);color:#141414;border:0;border-radius:9px;padding:13px;font-weight:800;margin-top:5px}
 .auth-submit:disabled{opacity:.65;cursor:not-allowed}
 .auth-message{font-size:13px;min-height:20px;margin-top:13px;color:var(--muted)}
+.auth-message.error{color:var(--red)}.auth-message.success{color:var(--green)}
 .auth-foot{font-size:11px;color:#8491a2;margin-top:18px}
-.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.app{min-height:100vh;display:none;grid-template-columns:250px 1fr}
 aside{background:#0c111a;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:25px}
 .brand{font-weight:800;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}.subbrand{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:-23px}
 .nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:#b7c2d0;text-align:left;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#1b2635;color:white}.nav b{color:var(--gold);margin-right:10px}
 .plan{margin-top:auto;background:linear-gradient(145deg,#1b2635,#111722);border:1px solid var(--line);border-radius:15px;padding:15px}.plan small{color:var(--muted)}.plan strong{display:block;margin:6px 0}.progress{height:6px;background:#2a3544;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;width:35%;height:100%;background:var(--gold)}
 main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:28px;margin:4px 0}.user{border:1px solid var(--line);background:var(--panel);padding:7px 9px 7px 13px;border-radius:30px;color:#dbe3ed;display:flex;align-items:center;gap:10px;max-width:55%}.user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.logout{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:20px;padding:6px 10px;font-size:12px;flex-shrink:0}
-.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px}.hero{background:radial-gradient(circle at 85% 10%,#493a20 0,transparent 35%),linear-gradient(125deg,#182334,#111722);padding:27px}.hero h2{font-size:26px;line-height:1.2;margin:8px 0}.hero p{color:#c0cad6;max-width:620px}.gold{background:var(--gold);color:#141414;border:0;border-radius:9px;padding:12px 17px;font-weight:750}.secondary{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:9px;padding:11px 15px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.card h3{margin:0 0 5px;font-size:17px}.muted{color:var(--muted)}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
-.field{width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none}.field:focus{border-color:var(--gold)}textarea.field{min-height:110px;resize:vertical}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.tool{background:#0d141f;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:white}.tool.selected,.tool:hover{border-color:var(--gold)}.tool strong{display:block;margin:6px 0 2px}.tool small{color:var(--muted)}.socials{display:grid;gap:9px;margin-top:13px}.social{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d141f;border:1px solid var(--line);border-radius:11px;padding:12px}.social button{background:transparent;border:1px solid #47556a;color:white;border-radius:8px;padding:7px 11px}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.sample{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141f}.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#28384a,#73562e);display:grid;place-items:center;font-size:28px}.sample div:last-child{padding:11px}.sample small{color:var(--muted)}
-.section{margin-top:20px}.hidden{display:none}.note{font-size:12px;color:var(--muted);margin-top:12px}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px}.hero{background:radial-gradient(circle at 85% 10%,#493a20 0,transparent 35%),linear-gradient(125deg,#182334,#111722);padding:27px}.hero h2{font-size:26px;line-height:1.2;margin:8px 0}.hero p{color:#c0cad6;max-width:620px}.gold{background:var(--gold);color:#141414;border:0;border-radius:9px;padding:12px 17px;font-weight:750;display:inline-block;text-align:center}.secondary{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:9px;padding:11px 15px;display:inline-block}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.card h3{margin:0 0 5px;font-size:17px}.muted{color:var(--muted)}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
+.field{width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none;margin-top:6px;margin-bottom:14px}.field:focus{border-color:var(--gold)}textarea.field{min-height:110px;resize:vertical}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;margin-bottom:16px}.tool{background:#0d141f;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:white}.tool.selected,.tool:hover{border-color:var(--gold);background:#1b1a14}.tool strong{display:block;margin:6px 0 2px}.tool small{color:var(--muted)}.socials{display:grid;gap:9px;margin-top:13px}.social{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d141f;border:1px solid var(--line);border-radius:11px;padding:12px}.social button{background:transparent;border:1px solid #47556a;color:var(--muted);border-radius:8px;padding:7px 11px;cursor:not-allowed}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.sample{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141f;display:flex;flex-direction:column;justify-content:space-between}.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#28384a,#73562e);display:grid;place-items:center;font-size:28px}.sample-body{padding:12px}.sample small{color:var(--muted)}.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:#1b2635;color:var(--gold);border:1px solid #3b3526;margin-bottom:6px}
+.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.plan-card{background:#0d141f;border:1px solid var(--line);border-radius:15px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.plan-card.featured{border-color:var(--gold);background:linear-gradient(180deg,#1f1c14,#0d141f)}.plan-price{font-size:28px;font-weight:800;margin:10px 0}.plan-price small{font-size:13px;font-weight:400;color:var(--muted)}.plan-features{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:8px;font-size:13px;color:#c8d1dc}
+.section{margin-top:20px}.hidden{display:none !important}.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:1100px){.plans-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:14px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.subbrand{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.plan{display:none}main{padding:20px 15px}.grid{grid-template-columns:1fr}.top h1{font-size:23px}.tools{grid-template-columns:1fr}.samples{grid-template-columns:1fr 1fr}}
-@media(max-width:430px){.statrow{grid-template-columns:1fr 1fr}.samples{grid-template-columns:1fr}.hero h2{font-size:23px}.auth-card{padding:23px}.user{max-width:62%}}
+@media(max-width:520px){.plans-grid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr}.samples{grid-template-columns:1fr}.hero h2{font-size:23px}.auth-card{padding:23px}.user{max-width:65%}}
 </style>
 </head>
 <body>
@@ -45,15 +50,19 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     <div class="auth-kicker">Your creative command center</div>
     <h1 id="authTitle">Welcome back</h1>
     <p class="auth-copy" id="authCopy">Sign in to continue to your video advertising studio.</p>
-    <div class="auth-tabs">
+    <div class="auth-tabs" id="authTabs">
       <button type="button" id="signInTab" class="active">Sign in</button>
       <button type="button" id="signUpTab">Create account</button>
     </div>
     <form id="authForm">
-      <label class="auth-label" for="authEmail">Email address</label>
-      <input class="auth-field" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
-      <label class="auth-label" for="authPassword">Password</label>
-      <input class="auth-field" id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
+      <div id="emailGroup">
+        <label class="auth-label" for="authEmail">Email address</label>
+        <input class="auth-field" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div id="passwordGroup">
+        <label class="auth-label" for="authPassword" id="passwordLabel">Password</label>
+        <input class="auth-field" id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
+      </div>
       <button class="auth-submit" id="authSubmit" type="submit">Sign in</button>
     </form>
     <button type="button" id="forgotPassword" style="background:none;border:0;color:var(--gold);padding:12px 0 0">Forgot password?</button>
@@ -62,23 +71,23 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
   </div>
 </section>
 
-<div class="app" id="appShell" style="display:none">
+<div class="app" id="appShell">
   <aside>
     <div class="brand">ABONA<span> AI</span></div>
     <div class="subbrand">MEDIA STUDIO</div>
-    <nav class="nav">
+    <nav class="nav" id="sidebarNav">
       <button type="button" class="active" data-page="overview"><b>⌂</b> Overview</button>
       <button type="button" data-page="create"><b>✦</b> Create an ad</button>
       <button type="button" data-page="library"><b>▣</b> My videos</button>
       <button type="button" data-page="connections"><b>◎</b> Social accounts</button>
       <button type="button" data-page="ai"><b>◈</b> AI workspace</button>
-      <button type="button" data-page="billing"><b>◇</b> Plan & billing</button>
+      <button type="button" data-page="billing"><b>◇</b> Plans & billing</button>
     </nav>
     <div class="plan">
-      <small>YOUR FREE TRIAL</small>
-      <strong>Demo credits — not yet tracked</strong>
+      <small>YOUR WORKSPACE</small>
+      <strong>Trial Studio Access</strong>
       <div class="progress"><i></i></div>
-      <small>Credit usage will be activated when the video-generation and billing systems are connected.</small>
+      <small>Submit ad briefs now. Automated AI video rendering activates once connected.</small>
     </div>
   </aside>
 
@@ -89,16 +98,17 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         <h1 id="pageTitle">Welcome to your studio</h1>
       </div>
       <div class="user">
-        ● <span id="accountEmail">My account</span>
+        <span style="color:var(--green)">●</span> <span id="accountEmail">My account</span>
         <button class="logout" id="logoutBtn" type="button">Log out</button>
       </div>
     </div>
 
+    <!-- OVERVIEW -->
     <section id="overview" class="page">
       <div class="card hero">
         <div class="eyebrow">AI-powered video advertising</div>
         <h2>Turn your product into a<br>high-converting video ad.</h2>
-        <p>Describe your product, choose a creative direction, and prepare a video ad for TikTok, Instagram, Facebook and YouTube Shorts.</p>
+        <p>Describe your product, choose a creative direction, and save your video ad briefs for TikTok, Instagram, Facebook and YouTube Shorts.</p>
         <div class="actions">
           <button type="button" class="gold" onclick="showPage('create')">＋ Create a video ad</button>
           <button type="button" class="secondary" onclick="showPage('library')">View my videos</button>
@@ -106,5 +116,172 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       </div>
 
       <div class="statrow">
-        <div class="stat"><strong>—</strong><span>Credits remaining</span></div>
-        
+        <div class="stat"><strong id="statSavedBriefs">0</strong><span>Saved ad briefs</span></div>
+        <div class="stat"><strong>0</strong><span>Connected social channels</span></div>
+        <div class="stat"><strong>Trial</strong><span>Active studio tier</span></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Recent Ad Briefs</h3>
+          <p class="muted">Your latest product ad requests saved in Supabase.</p>
+          <div id="overviewRecentList" class="socials">
+            <p class="muted">Loading your saved briefs...</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Studio Status</h3>
+          <p class="muted">Current system capabilities:</p>
+          <div class="socials">
+            <div class="social"><span>Account & Cloud Storage</span><span style="color:var(--green);font-size:12px">Active</span></div>
+            <div class="social"><span>AI Video Rendering Engine</span><span style="color:var(--gold);font-size:12px">In integration</span></div>
+            <div class="social"><span>Social Auto-Publishing</span><span style="color:var(--muted);font-size:12px">Not connected</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATE AN AD -->
+    <section id="create" class="page hidden">
+      <div class="card">
+        <h3>Create a Video Ad Brief</h3>
+        <p class="muted">Fill out your product details below. Your request is securely stored in your account database.</p>
+        <form id="adBriefForm" class="section">
+          <label class="auth-label" for="productName">Product or Brand Name</label>
+          <input class="field" id="productName" type="text" placeholder="e.g., Lumina Smart Posture Corrector" required>
+
+          <label class="auth-label" for="productDesc">Product Description & Target Audience (US / UK / EU)</label>
+          <textarea class="field" id="productDesc" placeholder="Describe key benefits, target market, price point, and the main problem your product solves..." required></textarea>
+
+          <label class="auth-label">Creative Direction</label>
+          <div class="tools" id="styleSelector">
+            <button type="button" class="tool selected" data-style="UGC Testimonial">
+              <b>✦</b>
+              <strong>UGC Testimonial</strong>
+              <small>Authentic creator-style product review for TikTok & Reels.</small>
+            </button>
+            <button type="button" class="tool" data-style="Problem-Solution Hook">
+              <b>◈</b>
+              <strong>Problem-Solution Hook</strong>
+              <small>Fast 3-second visual hook followed by clear product demo.</small>
+            </button>
+            <button type="button" class="tool" data-style="Luxury Brand Showcase">
+              <b>◇</b>
+              <strong>Luxury Brand Showcase</strong>
+              <small>Sleek studio lighting and bold typography for high-ticket offers.</small>
+            </button>
+          </div>
+
+          <label class="auth-label" for="targetPlatform">Primary Platform</label>
+          <select class="field" id="targetPlatform">
+            <option value="TikTok (9:16)">TikTok (9:16 Vertical)</option>
+            <option value="Instagram Reels (9:16)">Instagram Reels (9:16 Vertical)</option>
+            <option value="YouTube Shorts (9:16)">YouTube Shorts (9:16 Vertical)</option>
+            <option value="Facebook Feed (4:5)">Facebook Feed (4:5)</option>
+          </select>
+
+          <button type="submit" class="gold" id="saveBriefBtn">Save Ad Brief to Studio</button>
+          <div class="auth-message" id="briefMessage" role="status"></div>
+        </form>
+        <p class="note">Note: Saving a brief stores your production specifications in Supabase. Automated AI video rendering is not yet connected.</p>
+      </div>
+    </section>
+
+    <!-- MY VIDEOS -->
+    <section id="library" class="page hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h3>My Video Briefs & Projects</h3>
+            <p class="muted">All ad briefs created under your account.</p>
+          </div>
+          <button type="button" class="gold" onclick="showPage('create')">＋ New Brief</button>
+        </div>
+        <div id="videosGrid" class="samples section">
+          <p class="muted">Loading your projects...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL ACCOUNTS -->
+    <section id="connections" class="page hidden">
+      <div class="card">
+        <h3>Social Accounts</h3>
+        <p class="muted">Direct publishing integrations for TikTok, Facebook, Instagram, and YouTube are currently under development and not yet active.</p>
+        <div class="socials">
+          <div class="social">
+            <div><strong>TikTok Business</strong><br><small class="muted">OAuth integration not yet connected</small></div>
+            <button type="button" disabled>Coming soon</button>
+          </div>
+          <div class="social">
+            <div><strong>Facebook & Instagram Ads</strong><br><small class="muted">Meta Graph API integration not yet connected</small></div>
+            <button type="button" disabled>Coming soon</button>
+          </div>
+          <div class="social">
+            <div><strong>YouTube Shorts</strong><br><small class="muted">YouTube Data API integration not yet connected</small></div>
+            <button type="button" disabled>Coming soon</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI WORKSPACE -->
+    <section id="ai" class="page hidden">
+      <div class="card">
+        <h3>AI Script & Hook Workspace</h3>
+        <p class="muted">Draft a quick 3-part ad structure (Hook, Value, Call-to-Action) locally before saving a full brief.</p>
+        <div class="section">
+          <label class="auth-label" for="hookProduct">Product Name</label>
+          <input class="field" id="hookProduct" type="text" placeholder="e.g., HydroGlow Facial Mist">
+          <label class="auth-label" for="hookBenefit">Main Customer Benefit</label>
+          <input class="field" id="hookBenefit" type="text" placeholder="e.g., Instant hydration in 5 seconds without ruining makeup">
+          <button type="button" class="gold" id="generateScriptBtn">Draft Ad Structure</button>
+        </div>
+        <div id="scriptOutput" class="card section hidden" style="background:#0d141f"></div>
+        <p class="note">This template builder helps organize your copy. External LLM API generation is not yet connected to this tab.</p>
+      </div>
+    </section>
+
+    <!-- PLANS & BILLING -->
+    <section id="billing" class="page hidden">
+      <div class="card">
+        <h3>Plans & Billing</h3>
+        <p class="muted">Choose a studio plan for your US, UK, or European brand. Payments are processed securely via Flutterwave.</p>
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div>
+              <div class="eyebrow">Starter</div>
+              <div class="plan-price">$29 <small>/ month</small></div>
+              <p class="muted">For solo e-commerce founders testing initial video creatives.</p>
+              <ul class="plan-features">
+                <li>✓ 10 AI video ad briefs / mo</li>
+                <li>✓ 9:16 TikTok & Reels formats</li>
+                <li>✓ Standard turnaround</li>
+              </ul>
+            </div>
+            <a class="secondary" href="REMPLACER_PAR_LIEN_FLUTTERWAVE_1" target="_blank" rel="noopener noreferrer" style="text-align:center">Select Starter</a>
+          </div>
+
+          <div class="plan-card featured">
+            <div>
+              <div class="eyebrow">Growth (Most Popular)</div>
+              <div class="plan-price">$79 <small>/ month</small></div>
+              <p class="muted">For scaling DTC brands running weekly creative testing.</p>
+              <ul class="plan-features">
+                <li>✓ 30 AI video ad briefs / mo</li>
+                <li>✓ Multi-hook A/B variations</li>
+                <li>✓ Priority studio processing</li>
+              </ul>
+            </div>
+            <a class="gold" href="REMPLACER_PAR_LIEN_FLUTTERWAVE_2" target="_blank" rel="noopener noreferrer">Select Growth</a>
+          </div>
+
+          <div class="plan-card">
+            <div>
+              <div class="eyebrow">Pro Brand</div>
+              <div class="plan-price">$149 <small>/ month</small></div>
+              <p class="muted">For high-volume stores targeting US, UK & EU markets.</p>
+              <ul class="plan-features">
+                <li>✓ 75 AI video ad briefs / mo</li>
+                <li>✓ Localized US/UK voice direction</li>
+       
