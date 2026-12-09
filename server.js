@@ -11,10 +11,184 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
+const YOUTUBE_REDIRECT_URI = "https://abona-ai-media.onrender.com/auth/youtube/callback";
+const FRONTEND_URL = "https://abona-ai-media.vercel.app";
+
 app.get("/", (req, res) => {
   res.json({ status: "ABONA AI Video Engine Online" });
 });
 
+// 1. Démarrer la connexion OAuth YouTube
+app.get("/auth/youtube", (req, res) => {
+  const { user_id } = req.query;
+  if (!user_id) {
+    return res.status(400).send("Missing user_id");
+  }
+
+  const params = new URLSearchParams({
+    client_id: process.env.YOUTUBE_CLIENT_ID,
+    redirect_uri: YOUTUBE_REDIRECT_URI,
+    response_type: "code",
+    scope: [
+      "https://www.googleapis.com/auth/youtube.upload",
+      "https://www.googleapis.com/auth/youtube.readonly"
+    ].join(" "),
+    access_type: "offline",
+    prompt: "consent",
+    state: user_id
+  });
+
+  res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
+});
+
+// 2. Callback OAuth YouTube -> Sauvegarde dans Supabase social_accounts
+app.get("/auth/youtube/callback", async (req, res) => {
+  const { code, state: user_id, error } = req.query;
+
+  if (error || !code || !user_id) {
+    return res.redirect(`${FRONTEND_URL}/?youtube=error`);
+  }
+
+  try {
+    const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: process.env.YOUTUBE_CLIENT_ID,
+        client_secret: process.env.YOUTUBE_CLIENT_SECRET,
+        redirect_uri: YOUTUBE_REDIRECT_URI,
+        grant_type: "authorization_code"
+      })
+    });
+
+    const tokens = await tokenRes.json();
+    if (!tokens.access_token) {
+      console.error("YouTube token error:", tokens);
+      return res.redirect(`${FRONTEND_URL}/?youtube=token_error`);
+    }
+
+    // Récupérer le nom de la chaîne YouTube
+    let channelName = "YouTube Channel";
+    try {
+      const chRes = await fetch(
+        "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+        { headers: { Authorization: `Bearer ${tokens.access_token}` } }
+      );
+      const chData = await chRes.json();
+      if (chData?.items?.[0]?.snippet?.title) {
+        channelName = chData.items[0].snippet.title;
+      }
+    } catch (_) {}
+
+    const expiresAt = tokens.expires_in
+      ? new Date(Date.now() + tokens.expires_in * 1000).toISOString()
+      : null;
+
+    await supabase.from("social_accounts").upsert(
+      {
+        user_id,
+        platform: "youtube",
+        access_token: tokens.access_token,
+        refresh_token: tokens.refresh_token || null,
+        expires_at: expiresAt,
+        channel_name: channelName
+      },
+      { onConflict: "user_id,platform" }
+    );
+
+    res.redirect(`${FRONTEND_URL}/?youtube=connected`);
+  } catch (err) {
+    console.error("YouTube callback error:", err);
+    res.redirect(`${FRONTEND_URL}/?youtube=error`);
+  }
+});
+
+// Helper : Rafraîchir le token YouTube et uploader la vidéo en Short
+async function publishToYouTubeShort(userId, videoUrl, title, description) {
+  const { data: account } = await supabase
+    .from("social_accounts")
+    .select("*")
+    .eq("user_id", userId)
+    .eq("platform", "youtube")
+    .single();
+
+  if (!account) return { published: false, reason: "no_youtube_account" };
+
+  let accessToken = account.access_token;
+
+  if (account.refresh_token) {
+    const refreshRes = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: process.env.YOUTUBE_CLIENT_ID,
+        client_secret: process.env.YOUTUBE_CLIENT_SECRET,
+        refresh_token: account.refresh_token,
+        grant_type: "refresh_token"
+      })
+    });
+    const refreshData = await refreshRes.json();
+    if (refreshData.access_token) {
+      accessToken = refreshData.access_token;
+      await supabase
+        .from("social_accounts")
+        .update({ access_token: accessToken })
+        .eq("id", account.id);
+    }
+  }
+
+  // Télécharger le MP4 depuis Fal.ai
+  const videoRes = await fetch(videoUrl);
+  const videoBuffer = Buffer.from(await videoRes.arrayBuffer());
+
+  // Initialiser l'upload resumable YouTube Data API v3
+  const metadata = {
+    snippet: {
+      title: `${title} #Shorts`.slice(0, 95),
+      description: `${description}\n\n#Shorts`,
+      categoryId: "22"
+    },
+    status: {
+      privacyStatus: "public",
+      selfDeclaredMadeForKids: false
+    }
+  };
+
+  const initRes = await fetch(
+    "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Length": videoBuffer.length.toString(),
+        "X-Upload-Content-Type": "video/mp4"
+      },
+      body: JSON.stringify(metadata)
+    }
+  );
+
+  const uploadUrl = initRes.headers.get("location");
+  if (!uploadUrl) {
+    const errText = await initRes.text();
+    throw new Error("YouTube init upload failed: " + errText.slice(0, 120));
+  }
+
+  const uploadRes = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "video/mp4",
+      "Content-Length": videoBuffer.length.toString()
+    },
+    body: videoBuffer
+  });
+
+  const uploaded = await uploadRes.json();
+  return { published: true, youtube_id: uploaded.id };
+}
+
+// 3. Générer le script Gemini + lancer Fal.ai
 app.post("/api/generate-video", async (req, res) => {
   const { brief_id, product_name, product_description, creative_direction, target_platform } = req.body;
 
@@ -69,9 +243,7 @@ app.post("/api/generate-video", async (req, res) => {
 
     await supabase
       .from("ad_requests")
-      .update({
-        status: `Rendering:${falData.request_id}`
-      })
+      .update({ status: `Rendering:${falData.request_id}` })
       .eq("id", brief_id);
 
     res.json({ ok: true, request_id: falData.request_id });
@@ -85,6 +257,7 @@ app.post("/api/generate-video", async (req, res) => {
   }
 });
 
+// 4. Vérifier le rendu Fal.ai + publier sur YouTube Shorts si connecté
 app.get("/api/check-video/:brief_id", async (req, res) => {
   const { brief_id } = req.params;
 
@@ -119,15 +292,35 @@ app.get("/api/check-video/:brief_id", async (req, res) => {
     const videoUrl = resultData?.video?.url || resultData?.data?.video?.url;
 
     if (videoUrl) {
+      let finalStatus = "Completed";
+
+      // Publication automatique sur YouTube Shorts si l'utilisateur a connecté sa chaîne
+      if (brief.user_id && String(brief.target_platform || "").toLowerCase().includes("youtube")) {
+        try {
+          const ytResult = await publishToYouTubeShort(
+            brief.user_id,
+            videoUrl,
+            brief.product_name || "AI Short",
+            brief.product_description || ""
+          );
+          if (ytResult.published) {
+            finalStatus = "Completed & Published on YouTube";
+          }
+        } catch (ytErr) {
+          console.error("YouTube auto-publish error:", ytErr);
+          finalStatus = "Completed (YouTube upload failed)";
+        }
+      }
+
       await supabase
         .from("ad_requests")
         .update({
-          status: "Completed",
+          status: finalStatus,
           video_url: videoUrl
         })
         .eq("id", brief_id);
 
-      return res.json({ status: "Completed", video_url: videoUrl });
+      return res.json({ status: finalStatus, video_url: videoUrl });
     }
 
     res.json({ status: "Still rendering..." });
@@ -138,4 +331,3 @@ app.get("/api/check-video/:brief_id", async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log("ABONA AI Video Engine running on port " + PORT));
-      
