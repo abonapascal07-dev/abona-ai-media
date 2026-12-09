@@ -438,12 +438,32 @@ async function runEmailAutoReply(targetUserId = null) {
   return repliedCount;
 }
 
+app.get("/api/email-status/:user_id", async (req, res) => {
+  try {
+    const { data } = await supabase
+      .from("email_accounts")
+      .select("email_address, store_context, auto_reply")
+      .eq("user_id", req.params.user_id)
+      .eq("auto_reply", true)
+      .maybeSingle();
+
+    res.json({
+      connected: !!data,
+      email: data?.email_address || null,
+      store_context: data?.store_context || ""
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.post("/api/connect-email", async (req, res) => {
   const { user_id, email_address, app_password, imap_host, smtp_host, store_context } = req.body;
   if (!user_id || !email_address || !app_password) {
     return res.status(400).json({ error: "Email et App Password requis." });
   }
 
+  const cleanPassword = app_password.replace(/\s+/g, "");
   const hostImap = imap_host || "imap.gmail.com";
   const hostSmtp = smtp_host || "smtp.gmail.com";
 
@@ -452,7 +472,7 @@ app.post("/api/connect-email", async (req, res) => {
       host: hostImap,
       port: 993,
       secure: true,
-      auth: { user: email_address, pass: app_password },
+      auth: { user: email_address, pass: cleanPassword },
       logger: false
     });
     await client.connect();
@@ -462,7 +482,7 @@ app.post("/api/connect-email", async (req, res) => {
       {
         user_id,
         email_address,
-        app_password,
+        app_password: cleanPassword,
         imap_host: hostImap,
         smtp_host: hostSmtp,
         store_context: store_context || "",
