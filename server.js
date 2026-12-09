@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 const { createClient } = require("@supabase/supabase-js");
+const { ImapFlow } = require("imapflow");
+const nodemailer = require("nodemailer");
 
 const app = express();
 app.use(cors({ origin: "https://abona-ai-media.vercel.app" }));
@@ -15,9 +17,10 @@ const YOUTUBE_REDIRECT_URI = "https://abona-ai-media.onrender.com/auth/youtube/c
 const FRONTEND_URL = "https://abona-ai-media.vercel.app";
 
 app.get("/", (req, res) => {
-  res.json({ status: "ABONA AI Video Engine Online" });
+  res.json({ status: "ABONA AI Video & Email Engine Online" });
 });
 
+// ================= YOUTUBE OAUTH & PUBLISHING =================
 app.get("/auth/youtube", (req, res) => {
   const { user_id } = req.query;
   if (!user_id) {
@@ -184,6 +187,7 @@ async function publishToYouTubeShort(userId, videoUrl, title, description) {
   return { published: true, youtube_id: uploaded.id };
 }
 
+// ================= AI VIDEO GENERATION & PUBLISHING =================
 app.post("/api/generate-video", async (req, res) => {
   const { brief_id, product_name, product_description, creative_direction, target_platform } = req.body;
 
@@ -304,7 +308,6 @@ app.get("/api/check-video/:brief_id", async (req, res) => {
   }
 });
 
-// Nouvelle route : publier uniquement après confirmation explicite dans le chat
 app.post("/api/publish-video", async (req, res) => {
   const { brief_id } = req.body;
   if (!brief_id) {
@@ -354,5 +357,138 @@ app.post("/api/publish-video", async (req, res) => {
   }
 });
 
+// ================= AUTO-REPLY EMAIL ENGINE =================
+async function runEmailAutoReply(targetUserId = null) {
+  let query = supabase.from("email_accounts").select("*").eq("auto_reply", true);
+  if (targetUserId) query = query.eq("user_id", targetUserId);
+  const { data: accounts } = await query;
+
+  let repliedCount = 0;
+
+  for (const acc of accounts || []) {
+    const client = new ImapFlow({
+      host: acc.imap_host || "imap.gmail.com",
+      port: 993,
+      secure: true,
+      auth: { user: acc.email_address, pass: acc.app_password },
+      logger: false
+    });
+
+    try {
+      await client.connect();
+      const lock = await client.getMailboxLock("INBOX");
+
+      try {
+        const unseenUids = await client.search({ seen: false });
+        const recentUids = unseenUids.slice(-5);
+
+        const transporter = nodemailer.createTransport({
+          host: acc.smtp_host || "smtp.gmail.com",
+          port: 465,
+          secure: true,
+          auth: { user: acc.email_address, pass: acc.app_password }
+        });
+
+        for (const uid of recentUids) {
+          const msg = await client.fetchOne(uid, { envelope: true, source: true });
+          const sender = msg.envelope?.from?.[0]?.address;
+          const subject = msg.envelope?.subject || "Your inquiry";
+          if (!sender || sender.includes("noreply") || sender === acc.email_address) continue;
+
+          const rawText = msg.source.toString("utf8").slice(-2000);
+
+          const aiRes = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{
+                  parts: [{
+                    text: `You are a polite, helpful customer support agent for this store: ${acc.store_context || "Online Store"}. Reply concisely in the same language as the customer.\nSubject: ${subject}\nMessage snippet:\n${rawText}`
+                  }]
+                }]
+              })
+            }
+          );
+
+          const aiData = await aiRes.json();
+          const replyText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!replyText) continue;
+
+          await transporter.sendMail({
+            from: acc.email_address,
+            to: sender,
+            subject: subject.startsWith("Re:") ? subject : `Re: ${subject}`,
+            text: replyText
+          });
+
+          await client.messageFlagsAdd(uid, ["\\Seen"]);
+          repliedCount++;
+        }
+      } finally {
+        lock.release();
+      }
+      await client.logout();
+    } catch (err) {
+      console.error(`Email sync error for ${acc.email_address}:`, err.message);
+    }
+  }
+
+  return repliedCount;
+}
+
+app.post("/api/connect-email", async (req, res) => {
+  const { user_id, email_address, app_password, imap_host, smtp_host, store_context } = req.body;
+  if (!user_id || !email_address || !app_password) {
+    return res.status(400).json({ error: "Email et App Password requis." });
+  }
+
+  const hostImap = imap_host || "imap.gmail.com";
+  const hostSmtp = smtp_host || "smtp.gmail.com";
+
+  try {
+    const client = new ImapFlow({
+      host: hostImap,
+      port: 993,
+      secure: true,
+      auth: { user: email_address, pass: app_password },
+      logger: false
+    });
+    await client.connect();
+    await client.logout();
+
+    await supabase.from("email_accounts").upsert(
+      {
+        user_id,
+        email_address,
+        app_password,
+        imap_host: hostImap,
+        smtp_host: hostSmtp,
+        store_context: store_context || "",
+        auto_reply: true
+      },
+      { onConflict: "user_id" }
+    );
+
+    res.json({ ok: true, message: "Email connecté avec succès !" });
+  } catch (err) {
+    res.status(400).json({ error: "Connexion refusée : vérifie l'email ou le App Password." });
+  }
+});
+
+app.post("/api/process-emails", async (req, res) => {
+  try {
+    const repliedCount = await runEmailAutoReply(req.body?.user_id || null);
+    res.json({ ok: true, repliedCount });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+setInterval(() => {
+  runEmailAutoReply().catch(() => {});
+}, 120000);
+
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log("ABONA AI Video Engine running on port " + PORT));
+app.listen(PORT, () => console.log("ABONA AI Video & Email Engine running on port " + PORT));
