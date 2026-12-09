@@ -330,7 +330,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
         </form>
 
         <div class="home-quick-chips">
-          <button type="button" class="home-chip" onclick="quickHomeChat('What can you do for my store?')">💬 What can you do?</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Comment tu fonctionnes ?')">💬 Comment tu fonctionnes ?</button>
           <button type="button" class="home-chip" onclick="quickHomeChat('Give me 3 viral hook ideas for a product video')">✍️ Hook ideas</button>
           <button type="button" class="home-chip" onclick="quickHomeChat('Generate a 9:16 video ad for my product')">🎬 Generate video</button>
           <button type="button" class="home-chip" onclick="quickHomeChat('How does automated email support work?')">📩 Auto email</button>
@@ -702,11 +702,11 @@ Auth: Bearer / Account Session</div>
 
   function detectLanguage(text) {
     const t = String(text || "").toLowerCase();
-    if (/\b(bonjour|salut|bonsoir|parle|parler|français|francais|comment|quoi|pourquoi|aide|idée|idees|idées|boutique|produit|vidéo|video|merci|ca va|ça va|quel|quelle)\b/.test(t) || /[àâçéèêëîïôùûüÿ]/.test(t)) {
+    if (/\b(bonjour|salut|bonsoir|parle|parler|français|francais|comment|quoi|pourquoi|aide|idée|idees|idées|boutique|produit|vidéo|video|merci|ca va|ça va|quel|quelle|fonctionn|marche)\b/.test(t) || /[àâçéèêëîïôùûüÿ]/.test(t)) {
       chatLang = "fr";
       return "fr";
     }
-    if (/\b(hi|hello|hey|good morning|good evening|how|what|why|help|idea|ideas|store|product|video|thanks)\b/.test(t)) {
+    if (/\b(hi|hello|hey|good morning|good evening|how|what|why|help|idea|ideas|store|product|video|thanks|work)\b/.test(t)) {
       chatLang = "en";
       return "en";
     }
@@ -721,7 +721,7 @@ Auth: Bearer / Account Session</div>
     const askLanguage = /\b(parle|parler|speak|talk)\b.*\b(français|francais|french|english|anglais)\b/i.test(t);
     if (askLanguage) return false;
 
-    const brainstormOnly = /\b(idée|idées|idees|brainstorm|script|hook|hooks|comment|how does|how do|what is|can we talk|discute|discuter|parle-moi|parle moi|what can you do)\b/i;
+    const brainstormOnly = /\b(idée|idées|idees|brainstorm|script|hook|hooks|comment|how does|how do|how you|what is|can we talk|discute|discuter|parle-moi|parle moi|what can you do|fonctionn|marche)\b/i;
     const explicitGenerate = /\b(generate a video|generate video|create a video|create video|make a video|render a video|launch video|génère une vidéo|générer une vidéo|crée une vidéo|créer une vidéo|fais une vidéo|lance une vidéo)\b/i;
 
     if (explicitGenerate.test(t)) return true;
@@ -757,59 +757,48 @@ Auth: Bearer / Account Session</div>
     const raw = String(userText || "").trim();
     const lower = raw.toLowerCase();
     const lang = detectLanguage(raw);
-    const prevAssistant = [...conversationHistory].reverse().find(m => m.role === "assistant")?.content || "";
 
-    const asksFeatures = /\b(fonctionnalit|feature|features|quoi comme|c'est quoi|ce quoi|tu fais quoi|what can you do|how it works|comment ça marche|comment ca marche|help|aide)\b/i.test(lower);
+    const asksFeatures = /\b(fonctionnalit|feature|features|quoi comme|c'est quoi|ce quoi|tu fais quoi|what can you do|how it works|comment ça marche|comment ca marche|comment vous|comment tu|how do you work|help|aide)\b/i.test(lower);
     if (asksFeatures) {
       if (lang === "fr") {
-        return "Je peux t'aider de plusieurs façons : 1) Discuter de ton produit, de ton angle marketing ou de tes idées de hooks ; 2) Générer des vidéos verticales 9:16 pour TikTok et YouTube Shorts quand tu le demandes ; 3) Configurer la réponse email automatique pour ta boutique et la connexion MCP (Claude, Gemini, ChatGPT). De quoi veux-tu qu'on parle ?";
+        return "Je fonctionne en deux temps : d'abord on discute librement de ton produit, de tes hooks ou de ta boutique sans rien lancer par surprise. Ensuite, quand tu me demandes de générer une vidéo 9:16, je prépare l'aperçu pour que tu puisses le valider ou le modifier avant publication. Je peux aussi t'aider sur la réponse email automatique et la connexion MCP.";
       }
-      return "I can help you in a few ways: 1) Chat through your product idea, marketing angle, or video hooks; 2) Generate 9:16 vertical video ads for TikTok and YouTube Shorts whenever you ask; 3) Set up automated customer email replies for your store and MCP connections (Claude, Gemini, ChatGPT). What would you like to focus on?";
+      return "I work in two steps: first we chat freely about your product, hooks, or store without triggering anything unexpected. Then, whenever you ask me to generate a 9:16 video, I create a preview so you can review or tweak it before publishing. I can also help with automated email replies and MCP connections.";
     }
 
     if (/\b(parle|parler|speak|talk)\b.*\b(français|francais|french)\b/i.test(lower)) {
       chatLang = "fr";
-      return "Sure thing—we can switch to French whenever you want. What are we working on right now?";
+      return "Bien sûr, on peut parler en français sans souci. Sur quoi veux-tu qu'on échange ?";
     }
     if (/\b(parle|parler|speak|talk)\b.*\b(english|anglais)\b/i.test(lower)) {
       chatLang = "en";
-      return "Of course! Happy to chat in English. Tell me what you're building or what you'd like to figure out first.";
+      return "Of course! We can chat in English anytime. What would you like to talk about?";
     }
 
     if (lang === "fr") {
       if (/^(salut|bonjour|bonsoir|coucou|hey|yo|ça va|ca va)\b/.test(lower)) {
-        return "Salut ! Tout roule. On peut discuter de ce que tu veux : ton produit, une idée de vidéo, tes réponses email clients, ou comment structurer ton offre. Qu'est-ce qui est en tête ?";
+        return "Salut ! Tout est prêt. On peut discuter de ton produit, trouver des idées de vidéos, configurer les réponses email ou répondre à tes questions. Qu'est-ce que tu veux faire ?";
       }
       if (lower.includes("email") || lower.includes("mail") || lower.includes("répond") || lower.includes("support")) {
-        return "Pour l'email automatique, tu relies l'adresse de ta boutique et un mot de passe d'application Gmail dans « Channels & Email » avec les infos clés (livraison, retours, produits). Tu veux qu'on prépare le texte des infos de ta boutique ensemble ?";
+        return "Pour les réponses email automatiques, tu connectes l'email de ta boutique et un mot de passe d'application Gmail dans « Channels & Email » avec les infos de ta boutique (livraison, retours, produits). Tu veux qu'on prépare ces infos ensemble ?";
       }
       if (lower.includes("hook") || lower.includes("idée") || lower.includes("idées") || lower.includes("idees") || lower.includes("script")) {
         pendingDraftIdea = raw;
-        return `Pour « ${raw.slice(0, 70)} », voici trois angles efficaces dans les 3 premières secondes : 1) Le problème quotidien direct ; 2) Une démonstration visuelle rapide du résultat ; 3) Un contraste « avant / après » simple. Quel angle correspond le mieux à ce que tu vends ?`;
+        return "Pour capter l'attention dans les 3 premières secondes, tu peux partir sur : 1) Un problème précis du quotidien ; 2) Une démonstration directe du résultat ; 3) Une comparaison simple avant/après. Dis-moi quel produit tu veux mettre en avant.";
       }
-      if (prevAssistant && pendingDraftIdea) {
-        pendingDraftIdea = `${pendingDraftIdea} — ${raw}`;
-      } else {
-        pendingDraftIdea = raw;
-      }
-      return `Intéressant : « ${raw.slice(0, 75)} ». Comment tu vois le produit ou le résultat concret pour le client ? On peut affiner l'idée ici et lancer la vidéo dès que tu le souhaites.`;
+      return "Je t'écoute. Dis-moi ce que tu as en tête—une idée de produit, une question sur l'outil ou un angle de vidéo—et on en discute avant de lancer quoi que ce soit.";
     } else {
       if (/^(hi|hello|hey|yo|what's up|whats up|how are you)\b/.test(lower)) {
-        return "Hi! What can I do for you? We can talk through a product idea, brainstorm video hooks, set up auto-replies, or just chat—what's on your mind?";
+        return "Hi! What can I do for you? We can talk through a product idea, brainstorm hooks, set up email auto-replies, or answer questions—what's on your mind?";
       }
       if (lower.includes("email") || lower.includes("reply") || lower.includes("support")) {
         return "Automated email support connects your store email and Gmail App Password under Channels & Email, using your store details (shipping, returns, products) to reply automatically. Want help drafting your store info?";
       }
       if (lower.includes("hook") || lower.includes("idea") || lower.includes("ideas") || lower.includes("script")) {
         pendingDraftIdea = raw;
-        return `For "${raw.slice(0, 70)}", three strong opening hooks for the first 3 seconds are: 1) Call out the exact pain point right away; 2) Show the product solving it in action; 3) Contrast the old way vs. the new way. Which direction fits your audience best?`;
+        return "For the first 3 seconds, three strong angles are: 1) Call out a clear everyday pain point; 2) Show the product solving it right away; 3) Contrast before vs. after. What product are we focusing on?";
       }
-      if (prevAssistant && pendingDraftIdea) {
-        pendingDraftIdea = `${pendingDraftIdea} — ${raw}`;
-      } else {
-        pendingDraftIdea = raw;
-      }
-      return `Makes sense—we're looking at "${raw.slice(0, 75)}". Who is this for, and what main outcome do they care about most? We can shape it here first and generate the video whenever you say the word.`;
+      return "I'm here—tell me what you're thinking about, whether it's a product idea, a question about how ABONA works, or a video angle, and we can talk it through first.";
     }
   }
 
@@ -818,7 +807,7 @@ Auth: Bearer / Account Session</div>
     if (!thread) return;
     const div = document.createElement("div");
     div.className = "home-msg " + role;
-    const label = role === "user" ? (chatLang === "fr" ? "You" : "You") : "ABONA";
+    const label = role === "user" ? "You" : "ABONA";
     div.innerHTML = `<strong>${label}:</strong> ${escapeHtml(text)}`;
     thread.appendChild(div);
     thread.scrollTop = thread.scrollHeight;
