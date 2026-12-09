@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ABONA AI Media: automated 9:16 video ads for TikTok and YouTube Shorts, hook brainstorming, and customer email support.">
 <title>ABONA AI MEDIA — Automated Video Ad Studio</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -297,7 +298,6 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
     </div>
 
     <section id="overview" class="page">
-      <!-- Conversational ABONA chat box: opens with "Hi! What can I do for you?" -->
       <div class="hero-chat-box" id="heroSpotlight">
         <div class="hero-top-bar">
           <span class="spotlight-tag" id="heroBadge">ABONA AI • CONVERSATIONAL STUDIO</span>
@@ -823,8 +823,8 @@ Auth: Bearer / Account Session</div>
     const statusBubble = appendChatMessage(
       "ai",
       chatLang === "fr"
-        ? `C'est lancé ! Je génère l'aperçu vidéo 9:16 pour ${targetPlatform}...`
-        : `On it! Generating your 9:16 video preview for ${targetPlatform}...`
+        ? `C'est lancé ! Je génère l'aperçu vidéo 9:16 pour ${escapeHtml(targetPlatform)}...`
+        : `On it! Generating your 9:16 video preview for ${escapeHtml(targetPlatform)}...`
     );
 
     try {
