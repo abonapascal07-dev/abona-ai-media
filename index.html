@@ -39,7 +39,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 .plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.plan-card{background:#0d141f;border:1px solid var(--line);border-radius:15px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.plan-card.featured{border-color:var(--gold);background:linear-gradient(180deg,#1f1c14,#0d141f)}.plan-price{font-size:28px;font-weight:800;margin:10px 0}.plan-price small{font-size:13px;font-weight:400;color:var(--muted)}.plan-features{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:8px;font-size:13px;color:#c8d1dc}
 .section{margin-top:20px}.hidden{display:none !important}.note{font-size:12px;color:var(--muted);margin-top:12px}
 
-/* AI Chat Video Studio */
 .chat-studio{display:flex;flex-direction:column;height:calc(100vh - 165px);min-height:480px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .chat-header{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d131d;flex-wrap:wrap}
 .chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
@@ -142,7 +141,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       <div class="statrow">
         <div class="stat"><strong id="statTrialCredit" style="color:var(--green)">1 Free</strong><span>Trial video credit available</span></div>
         <div class="stat"><strong id="statSavedBriefs">0</strong><span>Active product campaigns</span></div>
-        <div class="stat"><strong>0 / 2</strong><span>Connected channels (TikTok & YT)</span></div>
+        <div class="stat"><strong id="statConnectedChannels">0 / 2</strong><span>Connected channels (TikTok & YT)</span></div>
       </div>
 
       <div class="grid">
@@ -412,6 +411,8 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     authScreen.style.display = "none";
     appShell.style.display = "grid";
     accountEmailEl.textContent = user.email || "My account";
+    checkYouTubeQueryStatus();
+    loadSocialAccounts();
     loadAdBriefs();
   }
 
@@ -420,6 +421,44 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     appShell.style.display = "none";
     authScreen.style.display = "flex";
     setAuthMode("signin");
+  }
+
+  function checkYouTubeQueryStatus() {
+    const params = new URLSearchParams(window.location.search);
+    const ytParam = params.get("youtube");
+    if (!ytParam) return;
+    const msg = document.getElementById("socialConnectMsg");
+    if (ytParam === "connected") {
+      showPage("connections");
+      if (msg) {
+        msg.className = "auth-message success";
+        msg.textContent = "YouTube channel connected successfully! Your Shorts will auto-publish when ready.";
+      }
+    } else if (msg) {
+      msg.className = "auth-message error";
+      msg.textContent = "YouTube connection could not be completed. Please try again.";
+    }
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+
+  async function loadSocialAccounts() {
+    if (!currentUser) return;
+    const ytStatus = document.getElementById("youtubeStatus");
+    const statConnected = document.getElementById("statConnectedChannels");
+    const { data } = await supabaseClient
+      .from("social_accounts")
+      .select("platform, channel_name")
+      .eq("user_id", currentUser.id);
+
+    const accounts = data || [];
+    const ytAcc = accounts.find((a) => a.platform === "youtube");
+    if (ytAcc && ytStatus) {
+      ytStatus.innerHTML = `<span style="color:var(--green)">● Connected (${escapeHtml(ytAcc.channel_name || "YouTube")})</span>`;
+    }
+    if (statConnected) {
+      const count = accounts.filter((a) => a.platform === "youtube" || a.platform === "tiktok").length;
+      statConnected.textContent = `${count} / 2`;
+    }
   }
 
   signInTab.addEventListener("click", () => setAuthMode("signin"));
@@ -535,8 +574,21 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
   window.connectSocial = function (platform) {
     const msg = document.getElementById("socialConnectMsg");
-    msg.className = "auth-message success";
-    msg.textContent = platform + " OAuth authorization will open once your backend API credentials are linked. Your selection has been noted.";
+    if (platform === "YouTube") {
+      if (!currentUser) {
+        if (msg) {
+          msg.className = "auth-message error";
+          msg.textContent = "Please sign in first before connecting YouTube.";
+        }
+        return;
+      }
+      window.location.href = `${ENGINE_URL}/auth/youtube?user_id=${encodeURIComponent(currentUser.id)}`;
+      return;
+    }
+    if (msg) {
+      msg.className = "auth-message success";
+      msg.textContent = platform + " OAuth authorization will open once your backend API credentials are linked. Your selection has been noted.";
+    }
   };
 
   document.querySelectorAll("#sidebarNav button").forEach((btn) => {
@@ -600,12 +652,12 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         const res = await fetch(`${ENGINE_URL}/api/check-video/${briefId}`);
         const data = await res.json();
         await loadAdBriefs();
-        if (data.status === "Completed" && data.video_url) {
+        if (data.status && String(data.status).startsWith("Completed") && data.video_url) {
           clearInterval(timer);
           if (statusBubble) {
             statusBubble.innerHTML = `
               <div class="msg-meta">ABONA AI</div>
-              <span style="color:var(--green)">✓ Your video ad is ready!</span>
+              <span style="color:var(--green)">✓ ${escapeHtml(data.status)}!</span>
               <div style="margin-top:10px;border-radius:12px;overflow:hidden;max-width:280px">
                 <video src="${escapeHtml(data.video_url)}" controls playsinline style="width:100%;display:block"></video>
               </div>
@@ -718,7 +770,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
           <strong>${escapeHtml(item.product_name)}</strong><br>
           <small class="muted">${escapeHtml(item.creative_direction)} • ${escapeHtml(item.target_platform)}</small>
         </div>
-        <span style="color:${item.status === 'Completed' ? 'var(--green)' : 'var(--gold)'};font-size:12px">${escapeHtml(item.status)}</span>
+        <span style="color:${String(item.status || "").startsWith("Completed") ? "var(--green)" : "var(--gold)"};font-size:12px">${escapeHtml(item.status)}</span>
       </div>
     `).join("");
 
