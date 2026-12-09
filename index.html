@@ -39,7 +39,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 .section{margin-top:20px}.hidden{display:none !important}.note{font-size:12px;color:var(--muted);margin-top:12px}
 @media(max-width:1100px){.plans-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:14px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.subbrand{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.plan{display:none}main{padding:20px 15px}.grid{grid-template-columns:1fr}.top h1{font-size:23px}.tools{grid-template-columns:1fr}.samples{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.plans-grid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr}.samples{grid-template-columns:1fr}.hero h2{font-size:23px}.auth-card{padding:23px}.user{max-width:65%}}
+@media(max-width:520px){.plans-grid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr}.samples{grid-template-columns:1fr}.hero h2{font-size:23px}.auth-card{padding:23px}.user{max-width:100%}}
 </style>
 </head>
 <body>
@@ -76,7 +76,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     <div class="subbrand">MEDIA STUDIO</div>
     <nav class="nav" id="sidebarNav">
       <button type="button" class="active" data-page="overview"><b>⌂</b> Overview</button>
-      <button type="button" data-page="create"><b>✦</b> Create an ad</button>
+      <button type="button" class="create-nav" data-page="create"><b>✦</b> Create an ad</button>
       <button type="button" data-page="library"><b>▣</b> My videos</button>
       <button type="button" data-page="connections"><b>◎</b> Social accounts</button>
       <button type="button" data-page="ai"><b>◈</b> AI workspace</button>
@@ -96,9 +96,12 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         <div class="eyebrow">Your creative command center</div>
         <h1 id="pageTitle">Welcome to your studio</h1>
       </div>
-      <div class="user">
-        <span style="color:var(--green)">●</span> <span id="accountEmail">My account</span>
-        <button class="logout" id="logoutBtn" type="button">Log out</button>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="gold" onclick="showPage('billing')" style="padding:11px 18px;font-size:14px">⚡ Upgrade your plan</button>
+        <div class="user">
+          <span style="color:var(--green)">●</span> <span id="accountEmail">My account</span>
+          <button class="logout" id="logoutBtn" type="button">Log out</button>
+        </div>
       </div>
     </div>
 
@@ -108,7 +111,8 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         <h2>Turn your product into a<br>high-converting video ad.</h2>
         <p>Describe your product, choose a creative direction, and save your video ad briefs for TikTok, Instagram, Facebook and YouTube Shorts.</p>
         <div class="actions">
-          <button type="button" class="gold" onclick="showPage('create')">＋ Create a video ad</button>
+          <button type="button" class="gold" onclick="showPage('billing')" style="font-size:16px;padding:14px 22px">⚡ Upgrade your plan</button>
+          <button type="button" class="secondary" onclick="showPage('create')">＋ Create a video ad</button>
           <button type="button" class="secondary" onclick="showPage('library')">View my videos</button>
         </div>
       </div>
@@ -235,6 +239,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         <p class="note">This template builder helps organize your copy. External LLM API generation is not yet connected to this tab.</p>
       </div>
     </section>
+
     <section id="billing" class="page hidden">
       <div class="card">
         <h3>Plans & Billing</h3>
@@ -251,7 +256,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
                 <li>✓ Standard turnaround</li>
               </ul>
             </div>
-            <a class="secondary" href="https://flutterwave.com/pay/pllcjmuepgqh" target="_blank" rel="noopener noreferrer" style="text-align:center">Select Starter ($49)</a>
+            <a class="secondary" href="https://flutterwave.com/pay/ltpvgjjl53bk" style="text-align:center">Select Starter ($49)</a>
           </div>
 
           <div class="plan-card featured">
@@ -265,7 +270,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
                 <li>✓ Priority studio processing</li>
               </ul>
             </div>
-            <a class="gold" href="https://flutterwave.com/pay/ia9wxercdnib" target="_blank" rel="noopener noreferrer">Select Growth ($199)</a>
+            <a class="gold" href="https://flutterwave.com/pay/xkbtmqay9qo6">Select Growth ($199)</a>
           </div>
 
           <div class="plan-card">
@@ -279,7 +284,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
                 <li>✓ Dedicated account support</li>
               </ul>
             </div>
-            <a class="secondary" href="https://flutterwave.com/pay/avsmtygeqvpu" target="_blank" rel="noopener noreferrer" style="text-align:center">Select Pro ($599)</a>
+            <a class="secondary" href="https://flutterwave.com/pay/8w9tpgszdexp" style="text-align:center">Select Pro ($599)</a>
           </div>
 
           <div class="plan-card">
@@ -293,7 +298,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
                 <li>✓ White-label exports</li>
               </ul>
             </div>
-            <a class="secondary" href="https://flutterwave.com/pay/rmsrej0pvqtc" target="_blank" rel="noopener noreferrer" style="text-align:center">Select Agency ($999)</a>
+            <a class="secondary" href="https://flutterwave.com/pay/z3ehnlrm9dwb" style="text-align:center">Select Agency ($999)</a>
           </div>
         </div>
       </div>
@@ -306,7 +311,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
   const SUPABASE_URL = "https://khdazaxbazxmgbjfnolg.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UsvCU3PMfIpzQ9ngDXmDlA_l0u8F2vh";
   const REDIRECT_URL = "https://abona-ai-media.vercel.app/";
-
 
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: {
@@ -657,5 +661,4 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 })();
 </script>
 </body>
-  </html>
-  
+</html>
