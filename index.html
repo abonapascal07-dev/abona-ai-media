@@ -79,9 +79,9 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 .hero-chat-box h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
 .hero-chat-box p{margin:2px 0 0;color:#cfd6e4;font-size:12px;max-width:620px;line-height:1.3}
 
-/* Conversational thread & compact prompt bar */
-.home-chat-thread{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:7px 9px;border-radius:12px;background:rgba(8,10,15,.72);border:1px solid rgba(255,255,255,.08)}
-.home-msg{padding:7px 10px;border-radius:11px;font-size:12px;line-height:1.38;max-width:92%}
+/* Expanded conversational thread & prompt bar */
+.home-chat-thread{min-height:195px;max-height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px 11px;border-radius:12px;background:rgba(8,10,15,.78);border:1px solid rgba(255,255,255,.1)}
+.home-msg{padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.45;max-width:92%}
 .home-msg.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);color:var(--white)}
 .home-msg.user{align-self:flex-end;background:#232914;border:1px solid #4e5d24;color:var(--white)}
 .home-prompt-bar{display:flex;align-items:center;gap:8px;background:rgba(9,11,16,.92);border:1px solid #303645;border-radius:14px;padding:5px 7px 5px 11px}
@@ -314,7 +314,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 
         <div class="home-chat-thread" id="homeChatThread">
           <div class="home-msg ai">
-            <strong>ABONA:</strong> Hey! How can I help you today? We can talk about your product, ad ideas, scripts, or email support—just tell me what you want to do first.
+            <strong>ABONA:</strong> Salut ! On peut discuter tranquillement en français ou en anglais. Dis-moi ce que tu veux faire aujourd'hui : idée de produit, script, réponse email automatique ou vidéo 9:16.
           </div>
         </div>
 
@@ -323,17 +323,17 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
             type="text"
             class="home-prompt-input"
             id="homeChatInput"
-            placeholder="Say hi, ask a question, or tell ABONA what to create..."
+            placeholder="Discute avec ABONA ou dis-lui quoi créer..."
             required
           >
           <button type="submit" class="home-prompt-send" id="homeChatSend" title="Send to ABONA">↑</button>
         </form>
 
         <div class="home-quick-chips">
-          <button type="button" class="home-chip" onclick="quickHomeChat('Hi ABONA! Let us plan a video ad for my product.')">👋 Say Hi &amp; Plan</button>
-          <button type="button" class="home-chip" onclick="quickHomeChat('Create a 9:16 TikTok ad for my store product')">🎬 Create 9:16 Ad</button>
-          <button type="button" class="home-chip" onclick="quickHomeChat('Write a 60-second hook script for my product')">✍️ Write 60s Script</button>
-          <button type="button" class="home-chip" onclick="quickHomeChat('How does automated email support work?')">📩 Email Support</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Salut ABONA, on discute de mon idée de produit ?')">💬 Discuter</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Génère une vidéo 9:16 pour mon produit e-commerce')">🎬 Générer une vidéo</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Donne-moi 3 idées de hooks pour une vidéo')">✍️ Idées de hooks</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Comment fonctionne la réponse email automatique ?')">📩 Email Auto</button>
         </div>
       </div>
 
@@ -647,6 +647,7 @@ Auth: Bearer / Account Session</div>
   let currentUser = null;
   let userVideosCache = [];
   let pendingDraftIdea = "";
+  let chatLang = "fr";
 
   const HERO_BY_MODE = {
     ugc: {
@@ -686,7 +687,7 @@ Auth: Bearer / Account Session</div>
       { title: "Claude MCP Agent", badge: "Claude", emoji: "✳", bg: "linear-gradient(135deg,#3b1d17,#191216)", prompt: "Generate a 9:16 TikTok ad using Claude MCP hook ideas for my store." },
       { title: "Gemini Studio Flow", badge: "Gemini", emoji: "✦", bg: "linear-gradient(135deg,#19283d,#0f1520)", prompt: "Generate a 60-second product storytelling video for my store." },
       { title: "ChatGPT Store Bot", badge: "ChatGPT", emoji: "💬", bg: "linear-gradient(135deg,#1d362a,#101816)", prompt: "Generate a product launch video ad for my e-commerce store." },
-      { title: "Auto-Reply Inbox", badge: "24/7 Email", emoji: "📩", bg: "linear-gradient(135deg,#2c2414,#14151c)", prompt: "How does automated email support work for my store?" }
+      { title: "Auto-Reply Inbox", badge: "24/7 Email", emoji: "📩", bg: "linear-gradient(135deg,#2c2414,#14151c)", prompt: "Comment fonctionne la réponse email automatique pour ma boutique ?" }
     ],
     showcase: [
       { title: "Luxury Macro Shot", badge: "Cinematic", emoji: "💎", bg: "linear-gradient(135deg,#3a2d16,#13151d)", prompt: "Generate a luxury macro studio showcase video for a premium product with dramatic rim lighting." },
@@ -696,36 +697,75 @@ Auth: Bearer / Account Session</div>
     ]
   };
 
+  function detectLanguage(text) {
+    const t = String(text || "").toLowerCase();
+    if (/\b(bonjour|salut|bonsoir|parle|parler|français|francais|comment|quoi|pourquoi|aide|idée|idees|idées|boutique|produit|vidéo|video|merci|ca va|ça va|quel|quelle)\b/.test(t) || /[àâçéèêëîïôùûüÿ]/.test(t)) {
+      chatLang = "fr";
+      return "fr";
+    }
+    if (/\b(hi|hello|hey|good morning|good evening|how|what|why|help|idea|ideas|store|product|video|thanks)\b/.test(t)) {
+      chatLang = "en";
+      return "en";
+    }
+    return chatLang;
+  }
+
   function isExplicitCreationRequest(text) {
     const t = String(text || "").toLowerCase().trim();
-    const greetingsOrSmalltalk = /^(hi|hello|hey|yo|bonjour|salut|good morning|good afternoon|good evening|ok|okay|thanks|thank you|cool|nice)\b/.test(t);
-    if (greetingsOrSmalltalk && t.length < 24) return false;
+    const greetingsOrSmalltalk = /^(hi|hello|hey|yo|bonjour|salut|bonsoir|good morning|good afternoon|good evening|ok|okay|thanks|thank you|merci|cool|nice|ça va|ca va)\b/.test(t);
+    if (greetingsOrSmalltalk && t.length < 28) return false;
 
-    const actionVerbs = /\b(create|generate|make|render|build|launch|produce|shoot|video|ad|clip|reel|short|génère|générer|crée|créer|lance|lancer|fais|faire)\b/i;
-    const brainstormOnly = /\b(idea|ideas|brainstorm|script|hook|how does|how do|what is|can we talk|let us talk|chat)\b/i;
+    const askLanguage = /\b(parle|parler|speak|talk)\b.*\b(français|francais|french|english|anglais)\b/i.test(t);
+    if (askLanguage) return false;
 
-    if (brainstormOnly.test(t) && !/\b(generate|render|launch|create a video|make a video|génère|lance une vidéo)\b/i.test(t)) {
-      return false;
-    }
-    return actionVerbs.test(t);
+    const brainstormOnly = /\b(idée|idées|idees|brainstorm|script|hook|hooks|comment|how does|how do|what is|can we talk|discute|discuter|parle-moi|parle moi)\b/i;
+    const explicitGenerate = /\b(generate a video|generate video|create a video|create video|make a video|render a video|launch video|génère une vidéo|générer une vidéo|crée une vidéo|créer une vidéo|fais une vidéo|lance une vidéo)\b/i;
+
+    if (explicitGenerate.test(t)) return true;
+    if (brainstormOnly.test(t)) return false;
+
+    return /\b(génère|générer|crée|créer|lance|lancer|render|generate)\b/i.test(t) && /\b(vidéo|video|ad|pub|short|reel)\b/i.test(t);
   }
 
   function buildConversationalReply(userText) {
     const raw = String(userText || "").trim();
     const lower = raw.toLowerCase();
+    const lang = detectLanguage(raw);
 
-    if (/^(hi|hello|hey|yo|bonjour|salut)\b/.test(lower)) {
-      return "Hey! Good to chat with you. Tell me what you're working on today—a product, a 9:16 video ad idea, hooks, or customer email replies—and we'll take it step by step.";
+    if (/\b(parle|parler|speak|talk)\b.*\b(français|francais|french)\b/i.test(lower)) {
+      return "Bien sûr ! On parle en français sans problème. Quel est ton produit ou ton projet aujourd'hui, et qu'est-ce que tu veux qu'on mette en place ensemble ?";
     }
-    if (lower.includes("email") || lower.includes("reply") || lower.includes("support")) {
-      return "For customer email support, you can connect your store email and Gmail App Password under Channels & Email so ABONA answers customer questions automatically. Want me to walk you through it or focus on video ads?";
+    if (/\b(parle|parler|speak|talk)\b.*\b(english|anglais)\b/i.test(lower)) {
+      return "Of course! We can chat in English anytime. What product or idea are you working on today, and how would you like to start?";
     }
-    if (lower.includes("script") || lower.includes("hook") || lower.includes("idea") || lower.includes("brainstorm")) {
+
+    if (lang === "fr") {
+      if (/^(salut|bonjour|bonsoir|coucou|hey|yo)\b/.test(lower)) {
+        return "Salut ! Je suis là, on discute tranquillement. Tu veux qu'on parle de ton produit, d'idées de vidéos courtes, de réponses clients par email, ou d'autre chose ?";
+      }
+      if (lower.includes("email") || lower.includes("mail") || lower.includes("répond") || lower.includes("support")) {
+        return "Pour les réponses email automatiques, tu relies l'adresse de ta boutique et ton mot de passe d'application Gmail dans l'onglet « Channels & Email » avec les infos de ta boutique (livraison, retours, produits). Tu veux voir comment ça marche ou parler d'autre chose ?";
+      }
+      if (lower.includes("idée") || lower.includes("idées") || lower.includes("idees") || lower.includes("hook") || lower.includes("script")) {
+        pendingDraftIdea = raw;
+        return `Bonne piste : pour « ${raw.slice(0, 65)} », on peut accrocher dès les 3 premières secondes sur un problème concret ou une démonstration rapide, puis montrer le bénéfice du produit. Si tu veux qu'on creuse l'angle ou qu'on lance la vidéo ensuite, dis-le-moi.`;
+      }
       pendingDraftIdea = raw;
-      return `Let's shape that idea first! For "${raw.slice(0, 65)}", try opening in the first 3 seconds with a clear viewer pain point or quick demo, then show the product solving it. Whenever you're ready, tell me "generate the video for this" and I'll launch it.`;
+      return `Je te suis sur « ${raw.slice(0, 70)} ». Dis-moi quel est ton objectif ou ton public cible : on peut en discuter d'abord, et dès que tu veux générer la vidéo, tu me le demandes.`;
+    } else {
+      if (/^(hi|hello|hey|yo)\b/.test(lower)) {
+        return "Hey! We can chat naturally first. What are you working on today—a product, video hooks, customer email replies, or something else?";
+      }
+      if (lower.includes("email") || lower.includes("reply") || lower.includes("support")) {
+        return "For automated email replies, you can connect your store email and Gmail App Password under Channels & Email along with your store info. Want to walk through that or talk about your videos first?";
+      }
+      if (lower.includes("idea") || lower.includes("ideas") || lower.includes("hook") || lower.includes("script")) {
+        pendingDraftIdea = raw;
+        return `Let's shape that around "${raw.slice(0, 65)}". A strong opening hook in the first 3 seconds plus clear product proof usually works best. Tell me what angle you prefer, or say "generate the video" when you're ready.`;
+      }
+      pendingDraftIdea = raw;
+      return `Got it—we're talking about "${raw.slice(0, 70)}". Tell me a bit more about your goal or audience, and say "generate" whenever you want me to create the video.`;
     }
-    pendingDraftIdea = raw;
-    return `Got it—we're talking about "${raw.slice(0, 70)}". Tell me your target audience, main benefit, or style (UGC, hook, or showcase), and say "generate" whenever you want me to create the video.`;
   }
 
   function appendHomeChatMessage(role, text) {
@@ -733,12 +773,12 @@ Auth: Bearer / Account Session</div>
     if (!thread) return;
     const div = document.createElement("div");
     div.className = "home-msg " + role;
-    div.innerHTML = `<strong>${role === "user" ? "You" : "ABONA"}:</strong> ${escapeHtml(text)}`;
+    div.innerHTML = `<strong>${role === "user" ? (chatLang === "fr" ? "Toi" : "You") : "ABONA"}:</strong> ${escapeHtml(text)}`;
     thread.appendChild(div);
     thread.scrollTop = thread.scrollHeight;
   }
 
-  async function createAndLaunchVideoJob(ideaText, sourceChannel) {
+  async function createAndLaunchVideoJob(ideaText) {
     if (!currentUser) return;
     const finalIdea = (ideaText && ideaText.trim()) || pendingDraftIdea || "9:16 product video ad";
     const autoTitle = finalIdea.split(/\s+/).slice(0, 5).join(" ") + (finalIdea.split(/\s+/).length > 5 ? "..." : "");
@@ -747,7 +787,9 @@ Auth: Bearer / Account Session</div>
 
     const statusBubble = appendChatMessage(
       "ai",
-      `On it! Generating your 9:16 video preview for <strong>${escapeHtml(targetPlatform)}</strong>... ⏳`
+      chatLang === "fr"
+        ? `C'est lancé ! Je génère l'aperçu vidéo 9:16 pour ${targetPlatform}...`
+        : `On it! Generating your 9:16 video preview for ${targetPlatform}...`
     );
 
     try {
@@ -765,7 +807,7 @@ Auth: Bearer / Account Session</div>
       }
       await loadAdBriefs();
     } catch (err) {
-      statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Error: ${escapeHtml(err.message)}</span>`;
+      statusBubble.innerHTML = `<strong>ABONA:</strong> <span style="color:var(--red)">Error: ${escapeHtml(err.message)}</span>`;
     }
   }
 
@@ -787,13 +829,19 @@ Auth: Bearer / Account Session</div>
       const text = (input?.value || "").trim();
       if (!text) return;
 
+      detectLanguage(text);
       appendHomeChatMessage("user", text);
       input.value = "";
       if (sendBtn) sendBtn.disabled = true;
 
       if (isExplicitCreationRequest(text)) {
-        appendHomeChatMessage("ai", "Understood—I'll create that for you now rather than just talking about it.");
-        await createAndLaunchVideoJob(text, "home");
+        appendHomeChatMessage(
+          "ai",
+          chatLang === "fr"
+            ? "D'accord, je lance la création de la vidéo maintenant."
+            : "Understood—I'll launch video creation now."
+        );
+        await createAndLaunchVideoJob(text);
       } else {
         const reply = buildConversationalReply(text);
         appendHomeChatMessage("ai", reply);
@@ -852,12 +900,6 @@ Auth: Bearer / Account Session</div>
     if (homeInput) {
       homeInput.value = promptText;
       homeInput.focus();
-    }
-    showPage("create");
-    const input = document.getElementById("chatPromptInput");
-    if (input) {
-      input.value = promptText;
-      input.focus();
     }
   };
 
@@ -1422,6 +1464,7 @@ Auth: Bearer / Account Session</div>
     const ideaText = chatPromptInput.value.trim();
     if (!ideaText) return;
 
+    detectLanguage(ideaText);
     const autoTitle = ideaText.split(/\s+/).slice(0, 5).join(" ") + (ideaText.split(/\s+/).length > 5 ? "..." : "");
     const selectedStyle = document.getElementById("chatStyle").value;
     const targetPlatform = document.getElementById("targetPlatform").value;
