@@ -102,7 +102,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     <div class="subbrand">AUTOPILOT STUDIO</div>
     <nav class="nav" id="sidebarNav">
       <button type="button" class="active" data-page="overview"><b>⌂</b> Overview</button>
-      <button type="button" data-page="create"><b>✦</b> Create an ad</button>
+      <button type="button" class="data-page" data-page="create"><b>✦</b> Create an ad</button>
       <button type="button" data-page="library"><b>▣</b> My videos</button>
       <button type="button" data-page="connections"><b>◎</b> TikTok & YouTube</button>
       <button type="button" data-page="ai"><b>◈</b> AI script lab</button>
@@ -342,7 +342,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
 <script>
 (function () {
-  const SUPABASE_URL = "https://khdarazkbazkwgbjfrolg.supabase.co";
+  const SUPABASE_URL = "https://khdazaxbazxmgbjfnolg.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bsvLU3PMfiprQ0rgGxMdIA_lOu8F2vh";
   const REDIRECT_URL = "https://abona-ai-media.vercel.app/";
   const ENGINE_URL = "https://abona-ai-media.onrender.com";
@@ -462,20 +462,22 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     if (!currentUser) return;
     const ytStatus = document.getElementById("youtubeStatus");
     const statConnected = document.getElementById("statConnectedChannels");
-    const { data } = await supabaseClient
-      .from("social_accounts")
-      .select("platform, channel_name")
-      .eq("user_id", currentUser.id);
+    try {
+      const { data } = await supabaseClient
+        .from("social_accounts")
+        .select("platform, channel_name")
+        .eq("user_id", currentUser.id);
 
-    const accounts = data || [];
-    const ytAcc = accounts.find(a => a.platform === "youtube");
-    if (ytAcc && ytStatus) {
-      ytStatus.innerHTML = `<span style="color:var(--green)">● Connected (${escapeHtml(ytAcc.channel_name || "YouTube")})</span>`;
-    }
-    if (statConnected) {
-      const count = accounts.filter(a => a.platform === "youtube" || a.platform === "tiktok").length;
-      statConnected.textContent = `${count} / 2`;
-    }
+      const accounts = data || [];
+      const ytAcc = accounts.find(a => a.platform === "youtube");
+      if (ytAcc && ytStatus) {
+        ytStatus.innerHTML = `<span style="color:var(--green)">● Connected (${escapeHtml(ytAcc.channel_name || "YouTube")})</span>`;
+      }
+      if (statConnected) {
+        const count = accounts.filter(a => a.platform === "youtube" || a.platform === "tiktok").length;
+        statConnected.textContent = `${count} / 2`;
+      }
+    } catch (_) {}
   }
 
   async function loadSavedEmailStatus() {
@@ -529,20 +531,44 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       const password = authPassword.value;
 
       if (authMode === "signin") {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        if (data && data.user) {
+        const res = await fetch(`${ENGINE_URL}/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Invalid email or password.");
+
+        if (data.access_token && data.refresh_token) {
+          try {
+            await supabaseClient.auth.setSession({
+              access_token: data.access_token,
+              refresh_token: data.refresh_token
+            });
+          } catch (_) {}
+        }
+        if (data.user) {
           setAuthMessage("Signed in successfully.", "success");
           showDashboard(data.user);
         }
       } else if (authMode === "signup") {
-        const { data, error } = await supabaseClient.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: REDIRECT_URL }
+        const res = await fetch(`${ENGINE_URL}/api/auth/signup`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, emailRedirectTo: REDIRECT_URL })
         });
-        if (error) throw error;
-        if (data && data.session && data.user) {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not create account.");
+
+        if (data.access_token && data.refresh_token) {
+          try {
+            await supabaseClient.auth.setSession({
+              access_token: data.access_token,
+              refresh_token: data.refresh_token
+            });
+          } catch (_) {}
+        }
+        if (data.session && data.user) {
           setAuthMessage("Account created! Your 1 free video credit is ready.", "success");
           showDashboard(data.user);
         } else {
@@ -580,7 +606,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
   logoutBtn.addEventListener("click", async () => {
     logoutBtn.disabled = true;
-    await supabaseClient.auth.signOut();
+    try { await supabaseClient.auth.signOut(); } catch (_) {}
     logoutBtn.disabled = false;
     showLoginScreen();
   });
@@ -911,58 +937,62 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     const statSavedBriefs = document.getElementById("statSavedBriefs");
     const statTrialCredit = document.getElementById("statTrialCredit");
 
-    const { data, error } = await supabaseClient
-      .from("ad_requests")
-      .select("*")
-      .order("created_at", { ascending: false });
+    try {
+      const { data, error } = await supabaseClient
+        .from("ad_requests")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-    if (error) {
-      overviewRecentList.innerHTML = `<p class="muted">Database not ready yet (${escapeHtml(error.message)}).</p>`;
-      videosGrid.innerHTML = `<p class="muted">Run the SQL setup in Supabase to enable cloud storage for your campaigns.</p>`;
-      return;
-    }
+      if (error) {
+        overviewRecentList.innerHTML = `<p class="muted">Database not ready yet (${escapeHtml(error.message)}).</p>`;
+        videosGrid.innerHTML = `<p class="muted">Run the SQL setup in Supabase to enable cloud storage for your campaigns.</p>`;
+        return;
+      }
 
-    const items = data || [];
-    statSavedBriefs.textContent = String(items.length);
-    if (items.length > 0) {
-      statTrialCredit.textContent = "Used (1/1)";
-      statTrialCredit.style.color = "var(--gold)";
-    }
+      const items = data || [];
+      statSavedBriefs.textContent = String(items.length);
+      if (items.length > 0) {
+        statTrialCredit.textContent = "Used (1/1)";
+        statTrialCredit.style.color = "var(--gold)";
+      }
 
-    if (items.length === 0) {
-      overviewRecentList.innerHTML = `<p class="muted">No video campaigns yet. Click "Open AI Video Chat" to type your first idea.</p>`;
-      videosGrid.innerHTML = `<p class="muted">Your generated 60s video ads will appear here.</p>`;
-      return;
-    }
+      if (items.length === 0) {
+        overviewRecentList.innerHTML = `<p class="muted">No video campaigns yet. Click "Open AI Video Chat" to type your first idea.</p>`;
+        videosGrid.innerHTML = `<p class="muted">Your generated 60s video ads will appear here.</p>`;
+        return;
+      }
 
-    overviewRecentList.innerHTML = items.slice(0, 3).map(item => `
-      <div class="social">
-        <div>
-          <strong>${escapeHtml(item.product_name)}</strong><br>
-          <small class="muted">${escapeHtml(item.creative_direction)} • ${escapeHtml(item.target_platform)}</small>
+      overviewRecentList.innerHTML = items.slice(0, 3).map(item => `
+        <div class="social">
+          <div>
+            <strong>${escapeHtml(item.product_name)}</strong><br>
+            <small class="muted">${escapeHtml(item.creative_direction)} • ${escapeHtml(item.target_platform)}</small>
+          </div>
+          <span style="color:${String(item.status || "").startsWith("Completed") ? "var(--green)" : "var(--gold)"};font-size:12px">${escapeHtml(item.status || "Queued")}</span>
         </div>
-        <span style="color:${String(item.status || "").startsWith("Completed") ? "var(--green)" : "var(--gold)"};font-size:12px">${escapeHtml(item.status || "Queued")}</span>
-      </div>
-    `).join("");
+      `).join("");
 
-    videosGrid.innerHTML = items.map(item => `
-      <div class="sample">
-        <div class="thumb">
-          ${item.video_url
-            ? `<video src="${escapeHtml(item.video_url)}" controls playsinline></video>`
-            : `🎬`}
+      videosGrid.innerHTML = items.map(item => `
+        <div class="sample">
+          <div class="thumb">
+            ${item.video_url
+              ? `<video src="${escapeHtml(item.video_url)}" controls playsinline></video>`
+              : `🎬`}
+          </div>
+          <div class="sample-body">
+            <span class="badge">${escapeHtml(item.target_platform)}</span>
+            <strong>${escapeHtml(item.product_name)}</strong>
+            <p class="muted" style="font-size:13px;margin:6px 0">${escapeHtml(item.product_description)}</p>
+            <small>Format: ${escapeHtml(item.creative_direction)} • ${escapeHtml(item.status)}</small>
+            ${item.video_url
+              ? `<div style="margin-top:10px"><a class="gold" href="${escapeHtml(item.video_url)}" target="_blank" rel="noopener">Download Video</a></div>`
+              : ``}
+          </div>
         </div>
-        <div class="sample-body">
-          <span class="badge">${escapeHtml(item.target_platform)}</span>
-          <strong>${escapeHtml(item.product_name)}</strong>
-          <p class="muted" style="font-size:13px;margin:6px 0">${escapeHtml(item.product_description)}</p>
-          <small>Format: ${escapeHtml(item.creative_direction)} • ${escapeHtml(item.status)}</small>
-          ${item.video_url
-            ? `<div style="margin-top:10px"><a class="gold" href="${escapeHtml(item.video_url)}" target="_blank" rel="noopener">Download Video</a></div>`
-            : ``}
-        </div>
-      </div>
-    `).join("");
+      `).join("");
+    } catch (_) {
+      overviewRecentList.innerHTML = `<p class="muted">Campaigns will appear once network sync completes.</p>`;
+    }
   }
 
   document.getElementById("generateScriptBtn").addEventListener("click", () => {
@@ -987,8 +1017,6 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     }
     if (session && session.user) {
       showDashboard(session.user);
-    } else {
-      showLoginScreen();
     }
   });
 
@@ -998,10 +1026,14 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       setAuthMode("recovery");
       return;
     }
-    const { data } = await supabaseClient.auth.getSession();
-    if (data && data.session && data.session.user) {
-      showDashboard(data.session.user);
-    } else {
+    try {
+      const { data } = await supabaseClient.auth.getSession();
+      if (data && data.session && data.session.user) {
+        showDashboard(data.session.user);
+      } else {
+        showLoginScreen();
+      }
+    } catch (_) {
       showLoginScreen();
     }
   })();
