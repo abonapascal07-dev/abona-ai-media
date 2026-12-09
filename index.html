@@ -34,7 +34,7 @@ aside{background:#0c111a;border-right:1px solid var(--line);padding:25px 17px;di
 .plan{margin-top:auto;background:linear-gradient(145deg,#1b2635,#111722);border:1px solid var(--line);border-radius:15px;padding:15px}.plan small{color:var(--muted)}.plan strong{display:block;margin:6px 0}.progress{height:6px;background:#2a3544;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;width:100%;height:100%;background:var(--green)}
 main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:28px;margin:4px 0}.user{border:1px solid var(--line);background:var(--panel);padding:7px 9px 7px 13px;border-radius:30px;color:#dbe3ed;display:flex;align-items:center;gap:10px;max-width:55%}.user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.logout{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:20px;padding:6px 10px;font-size:12px;flex-shrink:0}
 .grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px}.hero{background:radial-gradient(circle at 85% 10%,#493a20 0,transparent 35%),linear-gradient(125deg,#182334,#111722);padding:27px}.hero h2{font-size:26px;line-height:1.2;margin:8px 0}.hero p{color:#c0cad6;max-width:620px}.gold{background:var(--gold);color:#141414;border:0;border-radius:9px;padding:12px 17px;font-weight:750;display:inline-block;text-align:center}.secondary{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:9px;padding:11px 15px;display:inline-block}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.card h3{margin:0 0 5px;font-size:17px}.muted{color:var(--muted)}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
-.field{width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none;margin-top:6px;margin-bottom:14px}.field:focus{border-color:var(--gold)}textarea.field{min-height:110px;resize:vertical}
+.field{width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none;margin-top:6px;margin-bottom:14px}.field:focus{border-color:var(--gold)}textarea.field{min-height:90px;resize:vertical}
 .socials{display:grid;gap:9px;margin-top:13px}.social{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d141f;border:1px solid var(--line);border-radius:11px;padding:12px}.connect-btn{background:#1b2635;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:8px 13px;font-weight:600}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.sample{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141f;display:flex;flex-direction:column;justify-content:space-between}.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#28384a,#73562e);display:grid;place-items:center;font-size:28px;overflow:hidden}.thumb video{width:100%;height:100%;object-fit:cover}.sample-body{padding:12px}.sample small{color:var(--muted)}.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:#1b2635;color:var(--gold);border:1px solid #3b3526;margin-bottom:6px}
 .plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.plan-card{background:#0d141f;border:1px solid var(--line);border-radius:15px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.plan-card.featured{border-color:var(--gold);background:linear-gradient(180deg,#1f1c14,#0d141f)}.plan-price{font-size:28px;font-weight:800;margin:10px 0}.plan-price small{font-size:13px;font-weight:400;color:var(--muted)}.plan-features{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:8px;font-size:13px;color:#c8d1dc}
 .section{margin-top:20px}.hidden{display:none !important}.note{font-size:12px;color:var(--muted);margin-top:12px}
@@ -245,6 +245,19 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
           </div>
         </div>
         <div class="auth-message" id="socialConnectMsg" role="status"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3>Auto-Reply Email Support</h3>
+        <p class="muted">Connecte l'email de ta boutique : ABONA lit les messages clients et répond automatiquement.</p>
+        <input id="clientEmailInput" class="field" type="email" placeholder="contact@taboutique.com">
+        <input id="clientAppPassInput" class="field" type="password" placeholder="App Password (16 caractères Gmail)">
+        <textarea id="storeContextInput" class="field" rows="3" placeholder="Infos boutique : délais de livraison, politique de retour, produits..."></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" class="gold" onclick="connectClientEmail()">Connect Email</button>
+          <button type="button" class="secondary" onclick="triggerEmailCheck()">Tester les réponses maintenant</button>
+        </div>
+        <div id="emailConnectStatus" style="margin-top:10px;font-size:13px;"></div>
       </div>
     </section>
 
@@ -594,6 +607,46 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       msg.className = "auth-message success";
       msg.textContent = platform + " OAuth authorization will open once your backend API credentials are linked. Your selection has been noted.";
     }
+  };
+
+  window.connectClientEmail = async function () {
+    const statusEl = document.getElementById("emailConnectStatus");
+    const email_address = document.getElementById("clientEmailInput").value.trim();
+    const app_password = document.getElementById("clientAppPassInput").value.trim().replace(/\s+/g, "");
+    const store_context = document.getElementById("storeContextInput").value.trim();
+
+    if (!currentUser || !email_address || !app_password) {
+      statusEl.style.color = "#f87171";
+      statusEl.textContent = "Renseigne ton email et ton App Password.";
+      return;
+    }
+
+    statusEl.style.color = "#eab308";
+    statusEl.textContent = "Vérification de la boîte mail...";
+
+    const res = await fetch(`${ENGINE_URL}/api/connect-email`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: currentUser.id, email_address, app_password, store_context })
+    });
+    const data = await res.json();
+
+    statusEl.style.color = data.ok ? "#22c55e" : "#f87171";
+    statusEl.textContent = data.ok ? `✓ ${data.message}` : `✕ ${data.error}`;
+  };
+
+  window.triggerEmailCheck = async function () {
+    const statusEl = document.getElementById("emailConnectStatus");
+    statusEl.style.color = "#eab308";
+    statusEl.textContent = "Lecture des nouveaux messages et envoi des réponses IA...";
+    const res = await fetch(`${ENGINE_URL}/api/process-emails`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: currentUser?.id })
+    });
+    const data = await res.json();
+    statusEl.style.color = data.ok ? "#22c55e" : "#f87171";
+    statusEl.textContent = data.ok ? `✓ ${data.repliedCount} réponse(s) envoyée(s).` : `✕ ${data.error}`;
   };
 
   document.querySelectorAll("#sidebarNav button").forEach((btn) => {
