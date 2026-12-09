@@ -249,15 +249,13 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
       <div class="card" style="margin-top:16px;">
         <h3>Auto-Reply Email Support</h3>
-        <p class="muted">Connecte l'email de ta boutique : ABONA lit les messages clients et répond automatiquement.</p>
+        <p class="muted">Connecte l'email de ta boutique : ABONA l'enregistre et répond automatiquement à chaque message client.</p>
         <input id="clientEmailInput" class="field" type="email" placeholder="contact@taboutique.com">
-        <input id="clientAppPassInput" class="field" type="password" placeholder="App Password (16 caractères Gmail)">
+        <input id="clientAppPassInput" class="field" type="password" placeholder="App Password (16 lettres Gmail)">
         <textarea id="storeContextInput" class="field" rows="3" placeholder="Infos boutique : délais de livraison, politique de retour, produits..."></textarea>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
-          <button type="button" class="gold" onclick="connectClientEmail()">Connect Email</button>
-          <button type="button" class="secondary" onclick="triggerEmailCheck()">Tester les réponses maintenant</button>
-        </div>
-        <div id="emailConnectStatus" style="margin-top:10px;font-size:13px;"></div>
+        <button id="connectEmailBtn" type="button" class="gold" style="width:100%;" onclick="connectClientEmail()">Connecter ABONA à l'email</button>
+        <div id="emailConnectedBadge" class="hidden" style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(101,214,161,0.12);border:1px solid rgba(101,214,161,0.35);color:var(--green);font-size:13px;font-weight:600;"></div>
+        <div id="emailConnectStatus" style="margin-top:10px;font-size:13px;color:var(--red);"></div>
       </div>
     </section>
 
@@ -269,8 +267,8 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
           <label class="auth-label" for="hookProduct">Product or Idea</label>
           <input class="field" id="hookProduct" type="text" placeholder="e.g., HydroGlow Facial Mist">
           <label class="auth-label" for="hookBenefit">Main Customer Benefit</label>
-          <input class="field" id="hookBenefit" type="text" placeholder="e.g., Instant hydration in 5 seconds without ruining makeup">
-          <button type="button" class="gold" id="generateScriptBtn">Preview 60s Ad Script</button>
+          <input class="field" id="hookBenefit" type="text" placeholder="e.g., Instant hydration in 5 seconds without sticky residue">
+          <button class="gold" id="generateScriptBtn" type="button">Preview 60s Ad Script</button>
         </div>
         <div id="scriptOutput" class="card section hidden" style="background:#0d141f"></div>
       </div>
@@ -279,7 +277,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     <section id="billing" class="page hidden">
       <div class="card">
         <h3>Autopilot Plans & Weekly Publishing</h3>
-        <p class="muted">Start with 1 free test video. Upgrade anytime to automate weekly AI video creation and publishing to TikTok & YouTube Shorts.</p>
+        <p class="muted">Start with 1 free test video. Upgrade anytime to automate weekly AI video creation and publishing.</p>
         <div class="plans-grid">
           <div class="plan-card">
             <div>
@@ -287,12 +285,12 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
               <div class="plan-price">$49 <small>/ month</small></div>
               <p class="muted">Consistent weekly presence on TikTok & YouTube Shorts.</p>
               <ul class="plan-features">
-                <li>✓ <strong>3 AI videos published / week</strong> (12/mo)</li>
+                <li>✓ <strong>3 AI videos published / week</strong> (~12/mo)</li>
                 <li>✓ Up to 60 seconds per video (9:16)</li>
                 <li>✓ Auto-post to TikTok & YouTube</li>
               </ul>
             </div>
-            <a class="secondary" href="https://flutterwave.com/pay/ltpvgjjl53bk" style="text-align:center">Select Starter ($49)</a>
+            <a class="secondary" href="https://flutterwave.com/pay/ltpwgjy53bk" style="text-align:center">Select Starter ($49)</a>
           </div>
 
           <div class="plan-card featured">
@@ -306,7 +304,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
                 <li>✓ Auto-post to TikTok & YouTube</li>
               </ul>
             </div>
-            <a class="gold" href="https://flutterwave.com/pay/xkbtmqay9qo6">Select Growth ($199)</a>
+            <a class="gold" href="https://flutterwave.com/pay/xkbcmuuy9uq6" style="text-align:center">Select Growth ($199)</a>
           </div>
 
           <div class="plan-card">
@@ -320,7 +318,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
                 <li>✓ Multi-channel auto-scheduling</li>
               </ul>
             </div>
-            <a class="secondary" href="https://flutterwave.com/pay/8w9tpgszdexp" style="text-align:center">Select Pro ($599)</a>
+            <a class="secondary" href="https://flutterwave.com/pay/8w0tpgszdexp" style="text-align:center">Select Pro ($599)</a>
           </div>
 
           <div class="plan-card">
@@ -334,7 +332,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
                 <li>✓ Priority rendering & white-label</li>
               </ul>
             </div>
-            <a class="secondary" href="https://flutterwave.com/pay/z3ehnlrm9dwb" style="text-align:center">Select Agency ($999)</a>
+            <a class="secondary" href="https://flutterwave.com/pay/z3e0hlnm60wb" style="text-align:center">Select Agency ($999)</a>
           </div>
         </div>
       </div>
@@ -344,8 +342,8 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
 <script>
 (function () {
-  const SUPABASE_URL = "https://khdazaxbazxmgbjfnolg.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UsvCU3PMfIpzQ9ngDXmDlA_l0u8F2vh";
+  const SUPABASE_URL = "https://khdarazkbazkwgbjfrolg.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bsvLU3PMfiprQ0rgGxMdIA_lOu8F2vh";
   const REDIRECT_URL = "https://abona-ai-media.vercel.app/";
   const ENGINE_URL = "https://abona-ai-media.onrender.com";
 
@@ -432,6 +430,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     checkYouTubeQueryStatus();
     loadSocialAccounts();
     loadAdBriefs();
+    loadSavedEmailStatus();
   }
 
   function showLoginScreen() {
@@ -469,14 +468,35 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       .eq("user_id", currentUser.id);
 
     const accounts = data || [];
-    const ytAcc = accounts.find((a) => a.platform === "youtube");
+    const ytAcc = accounts.find(a => a.platform === "youtube");
     if (ytAcc && ytStatus) {
       ytStatus.innerHTML = `<span style="color:var(--green)">● Connected (${escapeHtml(ytAcc.channel_name || "YouTube")})</span>`;
     }
     if (statConnected) {
-      const count = accounts.filter((a) => a.platform === "youtube" || a.platform === "tiktok").length;
+      const count = accounts.filter(a => a.platform === "youtube" || a.platform === "tiktok").length;
       statConnected.textContent = `${count} / 2`;
     }
+  }
+
+  async function loadSavedEmailStatus() {
+    if (!currentUser) return;
+    const badge = document.getElementById("emailConnectedBadge");
+    const btn = document.getElementById("connectEmailBtn");
+    const emailInput = document.getElementById("clientEmailInput");
+    const contextInput = document.getElementById("storeContextInput");
+    try {
+      const res = await fetch(`${ENGINE_URL}/api/email-status/${encodeURIComponent(currentUser.id)}`);
+      const data = await res.json();
+      if (data.connected && data.email) {
+        if (emailInput && !emailInput.value) emailInput.value = data.email;
+        if (contextInput && !contextInput.value && data.store_context) contextInput.value = data.store_context;
+        if (badge) {
+          badge.classList.remove("hidden");
+          badge.textContent = `✓ ${data.email} connecté et enregistré — ABONA répond automatiquement`;
+        }
+        if (btn) btn.textContent = "Mettre à jour la connexion";
+      }
+    } catch (_) {}
   }
 
   signInTab.addEventListener("click", () => setAuthMode("signin"));
@@ -575,11 +595,11 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
   };
 
   window.showPage = function (pageId) {
-    document.querySelectorAll(".page").forEach((el) => el.classList.add("hidden"));
+    document.querySelectorAll(".page").forEach(el => el.classList.add("hidden"));
     const target = document.getElementById(pageId);
     if (target) target.classList.remove("hidden");
 
-    document.querySelectorAll("#sidebarNav button").forEach((btn) => {
+    document.querySelectorAll("#sidebarNav button").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.page === pageId);
     });
 
@@ -587,6 +607,9 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     if (pageId === "create") {
       const input = document.getElementById("chatPromptInput");
       if (input) input.focus();
+    }
+    if (pageId === "connections") {
+      loadSavedEmailStatus();
     }
   };
 
@@ -603,53 +626,65 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       window.location.href = `${ENGINE_URL}/auth/youtube?user_id=${encodeURIComponent(currentUser.id)}`;
       return;
     }
+
     if (msg) {
       msg.className = "auth-message success";
-      msg.textContent = platform + " OAuth authorization will open once your backend API credentials are linked. Your selection has been noted.";
+      msg.textContent = platform + " OAuth authorization will open once your backend API credentials are linked. Your account is ready.";
     }
   };
 
   window.connectClientEmail = async function () {
     const statusEl = document.getElementById("emailConnectStatus");
+    const badgeEl = document.getElementById("emailConnectedBadge");
+    const btnEl = document.getElementById("connectEmailBtn");
     const email_address = document.getElementById("clientEmailInput").value.trim();
     const app_password = document.getElementById("clientAppPassInput").value.trim().replace(/\s+/g, "");
     const store_context = document.getElementById("storeContextInput").value.trim();
 
+    if (statusEl) {
+      statusEl.style.color = "var(--red)";
+      statusEl.textContent = "";
+    }
+
     if (!currentUser || !email_address || !app_password) {
-      statusEl.style.color = "#f87171";
-      statusEl.textContent = "Renseigne ton email et ton App Password.";
+      if (statusEl) statusEl.textContent = "Renseigne ton email et ton App Password.";
       return;
     }
 
-    statusEl.style.color = "#eab308";
-    statusEl.textContent = "Vérification de la boîte mail...";
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = "Connexion en cours...";
+    }
 
-    const res = await fetch(`${ENGINE_URL}/api/connect-email`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user_id: currentUser.id, email_address, app_password, store_context })
-    });
-    const data = await res.json();
+    try {
+      const res = await fetch(`${ENGINE_URL}/api/connect-email`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: currentUser.id, email_address, app_password, store_context })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Erreur de connexion");
+      }
 
-    statusEl.style.color = data.ok ? "#22c55e" : "#f87171";
-    statusEl.textContent = data.ok ? `✓ ${data.message}` : `✕ ${data.error}`;
+      if (badgeEl) {
+        badgeEl.classList.remove("hidden");
+        badgeEl.textContent = `✓ ${email_address} connecté et enregistré — ABONA répond automatiquement`;
+      }
+      if (btnEl) btnEl.textContent = "Mettre à jour la connexion";
+    } catch (err) {
+      if (badgeEl) badgeEl.classList.add("hidden");
+      if (statusEl) {
+        statusEl.style.color = "var(--red)";
+        statusEl.textContent = "✗ " + err.message;
+      }
+      if (btnEl) btnEl.textContent = "Connecter ABONA à l'email";
+    } finally {
+      if (btnEl) btnEl.disabled = false;
+    }
   };
 
-  window.triggerEmailCheck = async function () {
-    const statusEl = document.getElementById("emailConnectStatus");
-    statusEl.style.color = "#eab308";
-    statusEl.textContent = "Lecture des nouveaux messages et envoi des réponses IA...";
-    const res = await fetch(`${ENGINE_URL}/api/process-emails`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user_id: currentUser?.id })
-    });
-    const data = await res.json();
-    statusEl.style.color = data.ok ? "#22c55e" : "#f87171";
-    statusEl.textContent = data.ok ? `✓ ${data.repliedCount} réponse(s) envoyée(s).` : `✕ ${data.error}`;
-  };
-
-  document.querySelectorAll("#sidebarNav button").forEach((btn) => {
+  document.querySelectorAll("#sidebarNav button").forEach(btn => {
     btn.addEventListener("click", () => showPage(btn.dataset.page));
   });
 
@@ -668,7 +703,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
   window.confirmPublishVideo = async function (briefId, bubbleId) {
     const bubble = document.getElementById(bubbleId);
     if (bubble) {
-      bubble.innerHTML = `<div class="msg-meta">ABONA AI</div>Publishing your confirmed video to YouTube Shorts... 🚀`;
+      bubble.innerHTML = `<div class="msg-meta">ABONA AI</div>Publishing your confirmed video to YouTube Shorts... ⏳`;
     }
     try {
       const res = await fetch(`${ENGINE_URL}/api/publish-video`, {
@@ -680,9 +715,9 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       await loadAdBriefs();
       if (bubble) {
         if (res.ok && data.ok) {
-          bubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--green)">✓ Confirmed & published! Your video is now live on YouTube Shorts.</span>`;
+          bubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--green)">✓ Confirmed & Published! Your video is now live.</span>`;
         } else {
-          bubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Publish error: ${escapeHtml(data.error || "Failed")}</span>`;
+          bubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Publish error: ${escapeHtml(data.error || "Please connect your channel first.")}</span>`;
         }
       }
     } catch (err) {
@@ -697,8 +732,8 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     if (!box) return;
     box.classList.remove("hidden");
     box.innerHTML = `
-      <input type="text" id="modify-input-${bubbleId}" class="modify-input" value="${escapeHtml(currentPrompt)}" placeholder="Describe your changes...">
-      <button type="button" class="gold" style="padding:7px 12px;font-size:12px" onclick="submitModifiedVideo('${briefId}', '${bubbleId}')">Regenerate Video ✦</button>
+      <input type="text" id="modify-input-${bubbleId}" class="modify-input" value="${escapeHtml(currentPrompt)}" placeholder="Describe how you want to modify this video...">
+      <button type="button" class="gold" style="padding:7px 12px;font-size:12px" onclick="submitModifiedVideo('${briefId}', '${bubbleId}')">Regenerate Video ↻</button>
     `;
   };
 
@@ -738,7 +773,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     }
   };
 
-  document.querySelectorAll("#chatPills .pill-btn").forEach((btn) => {
+  document.querySelectorAll("#chatPills .pill-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       chatPromptInput.value = btn.dataset.prompt;
       chatPromptInput.focus();
@@ -772,7 +807,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     } catch (err) {
       console.error("Video engine error:", err);
       if (statusBubble) {
-        statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Engine connection error. Check your server status.</span>`;
+        statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Engine connection error. Please try again.</span>`;
       }
     }
   }
@@ -791,13 +826,13 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
           if (statusBubble) {
             statusBubble.innerHTML = `
               <div class="msg-meta">ABONA AI</div>
-              <span style="color:var(--gold)">🎬 Video ready! Check the preview below:</span>
+              <span style="color:var(--gold)">✓ Video ready! Check the preview below.</span>
               <div style="margin-top:10px;border-radius:12px;overflow:hidden;max-width:280px">
                 <video src="${escapeHtml(data.video_url)}" controls playsinline style="width:100%;display:block"></video>
               </div>
               <div class="review-actions">
                 <button type="button" class="btn-confirm" onclick="confirmPublishVideo('${brief.id}', '${bubbleId}')">✓ Confirm & Publish</button>
-                <button type="button" class="btn-modify" onclick="openModifyVideoBox('${brief.id}', '${bubbleId}', ${JSON.stringify(brief.product_description || '')})">✎ Modify</button>
+                <button type="button" class="btn-modify" onclick="openModifyVideoBox('${brief.id}', '${bubbleId}', '${escapeHtml(brief.product_description)}')">✎ Modify</button>
               </div>
               <div id="modify-box-${bubbleId}" class="modify-box hidden"></div>
             `;
@@ -806,7 +841,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         } else if (data.status === "Failed" || String(data.status || "").startsWith("Error:")) {
           clearInterval(timer);
           if (statusBubble) {
-            statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">${escapeHtml(data.status || "Video rendering stopped.")}</span>`;
+            statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">${escapeHtml(data.status)}</span>`;
           }
         }
       } catch (e) {
@@ -839,13 +874,13 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     );
 
     try {
-      const { data, error } = await supabaseClient.from("ad_requests").insert([{
+      const { data, error } = await supabaseClient.from("ad_requests").insert({
         user_id: currentUser.id,
         product_name: autoTitle,
         product_description: ideaText,
         creative_direction: selectedStyle,
         target_platform: targetPlatform
-      }]).select().single();
+      }).select().single();
 
       if (error) throw error;
 
@@ -855,7 +890,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
       await loadAdBriefs();
     } catch (err) {
-      statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Error: ${escapeHtml(err.message || "Could not queue video.")}</span>`;
+      statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Error: ${escapeHtml(err.message)}</span>`;
     } finally {
       saveBriefBtn.disabled = false;
     }
@@ -900,17 +935,17 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       return;
     }
 
-    overviewRecentList.innerHTML = items.slice(0, 3).map((item) => `
+    overviewRecentList.innerHTML = items.slice(0, 3).map(item => `
       <div class="social">
         <div>
           <strong>${escapeHtml(item.product_name)}</strong><br>
           <small class="muted">${escapeHtml(item.creative_direction)} • ${escapeHtml(item.target_platform)}</small>
         </div>
-        <span style="color:${String(item.status || "").startsWith("Completed") ? "var(--green)" : "var(--gold)"};font-size:12px">${escapeHtml(item.status)}</span>
+        <span style="color:${String(item.status || "").startsWith("Completed") ? "var(--green)" : "var(--gold)"};font-size:12px">${escapeHtml(item.status || "Queued")}</span>
       </div>
     `).join("");
 
-    videosGrid.innerHTML = items.map((item) => `
+    videosGrid.innerHTML = items.map(item => `
       <div class="sample">
         <div class="thumb">
           ${item.video_url
@@ -923,7 +958,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
           <p class="muted" style="font-size:13px;margin:6px 0">${escapeHtml(item.product_description)}</p>
           <small>Format: ${escapeHtml(item.creative_direction)} • ${escapeHtml(item.status)}</small>
           ${item.video_url
-            ? `<div style="margin-top:10px"><a class="gold" href="${escapeHtml(item.video_url)}" target="_blank" rel="noopener" style="padding:7px 12px;font-size:12px">Download MP4</a></div>`
+            ? `<div style="margin-top:10px"><a class="gold" href="${escapeHtml(item.video_url)}" target="_blank" rel="noopener">Download Video</a></div>`
             : ``}
         </div>
       </div>
@@ -938,7 +973,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     out.innerHTML = `
       <div class="eyebrow">60-Second Vertical Ad Script</div>
       <p><strong>0–5s Hook:</strong> "Stop wasting money on solutions that don't work—here is how ${escapeHtml(prod)} helps you ${escapeHtml(ben)}."</p>
-      <p><strong>5–45s Story & Demo:</strong> Show ${escapeHtml(prod)} solving the problem step-by-step with dynamic captions and real-life results.</p>
+      <p><strong>5–45s Story & Demo:</strong> Show ${escapeHtml(prod)} solving the problem step-by-step with dynamic captions and real-world proof.</p>
       <p><strong>45–60s Call-To-Action:</strong> "Tap the link in bio or below to get ${escapeHtml(prod)} today."</p>
     `;
   });
