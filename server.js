@@ -20,6 +20,55 @@ app.get("/", (req, res) => {
   res.json({ status: "ABONA AI Video & Email Engine Online" });
 });
 
+// ================= AUTH PROXY (BYPASS MOBILE DNS BLOCKS) =================
+app.post("/api/auth/login", async (req, res) => {
+  const { email, password } = req.body || {};
+  if (!email || !password) {
+    return res.status(400).json({ error: "Email and password are required." });
+  }
+  try {
+    const r = await fetch(`${process.env.SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": process.env.SUPABASE_SERVICE_ROLE_KEY
+      },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      return res.status(r.status).json({ error: data.error_description || data.msg || data.error || "Sign in failed." });
+    }
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post("/api/auth/signup", async (req, res) => {
+  const { email, password, emailRedirectTo } = req.body || {};
+  if (!email || !password) {
+    return res.status(400).json({ error: "Email and password are required." });
+  }
+  try {
+    const r = await fetch(`${process.env.SUPABASE_URL}/auth/v1/signup`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": process.env.SUPABASE_SERVICE_ROLE_KEY
+      },
+      body: JSON.stringify({ email, password, email_redirect_to: emailRedirectTo })
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      return res.status(r.status).json({ error: data.msg || data.error_description || data.error || "Sign up failed." });
+    }
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // ================= YOUTUBE OAUTH & PUBLISHING =================
 app.get("/auth/youtube", (req, res) => {
   const { user_id } = req.query;
