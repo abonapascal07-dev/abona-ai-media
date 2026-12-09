@@ -48,31 +48,37 @@ aside{background:#090b0f;border-right:1px solid var(--line);padding:22px 16px;di
 .nav{display:grid;gap:6px}.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:11px 13px;border-radius:14px;font-weight:500;font-size:14px}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--white)}.nav b{color:var(--lime);margin-right:10px}
 .plan{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}.plan small{color:var(--muted);display:block;font-size:11px}.plan strong{display:block;margin:5px 0;font-size:14px}.progress{height:6px;background:#222630;border-radius:999px;overflow:hidden;margin:10px 0}.progress i{display:block;width:100%;height:100%;background:var(--lime)}
 
-main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:relative}
+main{padding:20px 28px 90px;max-width:1360px;width:100%;margin:auto;position:relative}
 
 /* Top bar */
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .top-left-title{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .top-sub{color:var(--muted);font-size:12px}
 .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .upgrade-pill{background:var(--lime);color:#090b0e;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:6px}
-.user{border:1px solid var(--line);background:var(--panel);padding:5px 8px 5px 12px;border-radius:999px;color:#dbe2ec;display:flex;align-items:center;gap:8px;max-width:240px;font-size:12px}
+.user{border:1px solid var(--line);background:var(--panel);padding:5px 8px 5px 12px;border-radius:999px;color:#dbe2ec;display:flex;align-items:center;gap:8px;max-width:230px;font-size:12px}
 .user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.logout{background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11px;flex-shrink:0}
 
-/* Higgsfield-inspired showcase banner */
-.spotlight-card{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(125deg,#382236 0%,#1d172b 48%,#11141c 100%);padding:22px;min-height:175px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 45px rgba(0,0,0,.45)}
-.spotlight-tag{display:inline-block;background:rgba(217,242,78,.16);color:var(--lime);border:1px solid rgba(217,242,78,.35);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 9px;border-radius:999px;width:fit-content}
-.spotlight-card h2{margin:10px 0 6px;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
-.spotlight-card p{margin:0;color:#d0d6e0;font-size:13px;max-width:520px}
+/* Rich showcase hero like Higgsfield Happy Wan */
+.spotlight-card{position:relative;border-radius:22px;overflow:hidden;border:1px solid #2e293b;background:radial-gradient(circle at 82% 24%,rgba(217,242,78,.22),transparent 36%),radial-gradient(circle at 92% 78%,rgba(196,79,144,.28),transparent 42%),linear-gradient(120deg,#25162b 0%,#151724 52%,#0c0e14 100%);padding:22px;min-height:192px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.spotlight-top-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.spotlight-tag{display:inline-block;background:rgba(217,242,78,.16);color:var(--lime);border:1px solid rgba(217,242,78,.38);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:999px;width:fit-content}
+.spotlight-visual-pill{font-size:11px;font-weight:700;color:#e5e9f2;background:rgba(10,12,18,.65);border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.spotlight-card h2{margin:10px 0 6px;font-size:25px;font-weight:900;letter-spacing:-.02em;line-height:1.12}
+.spotlight-card p{margin:0;color:#d6dce8;font-size:13px;max-width:560px;line-height:1.45}
 .spotlight-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.carousel-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.carousel-dots i{width:6px;height:6px;border-radius:999px;background:#343a48;display:block}
+.carousel-dots i.active{width:16px;background:var(--white)}
 
-/* Quick circle action row */
-.quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
-.quick-item{background:transparent;border:0;color:var(--white);display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px;text-align:center}
+/* Quick circle action row (Create Script, Create Video, Connect MCP, My Videos) */
+.quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 20px}
+.quick-item{background:transparent;border:0;color:var(--white);display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px;text-align:center}
 .quick-circle{width:58px;height:58px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;transition:transform .15s ease,border-color .15s ease}
+.quick-circle.mcp-glow{background:linear-gradient(145deg,#3a1914,#1a1216);border-color:#7a3629;color:#ff845e}
 .quick-item:hover .quick-circle{transform:translateY(-2px);border-color:var(--lime)}
-.quick-item strong{font-size:12px;font-weight:600;color:#e5e9f0}
-.quick-item small{font-size:10px;color:var(--muted);margin-top:-5px}
+.quick-item strong{font-size:12px;font-weight:600;color:#e5e9f0;line-height:1.2}
+.quick-item small{font-size:10px;color:var(--lime);font-weight:700;margin-top:-3px}
 
 /* Mode tabs row */
 .mode-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);padding:0 4px;margin-bottom:16px;overflow-x:auto}
@@ -85,29 +91,34 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
 .promo-strip h3{margin:0;font-size:15px;font-weight:800}
 .promo-strip p{margin:2px 0 0;color:var(--lime);font-size:13px;font-weight:700}
 
-/* Dynamic 2-column video feed grid like Higgsfield */
-.feed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+/* Dynamic 2-column video feed grid */
+.feed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
 .feed-tile{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel);cursor:pointer;aspect-ratio:16/10;display:flex;align-items:flex-end}
 .feed-tile video,.feed-tile .feed-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .feed-art{display:grid;place-items:center;font-size:34px}
-.feed-overlay{position:relative;z-index:2;width:100%;padding:26px 10px 9px;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.22) 65%,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
+.feed-overlay{position:relative;z-index:2;width:100%;padding:26px 10px 9px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.22) 65%,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
 .feed-title{font-size:12px;font-weight:800;color:#fff;line-height:1.2}
-.feed-badge{background:rgba(217,242,78,.92);color:#090b0e;font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;white-space:nowrap}
+.feed-badge{background:rgba(217,242,78,.94);color:#090b0e;font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;white-space:nowrap}
+
+/* MCP cards grid (Claude, Gemini, ChatGPT) */
+.mcp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.mcp-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.mcp-code{background:#0c0f16;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#cbd5e1;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
 
 /* Floating bottom Discover apps pill */
 .discover-fab{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:30;background:var(--white);color:#090b0e;border:0;border-radius:999px;padding:11px 22px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 12px 32px rgba(0,0,0,.65)}
 
 /* Cards & stats */
-.grid{display:grid;grid-template-columns:1.3fr .9fr;gap:16px}
+.grid{display:grid;grid-template-columns:1.25fr .95fr;gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
-.gold{background:var(--lime);color:#090b0e;border:0;border-radius:999px;padding:11px 18px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.gold{background:var(--lime);color:#090b0e;border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .pill-white{background:var(--white);color:#090b0e;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .card h3{margin:0 0 4px;font-size:16px;font-weight:800}
 .muted{color:var(--muted)}
 .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}
-.stat strong{font-size:22px;display:block;font-weight:850}.stat span{color:var(--muted);font-size:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat strong{font-size:20px;display:block;font-weight:850}.stat span{color:var(--muted);font-size:12px}
 
 .field{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--white);outline:none;margin-top:6px;margin-bottom:14px;font-size:14px}
 .field:focus{border-color:var(--lime)}textarea.field{min-height:90px;resize:vertical}
@@ -154,14 +165,14 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
 .chat-send{background:var(--lime);color:#090b0e;border:0;border-radius:999px;padding:11px 20px;font-weight:800;white-space:nowrap}
 .chat-send:disabled{opacity:.6;cursor:not-allowed}
 
-@media(max-width:1100px){.plans-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1100px){.plans-grid{grid-template-columns:repeat(2,1fr)}.mcp-grid{grid-template-columns:1fr}}
 @media(max-width:900px){
   .app{grid-template-columns:1fr}
   aside{padding:12px 14px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}
   .subbrand,.plan{display:none}
   .nav{display:flex;overflow-x:auto;gap:6px}
   .nav button{white-space:nowrap;padding:8px 12px;font-size:13px}
-  main{padding:16px 14px 86px}
+  main{padding:16px 14px 90px}
   .grid{grid-template-columns:1fr}
   .samples{grid-template-columns:1fr 1fr}
   .chat-studio{height:calc(100vh - 195px)}
@@ -169,12 +180,12 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
 }
 @media(max-width:560px){
   .quick-row{grid-template-columns:repeat(4,1fr);gap:6px}
-  .quick-circle{width:50px;height:50px;font-size:18px}
+  .quick-circle{width:52px;height:52px;font-size:18px}
   .quick-item strong{font-size:11px}
   .plans-grid{grid-template-columns:1fr}
   .statrow{grid-template-columns:1fr}
   .samples{grid-template-columns:1fr}
-  .spotlight-card h2{font-size:21px}
+  .spotlight-card h2{font-size:22px}
   .auth-card{padding:22px}
   .user{max-width:100%}
 }
@@ -216,9 +227,10 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
       <button type="button" class="active" data-page="overview"><b>⌂</b> Home</button>
       <button type="button" data-page="create"><b>✦</b> Create video</button>
       <button type="button" data-page="library"><b>▣</b> My videos</button>
-      <button type="button" data-page="connections"><b>◎</b> Channels & Email</button>
+      <button type="button" data-page="connections"><b>◎</b> Channels &amp; Email</button>
+      <button type="button" data-page="mcp"><b>✳</b> Connect MCP</button>
       <button type="button" data-page="ai"><b>◈</b> Script lab</button>
-      <button type="button" data-page="billing"><b>◇</b> Plans & billing</button>
+      <button type="button" data-page="billing"><b>◇</b> Plans &amp; billing</button>
     </nav>
     <div class="plan">
       <small style="color:var(--lime);font-weight:700">FREE TRIAL ACTIVE</small>
@@ -244,51 +256,57 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
     </div>
 
     <section id="overview" class="page">
-      <div class="spotlight-card">
+      <div class="spotlight-card" id="heroSpotlight">
         <div>
-          <span class="spotlight-tag">New Engine • 9:16 Vertical</span>
-          <h2>ABONA VIDEO &amp; SUPPORT</h2>
-          <p>Generate high-converting vertical video ads in chat and automate customer support replies 24/7.</p>
+          <div class="spotlight-top-row">
+            <span class="spotlight-tag" id="heroBadge">NEW ENGINE • 9:16 VERTICAL</span>
+            <span class="spotlight-visual-pill" id="heroRightPill">TikTok • Shorts • Support</span>
+          </div>
+          <h2 id="heroTitle">ABONA VIDEO ENGINE</h2>
+          <p id="heroDesc">Turn any product idea into a 9:16 vertical video ad in chat, preview before publishing, and automate customer email replies 24/7.</p>
         </div>
         <div class="spotlight-actions">
-          <button type="button" class="gold" onclick="showPage('create')">▶ Open AI Video Chat</button>
-          <button type="button" class="secondary" onclick="showPage('connections')">✉ Auto-Reply Email</button>
+          <button type="button" class="gold" onclick="showPage('create')">▶ Generate Video Ad</button>
+          <button type="button" class="secondary" onclick="showPage('mcp')">✳ Claude • Gemini • ChatGPT MCP</button>
         </div>
+      </div>
+      <div class="carousel-dots" aria-hidden="true">
+        <i class="active"></i><i></i><i></i><i></i><i></i>
       </div>
 
       <div class="quick-row">
         <button type="button" class="quick-item" onclick="showPage('ai')">
-          <span class="quick-circle">🖼</span>
-          <strong>Script Hook</strong>
-          <small>60s ad copy</small>
+          <span class="quick-circle">✦</span>
+          <strong>Create Script</strong>
+          <small>60s Hook</small>
         </button>
         <button type="button" class="quick-item" onclick="showPage('create')">
           <span class="quick-circle">🎥</span>
           <strong>Create Video</strong>
-          <small>9:16 AI ad</small>
+          <small>9:16 Ad</small>
         </button>
-        <button type="button" class="quick-item" onclick="showPage('connections')">
-          <span class="quick-circle">✳</span>
-          <strong>Auto-Reply</strong>
-          <small>Email bot</small>
+        <button type="button" class="quick-item" onclick="showPage('mcp')">
+          <span class="quick-circle mcp-glow">✳</span>
+          <strong>Connect MCP</strong>
+          <small>Claude • Gemini • GPT</small>
         </button>
         <button type="button" class="quick-item" onclick="showPage('library')">
           <span class="quick-circle">⊞</span>
           <strong>My Videos</strong>
-          <small>All renders</small>
+          <small>Studio Library</small>
         </button>
       </div>
 
       <div class="mode-tabs" id="homeModeTabs">
-        <button type="button" class="mode-tab active" data-mode="ugc">UGC Ads</button>
-        <button type="button" class="mode-tab" data-mode="support">Email Autopilot</button>
-        <button type="button" class="mode-tab" data-mode="showcase">Product Showcase</button>
+        <button type="button" class="mode-tab active" data-mode="ugc">UGC Video Ads</button>
+        <button type="button" class="mode-tab" data-mode="mcp">MCP Agents</button>
+        <button type="button" class="mode-tab" data-mode="showcase">Store Showcase</button>
       </div>
 
       <div class="promo-strip">
         <div>
-          <h3>Launch your store automation today</h3>
-          <p>1 Free Test Video • Plans from $49/mo</p>
+          <h3 id="promoTitle">Automated 9:16 video ads &amp; email support</h3>
+          <p id="promoSubtitle">1 Free Test Video • Autopilot from $49/mo</p>
         </div>
         <button type="button" class="pill-white" onclick="showPage('billing')">Try now</button>
       </div>
@@ -296,26 +314,81 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
       <div class="feed-grid" id="dynamicFeedGrid"></div>
 
       <div class="statrow">
-        <div class="stat"><strong id="statTrialCredit" style="color:var(--lime)">1 Free</strong><span>Trial video credit available</span></div>
-        <div class="stat"><strong id="statSavedBriefs">0</strong><span>Active product campaigns</span></div>
-        <div class="stat"><strong id="statConnectedChannels">0 / 2</strong><span>Connected channels (TikTok &amp; YT)</span></div>
+        <div class="stat"><strong id="statTrialCredit" style="color:var(--lime)">1 Free</strong><span>Trial video credit</span></div>
+        <div class="stat"><strong id="statSavedBriefs">0</strong><span>Videos &amp; briefs</span></div>
+        <div class="stat"><strong id="statConnectedChannels">0 / 2</strong><span>TikTok &amp; YouTube</span></div>
       </div>
 
       <div class="grid">
         <div class="card">
-          <h3>Recent Video Generations</h3>
-          <p class="muted" style="font-size:13px">Your latest ideas sent to the AI video engine.</p>
+          <h3>Recent Studio Activity</h3>
+          <p class="muted" style="font-size:13px">Your latest video generations and active campaigns.</p>
           <div id="overviewRecentList" class="socials">
-            <p class="muted">Loading your campaigns...</p>
+            <div class="social">
+              <div><strong>9:16 Vertical Video Studio</strong><br><small class="muted">Type an idea in Create Video to launch your first render.</small></div>
+              <span style="color:var(--lime);font-size:12px;font-weight:700">Ready</span>
+            </div>
+            <div class="social">
+              <div><strong>MCP Connector (Claude, Gemini, ChatGPT)</strong><br><small class="muted">Trigger video ads &amp; store workflows directly from your AI assistant.</small></div>
+              <span style="color:var(--gold);font-size:12px;font-weight:700">Available</span>
+            </div>
           </div>
         </div>
         <div class="card">
-          <h3>Autopilot Pipeline</h3>
-          <p class="muted" style="font-size:13px">How your video review &amp; publishing works:</p>
+          <h3>Autopilot Workflow</h3>
+          <p class="muted" style="font-size:13px">How ABONA AI runs your store growth:</p>
           <div class="socials">
             <div class="social"><span>1. Free Trial Credit (1 Video)</span><span style="color:var(--lime);font-size:12px;font-weight:700">Ready</span></div>
-            <div class="social"><span>2. AI Chat Preview &amp; Confirm</span><span style="color:var(--lime);font-size:12px;font-weight:700">Active</span></div>
-            <div class="social"><span>3. TikTok &amp; YouTube Publish</span><span style="color:var(--gold);font-size:12px;font-weight:700">On confirmation</span></div>
+            <div class="social"><span>2. Preview &amp; Confirm in Chat</span><span style="color:var(--lime);font-size:12px;font-weight:700">Active</span></div>
+            <div class="social"><span>3. Auto-Reply Email &amp; Shorts</span><span style="color:var(--gold);font-size:12px;font-weight:700">Connected</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp" class="page hidden">
+      <div class="card">
+        <div class="spotlight-tag" style="margin-bottom:8px">MCP INTEGRATION • CLAUDE • GEMINI • CHATGPT</div>
+        <h3>Connect ABONA AI MCP to Your AI Assistants</h3>
+        <p class="muted" style="font-size:13px">Use ABONA AI tools inside <strong>Claude</strong>, <strong>Gemini</strong>, and <strong>ChatGPT</strong> to generate ad scripts, launch 9:16 videos, and check campaign status.</p>
+
+        <div class="mcp-grid">
+          <div class="mcp-card">
+            <div>
+              <span class="badge">Claude Desktop &amp; Web</span>
+              <h4 style="margin:6px 0 4px">Claude MCP Server</h4>
+              <p class="muted" style="font-size:12px;margin:0">Add this server endpoint to connect Claude to ABONA AI.</p>
+            </div>
+            <div class="mcp-code" id="mcpClaudeConfig">{
+  "mcpServers": {
+    "abona-ai": {
+      "url": "https://abona-ai-media.onrender.com/mcp"
+    }
+  }
+}</div>
+            <button type="button" class="secondary" onclick="copyMcpSnippet('mcpClaudeConfig', this)">Copy Claude Config</button>
+          </div>
+
+          <div class="mcp-card">
+            <div>
+              <span class="badge">Google Gemini</span>
+              <h4 style="margin:6px 0 4px">Gemini Tool / Extension</h4>
+              <p class="muted" style="font-size:12px;margin:0">Use this base endpoint to connect Gemini workflows with ABONA AI.</p>
+            </div>
+            <div class="mcp-code" id="mcpGeminiConfig">Endpoint: https://abona-ai-media.onrender.com/mcp
+Actions: generate_video_ad, check_video_status, preview_script</div>
+            <button type="button" class="secondary" onclick="copyMcpSnippet('mcpGeminiConfig', this)">Copy Gemini Endpoint</button>
+          </div>
+
+          <div class="mcp-card">
+            <div>
+              <span class="badge">OpenAI ChatGPT</span>
+              <h4 style="margin:6px 0 4px">ChatGPT MCP Connector</h4>
+              <p class="muted" style="font-size:12px;margin:0">Connect ChatGPT to trigger product videos and ad hooks on demand.</p>
+            </div>
+            <div class="mcp-code" id="mcpChatgptConfig">Server URL: https://abona-ai-media.onrender.com/mcp
+Auth: Bearer / Account Session</div>
+            <button type="button" class="gold" onclick="copyMcpSnippet('mcpChatgptConfig', this)">Copy ChatGPT Setup</button>
           </div>
         </div>
       </div>
@@ -379,7 +452,7 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
           <button type="button" class="gold" onclick="showPage('create')">💬 New Video Chat</button>
         </div>
         <div id="videosGrid" class="samples section">
-          <p class="muted">Loading your videos...</p>
+          <p class="muted">No videos generated yet. Click "New Video Chat" to create your first 9:16 ad.</p>
         </div>
       </div>
     </section>
@@ -513,6 +586,33 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
   let currentUser = null;
   let userVideosCache = [];
 
+  const HERO_BY_MODE = {
+    ugc: {
+      badge: "NEW ENGINE • 9:16 VERTICAL",
+      pill: "TikTok • Shorts • Support",
+      title: "ABONA VIDEO ENGINE",
+      desc: "Turn any product idea into a 9:16 vertical video ad in chat, preview before publishing, and automate customer email replies 24/7.",
+      promoTitle: "Automated 9:16 video ads & email support",
+      promoSub: "1 Free Test Video • Autopilot from $49/mo"
+    },
+    mcp: {
+      badge: "MCP CONNECTOR • CLAUDE • GEMINI • GPT",
+      pill: "Claude • Gemini • ChatGPT",
+      title: "ABONA MCP AGENTS",
+      desc: "Connect Claude, Gemini, and ChatGPT to your ABONA studio to generate scripts, trigger vertical video ads, and manage store support.",
+      promoTitle: "Connect Claude, Gemini & ChatGPT via MCP",
+      promoSub: "Instant API & Agent Workflow Integration"
+    },
+    showcase: {
+      badge: "DTC SHOWCASE • HIGH CONVERSION",
+      pill: "9:16 • Hooks • Auto-Publish",
+      title: "STORE AD SHOWCASE",
+      desc: "Launch scroll-stopping product hooks, luxury showcases, and before-after ads tailored for US, UK & EU e-commerce stores.",
+      promoTitle: "Scale your e-commerce creatives every week",
+      promoSub: "Up to 30 AI videos / week on Agency plan"
+    }
+  };
+
   const FEED_PRESETS = {
     ugc: [
       { title: "Skincare Glow Hook", badge: "9:16 UGC", emoji: "✨", bg: "linear-gradient(135deg,#3b233a,#191424)", prompt: "High-converting TikTok UGC ad for a hydrating serum with morning sunlight and fast before-after hook." },
@@ -520,11 +620,11 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
       { title: "Desk Setup Unboxing", badge: "TikTok Ad", emoji: "⚡", bg: "linear-gradient(135deg,#2d2914,#14161f)", prompt: "Fast-paced 9:16 unboxing video of a sleek wireless charging station on a modern workspace." },
       { title: "Posture Fix 10 Min", badge: "Shorts Ad", emoji: "🏃", bg: "linear-gradient(135deg,#361c24,#14141c)", prompt: "Relatable UGC video showing how a posture corrector helps during long desk sessions." }
     ],
-    support: [
-      { title: "Instant Order Reply", badge: "Auto-Email", emoji: "📩", bg: "linear-gradient(135deg,#192b3d,#0f1520)", prompt: "Automate instant polite replies for customers asking about order tracking and shipping times." },
-      { title: "Returns & Refund Bot", badge: "24/7 Support", emoji: "🔄", bg: "linear-gradient(135deg,#241c38,#11141e)", prompt: "Create a clear support flow and promo video explaining hassle-free 30-day store returns." },
-      { title: "VIP Restock Alert", badge: "Retention", emoji: "🔔", bg: "linear-gradient(135deg,#2b2c15,#12151b)", prompt: "Announce best-seller restock to past buyers with a short vertical promo video." },
-      { title: "FAQ Checkout Helper", badge: "Conversion", emoji: "💬", bg: "linear-gradient(135deg,#18332c,#0f1716)", prompt: "Answer top checkout questions and boost conversions with a short vertical explainer." }
+    mcp: [
+      { title: "Claude MCP Agent", badge: "Claude", emoji: "✳", bg: "linear-gradient(135deg,#3b1d17,#191216)", prompt: "Use Claude MCP to draft 3 high-converting hooks and render a 9:16 TikTok ad for my store." },
+      { title: "Gemini Studio Flow", badge: "Gemini", emoji: "✦", bg: "linear-gradient(135deg,#19283d,#0f1520)", prompt: "Connect Gemini to generate a 60-second product storytelling video and customer reply script." },
+      { title: "ChatGPT Store Bot", badge: "ChatGPT", emoji: "💬", bg: "linear-gradient(135deg,#1d362a,#101816)", prompt: "Use ChatGPT MCP to launch a product launch video and automate order tracking replies." },
+      { title: "Auto-Reply Inbox", badge: "24/7 Email", emoji: "📩", bg: "linear-gradient(135deg,#2c2414,#14151c)", prompt: "Automate instant polite email responses for shipping, returns, and product questions." }
     ],
     showcase: [
       { title: "Luxury Macro Shot", badge: "Cinematic", emoji: "💎", bg: "linear-gradient(135deg,#3a2d16,#13151d)", prompt: "Luxury macro studio showcase for a premium product with dramatic rim lighting." },
@@ -535,11 +635,27 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
   };
 
   function renderHomeFeed(mode) {
+    const activeMode = HERO_BY_MODE[mode] ? mode : "ugc";
+    const hero = HERO_BY_MODE[activeMode];
+    const badgeEl = document.getElementById("heroBadge");
+    const pillEl = document.getElementById("heroRightPill");
+    const titleEl = document.getElementById("heroTitle");
+    const descEl = document.getElementById("heroDesc");
+    const promoTitleEl = document.getElementById("promoTitle");
+    const promoSubEl = document.getElementById("promoSubtitle");
+
+    if (badgeEl) badgeEl.textContent = hero.badge;
+    if (pillEl) pillEl.textContent = hero.pill;
+    if (titleEl) titleEl.textContent = hero.title;
+    if (descEl) descEl.textContent = hero.desc;
+    if (promoTitleEl) promoTitleEl.textContent = hero.promoTitle;
+    if (promoSubEl) promoSubEl.textContent = hero.promoSub;
+
     const grid = document.getElementById("dynamicFeedGrid");
     if (!grid) return;
 
     const realWithVideo = (userVideosCache || []).filter(v => v.video_url);
-    const items = FEED_PRESETS[mode] || FEED_PRESETS.ugc;
+    const items = FEED_PRESETS[activeMode] || FEED_PRESETS.ugc;
 
     grid.innerHTML = items.map((item, idx) => {
       const realVid = realWithVideo[idx];
@@ -569,6 +685,20 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
       input.value = promptText;
       input.focus();
     }
+  };
+
+  window.copyMcpSnippet = async function (elementId, btnEl) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    const text = el.textContent || "";
+    try {
+      await navigator.clipboard.writeText(text);
+      if (btnEl) {
+        const prev = btnEl.textContent;
+        btnEl.textContent = "Copied ✓";
+        setTimeout(() => { btnEl.textContent = prev; }, 1600);
+      }
+    } catch (_) {}
   };
 
   const authScreen = document.getElementById("authScreen");
@@ -830,6 +960,7 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
     create: "Create Video",
     library: "My Videos",
     connections: "Channels & Email",
+    mcp: "Connect MCP",
     ai: "Script Lab",
     billing: "Plans & Billing"
   };
@@ -1165,28 +1296,18 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
         .select("*")
         .order("created_at", { ascending: false });
 
-      if (error) {
-        overviewRecentList.innerHTML = `<p class="muted">Database not ready yet (${escapeHtml(error.message)}).</p>`;
-        videosGrid.innerHTML = `<p class="muted">Run the SQL setup in Supabase to enable cloud storage for your campaigns.</p>`;
+      if (error || !data || data.length === 0) {
         return;
       }
 
-      const items = data || [];
+      const items = data;
       userVideosCache = items;
       const activeTab = document.querySelector("#homeModeTabs .mode-tab.active");
       renderHomeFeed(activeTab ? activeTab.dataset.mode : "ugc");
 
       statSavedBriefs.textContent = String(items.length);
-      if (items.length > 0) {
-        statTrialCredit.textContent = "Used (1/1)";
-        statTrialCredit.style.color = "var(--gold)";
-      }
-
-      if (items.length === 0) {
-        overviewRecentList.innerHTML = `<p class="muted">No video campaigns yet. Click "Open AI Video Chat" to type your first idea.</p>`;
-        videosGrid.innerHTML = `<p class="muted">Your generated 60s video ads will appear here.</p>`;
-        return;
-      }
+      statTrialCredit.textContent = "Used (1/1)";
+      statTrialCredit.style.color = "var(--gold)";
 
       overviewRecentList.innerHTML = items.slice(0, 3).map(item => `
         <div class="social">
@@ -1216,9 +1337,7 @@ main{padding:20px 28px 86px;max-width:1360px;width:100%;margin:auto;position:rel
           </div>
         </div>
       `).join("");
-    } catch (_) {
-      overviewRecentList.innerHTML = `<p class="muted">Campaigns will appear once network sync completes.</p>`;
-    }
+    } catch (_) {}
   }
 
   document.getElementById("generateScriptBtn").addEventListener("click", () => {
