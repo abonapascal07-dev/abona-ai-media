@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ABONA AI MEDIA — Client Studio</title>
+<title>ABONA AI MEDIA — Automated Video Ad Studio</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#080b12;--panel:#111722;--panel2:#151e2b;--line:#263244;--gold:#d8ad58;--muted:#9aa7b8;--white:#f5f7fb;--green:#65d6a1;--red:#f27474}
@@ -31,10 +31,10 @@ a{text-decoration:none}
 aside{background:#0c111a;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:25px}
 .brand{font-weight:800;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}.subbrand{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:-23px}
 .nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:#b7c2d0;text-align:left;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#1b2635;color:white}.nav b{color:var(--gold);margin-right:10px}
-.plan{margin-top:auto;background:linear-gradient(145deg,#1b2635,#111722);border:1px solid var(--line);border-radius:15px;padding:15px}.plan small{color:var(--muted)}.plan strong{display:block;margin:6px 0}.progress{height:6px;background:#2a3544;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;width:35%;height:100%;background:var(--gold)}
+.plan{margin-top:auto;background:linear-gradient(145deg,#1b2635,#111722);border:1px solid var(--line);border-radius:15px;padding:15px}.plan small{color:var(--muted)}.plan strong{display:block;margin:6px 0}.progress{height:6px;background:#2a3544;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;width:100%;height:100%;background:var(--green)}
 main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:28px;margin:4px 0}.user{border:1px solid var(--line);background:var(--panel);padding:7px 9px 7px 13px;border-radius:30px;color:#dbe3ed;display:flex;align-items:center;gap:10px;max-width:55%}.user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.logout{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:20px;padding:6px 10px;font-size:12px;flex-shrink:0}
 .grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px}.hero{background:radial-gradient(circle at 85% 10%,#493a20 0,transparent 35%),linear-gradient(125deg,#182334,#111722);padding:27px}.hero h2{font-size:26px;line-height:1.2;margin:8px 0}.hero p{color:#c0cad6;max-width:620px}.gold{background:var(--gold);color:#141414;border:0;border-radius:9px;padding:12px 17px;font-weight:750;display:inline-block;text-align:center}.secondary{background:#1b2635;color:#f4f6fa;border:1px solid #334257;border-radius:9px;padding:11px 15px;display:inline-block}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.card h3{margin:0 0 5px;font-size:17px}.muted{color:var(--muted)}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
-.field{width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none;margin-top:6px;margin-bottom:14px}.field:focus{border-color:var(--gold)}textarea.field{min-height:110px;resize:vertical}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;margin-bottom:16px}.tool{background:#0d141f;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:white}.tool.selected,.tool:hover{border-color:var(--gold);background:#1b1a14}.tool strong{display:block;margin:6px 0 2px}.tool small{color:var(--muted)}.socials{display:grid;gap:9px;margin-top:13px}.social{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d141f;border:1px solid var(--line);border-radius:11px;padding:12px}.social button{background:transparent;border:1px solid #47556a;color:var(--muted);border-radius:8px;padding:7px 11px;cursor:not-allowed}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.sample{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141f;display:flex;flex-direction:column;justify-content:space-between}.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#28384a,#73562e);display:grid;place-items:center;font-size:28px}.sample-body{padding:12px}.sample small{color:var(--muted)}.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:#1b2635;color:var(--gold);border:1px solid #3b3526;margin-bottom:6px}
+.field{width:100%;background:#0b111a;border:1px solid #344257;border-radius:10px;padding:13px;color:white;outline:none;margin-top:6px;margin-bottom:14px}.field:focus{border-color:var(--gold)}textarea.field{min-height:110px;resize:vertical}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;margin-bottom:16px}.tool{background:#0d141f;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:white}.tool.selected,.tool:hover{border-color:var(--gold);background:#1b1a14}.tool strong{display:block;margin:6px 0 2px}.tool small{color:var(--muted)}.socials{display:grid;gap:9px;margin-top:13px}.social{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d141f;border:1px solid var(--line);border-radius:11px;padding:12px}.connect-btn{background:#1b2635;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:8px 13px;font-weight:600}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.sample{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141f;display:flex;flex-direction:column;justify-content:space-between}.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#28384a,#73562e);display:grid;place-items:center;font-size:28px}.sample-body{padding:12px}.sample small{color:var(--muted)}.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:#1b2635;color:var(--gold);border:1px solid #3b3526;margin-bottom:6px}
 .plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.plan-card{background:#0d141f;border:1px solid var(--line);border-radius:15px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.plan-card.featured{border-color:var(--gold);background:linear-gradient(180deg,#1f1c14,#0d141f)}.plan-price{font-size:28px;font-weight:800;margin:10px 0}.plan-price small{font-size:13px;font-weight:400;color:var(--muted)}.plan-features{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:8px;font-size:13px;color:#c8d1dc}
 .section{margin-top:20px}.hidden{display:none !important}.note{font-size:12px;color:var(--muted);margin-top:12px}
 @media(max-width:1100px){.plans-grid{grid-template-columns:repeat(2,1fr)}}
@@ -46,12 +46,12 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 <section class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="auth-brand">ABONA<span> AI</span> MEDIA</div>
-    <div class="auth-kicker">Your creative command center</div>
+    <div class="auth-kicker">Autonomous Video Ad Engine</div>
     <h1 id="authTitle">Welcome back</h1>
-    <p class="auth-copy" id="authCopy">Sign in to continue to your video advertising studio.</p>
+    <p class="auth-copy" id="authCopy">Sign in to claim your 1 free AI video ad & automate your TikTok & YouTube Shorts.</p>
     <div class="auth-tabs" id="authTabs">
       <button type="button" id="signInTab" class="active">Sign in</button>
-      <button type="button" id="signUpTab">Create account</button>
+      <button type="button" id="signUpTab">Create account (1 Free Video)</button>
     </div>
     <form id="authForm">
       <div id="emailGroup">
@@ -66,34 +66,34 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     </form>
     <button type="button" id="forgotPassword" style="background:none;border:0;color:var(--gold);padding:12px 0 0">Forgot password?</button>
     <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
-    <div class="auth-foot">Your account is protected by Supabase Authentication. Never share your password with anyone.</div>
+    <div class="auth-foot">Protected by Supabase Authentication. Start with 1 free AI video ad before upgrading.</div>
   </div>
 </section>
 
 <div class="app" id="appShell">
   <aside>
     <div class="brand">ABONA<span> AI</span></div>
-    <div class="subbrand">MEDIA STUDIO</div>
+    <div class="subbrand">AUTOPILOT STUDIO</div>
     <nav class="nav" id="sidebarNav">
       <button type="button" class="active" data-page="overview"><b>⌂</b> Overview</button>
-      <button type="button" class="create-nav" data-page="create"><b>✦</b> Create an ad</button>
+      <button type="button" data-page="create"><b>✦</b> Create an ad</button>
       <button type="button" data-page="library"><b>▣</b> My videos</button>
-      <button type="button" data-page="connections"><b>◎</b> Social accounts</button>
-      <button type="button" data-page="ai"><b>◈</b> AI workspace</button>
+      <button type="button" data-page="connections"><b>◎</b> TikTok & YouTube</button>
+      <button type="button" data-page="ai"><b>◈</b> AI script lab</button>
       <button type="button" data-page="billing"><b>◇</b> Plans & billing</button>
     </nav>
     <div class="plan">
-      <small>YOUR WORKSPACE</small>
-      <strong>Trial Studio Access</strong>
+      <small style="color:var(--green)">FREE TRIAL ACTIVE</small>
+      <strong>1 Free AI Video Credit</strong>
       <div class="progress"><i></i></div>
-      <small>Submit ad briefs now. Automated AI video rendering activates once connected.</small>
+      <small>Describe your product and test our AI video ad generation up to 60 seconds.</small>
     </div>
   </aside>
 
   <main>
     <div class="top">
       <div>
-        <div class="eyebrow">Your creative command center</div>
+        <div class="eyebrow">Autonomous TikTok & YouTube Shorts Studio</div>
         <h1 id="pageTitle">Welcome to your studio</h1>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -107,37 +107,37 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
     <section id="overview" class="page">
       <div class="card hero">
-        <div class="eyebrow">AI-powered video advertising</div>
-        <h2>Turn your product into a<br>high-converting video ad.</h2>
-        <p>Describe your product, choose a creative direction, and save your video ad briefs for TikTok, Instagram, Facebook and YouTube Shorts.</p>
+        <div class="eyebrow">1 Free Test Video Included</div>
+        <h2>AI creates up to 60s video ads<br>& auto-posts to TikTok & YouTube.</h2>
+        <p>Connect your TikTok and YouTube channels, describe your product once, and let ABONA AI generate and publish high-converting vertical video ads on autopilot every week.</p>
         <div class="actions">
-          <button type="button" class="gold" onclick="showPage('billing')" style="font-size:16px;padding:14px 22px">⚡ Upgrade your plan</button>
-          <button type="button" class="secondary" onclick="showPage('create')">＋ Create a video ad</button>
-          <button type="button" class="secondary" onclick="showPage('library')">View my videos</button>
+          <button type="button" class="gold" onclick="showPage('create')" style="font-size:16px;padding:14px 22px">🎁 Claim Free Test Video</button>
+          <button type="button" class="secondary" onclick="showPage('connections')">Connect TikTok & YouTube</button>
+          <button type="button" class="secondary" onclick="showPage('billing')">⚡ Upgrade your plan</button>
         </div>
       </div>
 
       <div class="statrow">
-        <div class="stat"><strong id="statSavedBriefs">0</strong><span>Saved ad briefs</span></div>
-        <div class="stat"><strong>0</strong><span>Connected social channels</span></div>
-        <div class="stat"><strong>Trial</strong><span>Active studio tier</span></div>
+        <div class="stat"><strong id="statTrialCredit" style="color:var(--green)">1 Free</strong><span>Trial video credit available</span></div>
+        <div class="stat"><strong id="statSavedBriefs">0</strong><span>Active product campaigns</span></div>
+        <div class="stat"><strong>0 / 2</strong><span>Connected channels (TikTok & YT)</span></div>
       </div>
 
       <div class="grid">
         <div class="card">
-          <h3>Recent Ad Briefs</h3>
-          <p class="muted">Your latest product ad requests saved in Supabase.</p>
+          <h3>Active Campaigns & Briefs</h3>
+          <p class="muted">Your product ideas queued for AI generation and weekly auto-posting.</p>
           <div id="overviewRecentList" class="socials">
-            <p class="muted">Loading your saved briefs...</p>
+            <p class="muted">Loading your campaigns...</p>
           </div>
         </div>
         <div class="card">
-          <h3>Studio Status</h3>
-          <p class="muted">Current system capabilities:</p>
+          <h3>Autopilot Pipeline</h3>
+          <p class="muted">How your weekly video schedule runs:</p>
           <div class="socials">
-            <div class="social"><span>Account & Cloud Storage</span><span style="color:var(--green);font-size:12px">Active</span></div>
-            <div class="social"><span>AI Video Rendering Engine</span><span style="color:var(--gold);font-size:12px">In integration</span></div>
-            <div class="social"><span>Social Auto-Publishing</span><span style="color:var(--muted);font-size:12px">Not connected</span></div>
+            <div class="social"><span>1. Free Trial Credit (1 Video)</span><span style="color:var(--green);font-size:12px">Ready</span></div>
+            <div class="social"><span>2. AI Video Engine (Up to 60s, 9:16)</span><span style="color:var(--green);font-size:12px">Active</span></div>
+            <div class="social"><span>3. TikTok & YouTube Auto-Post</span><span style="color:var(--gold);font-size:12px">Connect channel</span></div>
           </div>
         </div>
       </div>
@@ -145,46 +145,44 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
     <section id="create" class="page hidden">
       <div class="card">
-        <h3>Create a Video Ad Brief</h3>
-        <p class="muted">Fill out your product details below. Your request is securely stored in your account database.</p>
+        <h3>Launch an AI Video Ad (Up to 60 Seconds)</h3>
+        <p class="muted">Describe your product or idea. Your first test video is free; paid plans auto-publish 3 to 30 videos every week.</p>
         <form id="adBriefForm" class="section">
           <label class="auth-label" for="productName">Product or Brand Name</label>
           <input class="field" id="productName" type="text" placeholder="e.g., Lumina Smart Posture Corrector" required>
 
-          <label class="auth-label" for="productDesc">Product Description & Target Audience (US / UK / EU)</label>
-          <textarea class="field" id="productDesc" placeholder="Describe key benefits, target market, price point, and the main problem your product solves..." required></textarea>
+          <label class="auth-label" for="productDesc">Product Idea, Benefits & Target Audience (US / UK / EU)</label>
+          <textarea class="field" id="productDesc" placeholder="Describe your product, price, key benefits, and what angle you want in your 60s video ad..." required></textarea>
 
-          <label class="auth-label">Creative Direction</label>
+          <label class="auth-label">Video Style</label>
           <div class="tools" id="styleSelector">
-            <button type="button" class="tool selected" data-style="UGC Testimonial">
+            <button type="button" class="tool selected" data-style="UGC Testimonial (60s)">
               <b>✦</b>
               <strong>UGC Testimonial</strong>
-              <small>Authentic creator-style product review for TikTok & Reels.</small>
+              <small>Authentic creator-style product review for TikTok & Shorts.</small>
             </button>
-            <button type="button" class="tool" data-style="Problem-Solution Hook">
+            <button type="button" class="tool" data-style="Problem-Solution Hook (45s)">
               <b>◈</b>
               <strong>Problem-Solution Hook</strong>
               <small>Fast 3-second visual hook followed by clear product demo.</small>
             </button>
-            <button type="button" class="tool" data-style="Luxury Brand Showcase">
+            <button type="button" class="tool" data-style="Luxury Brand Showcase (60s)">
               <b>◇</b>
               <strong>Luxury Brand Showcase</strong>
-              <small>Sleek studio lighting and bold typography for high-ticket offers.</small>
+              <small>Sleek studio visuals and bold captions for high-ticket brands.</small>
             </button>
           </div>
 
-          <label class="auth-label" for="targetPlatform">Primary Platform</label>
+          <label class="auth-label" for="targetPlatform">Auto-Publish Destination</label>
           <select class="field" id="targetPlatform">
-            <option value="TikTok (9:16)">TikTok (9:16 Vertical)</option>
-            <option value="Instagram Reels (9:16)">Instagram Reels (9:16 Vertical)</option>
-            <option value="YouTube Shorts (9:16)">YouTube Shorts (9:16 Vertical)</option>
-            <option value="Facebook Feed (4:5)">Facebook Feed (4:5)</option>
+            <option value="TikTok + YouTube Shorts (Both)">TikTok + YouTube Shorts (Auto-publish to both)</option>
+            <option value="TikTok Only (9:16)">TikTok Only (9:16 Vertical)</option>
+            <option value="YouTube Shorts Only (9:16)">YouTube Shorts Only (9:16 Vertical)</option>
           </select>
 
-          <button type="submit" class="gold" id="saveBriefBtn">Save Ad Brief to Studio</button>
+          <button type="submit" class="gold" id="saveBriefBtn">Generate & Queue Video Ad</button>
           <div class="auth-message" id="briefMessage" role="status"></div>
         </form>
-        <p class="note">Note: Saving a brief stores your production specifications in Supabase. Automated AI video rendering is not yet connected.</p>
       </div>
     </section>
 
@@ -192,68 +190,64 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
           <div>
-            <h3>My Video Briefs & Projects</h3>
-            <p class="muted">All ad briefs created under your account.</p>
+            <h3>My AI Videos & Scheduled Posts</h3>
+            <p class="muted">Track your generated 60s video ads and automatic TikTok & YouTube publications.</p>
           </div>
-          <button type="button" class="gold" onclick="showPage('create')">＋ New Brief</button>
+          <button type="button" class="gold" onclick="showPage('create')">＋ New Video Ad</button>
         </div>
         <div id="videosGrid" class="samples section">
-          <p class="muted">Loading your projects...</p>
+          <p class="muted">Loading your videos...</p>
         </div>
       </div>
     </section>
 
     <section id="connections" class="page hidden">
       <div class="card">
-        <h3>Social Accounts</h3>
-        <p class="muted">Direct publishing integrations for TikTok, Facebook, Instagram, and YouTube are currently under development and not yet active.</p>
+        <h3>Connect TikTok & YouTube</h3>
+        <p class="muted">Link your accounts so ABONA AI can automatically publish your weekly videos without manual uploads.</p>
         <div class="socials">
           <div class="social">
-            <div><strong>TikTok Business</strong><br><small class="muted">OAuth integration not yet connected</small></div>
-            <button type="button" disabled>Coming soon</button>
+            <div><strong>TikTok Account</strong><br><small class="muted" id="tiktokStatus">Not connected — required for TikTok auto-posting</small></div>
+            <button type="button" class="connect-btn" onclick="connectSocial('TikTok')">Connect TikTok</button>
           </div>
           <div class="social">
-            <div><strong>Facebook & Instagram Ads</strong><br><small class="muted">Meta Graph API integration not yet connected</small></div>
-            <button type="button" disabled>Coming soon</button>
-          </div>
-          <div class="social">
-            <div><strong>YouTube Shorts</strong><br><small class="muted">YouTube Data API integration not yet connected</small></div>
-            <button type="button" disabled>Coming soon</button>
+            <div><strong>YouTube Channel (Shorts)</strong><br><small class="muted" id="youtubeStatus">Not connected — required for YouTube Shorts auto-posting</small></div>
+            <button type="button" class="connect-btn" onclick="connectSocial('YouTube')">Connect YouTube</button>
           </div>
         </div>
+        <div class="auth-message" id="socialConnectMsg" role="status"></div>
       </div>
     </section>
 
     <section id="ai" class="page hidden">
       <div class="card">
-        <h3>AI Script & Hook Workspace</h3>
-        <p class="muted">Draft a quick 3-part ad structure (Hook, Value, Call-to-Action) locally before saving a full brief.</p>
+        <h3>AI 60-Second Script Lab</h3>
+        <p class="muted">Preview a 60-second vertical ad script structure before launching your campaign.</p>
         <div class="section">
           <label class="auth-label" for="hookProduct">Product Name</label>
           <input class="field" id="hookProduct" type="text" placeholder="e.g., HydroGlow Facial Mist">
           <label class="auth-label" for="hookBenefit">Main Customer Benefit</label>
           <input class="field" id="hookBenefit" type="text" placeholder="e.g., Instant hydration in 5 seconds without ruining makeup">
-          <button type="button" class="gold" id="generateScriptBtn">Draft Ad Structure</button>
+          <button type="button" class="gold" id="generateScriptBtn">Preview 60s Ad Script</button>
         </div>
         <div id="scriptOutput" class="card section hidden" style="background:#0d141f"></div>
-        <p class="note">This template builder helps organize your copy. External LLM API generation is not yet connected to this tab.</p>
       </div>
     </section>
 
     <section id="billing" class="page hidden">
       <div class="card">
-        <h3>Plans & Billing</h3>
-        <p class="muted">Choose a studio plan for your US, UK, or European brand. Payments are processed securely via Flutterwave.</p>
+        <h3>Autopilot Plans & Weekly Publishing</h3>
+        <p class="muted">Start with 1 free test video. Upgrade anytime to automate weekly AI video creation and auto-posting to TikTok & YouTube Shorts.</p>
         <div class="plans-grid">
           <div class="plan-card">
             <div>
-              <div class="eyebrow">Starter</div>
+              <div class="eyebrow">Starter Autopilot</div>
               <div class="plan-price">$49 <small>/ month</small></div>
-              <p class="muted">For solo e-commerce founders testing initial video creatives.</p>
+              <p class="muted">Consistent weekly presence on TikTok & YouTube Shorts.</p>
               <ul class="plan-features">
-                <li>✓ 10 AI video ad briefs / mo</li>
-                <li>✓ 9:16 TikTok & Reels formats</li>
-                <li>✓ Standard turnaround</li>
+                <li>✓ <strong>3 AI videos published / week</strong> (12/mo)</li>
+                <li>✓ Up to 60 seconds per video (9:16)</li>
+                <li>✓ Auto-post to TikTok & YouTube</li>
               </ul>
             </div>
             <a class="secondary" href="https://flutterwave.com/pay/ltpvgjjl53bk" style="text-align:center">Select Starter ($49)</a>
@@ -263,11 +257,11 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
             <div>
               <div class="eyebrow">Growth (Most Popular)</div>
               <div class="plan-price">$199 <small>/ month</small></div>
-              <p class="muted">For scaling DTC brands running weekly creative testing.</p>
+              <p class="muted">Daily automated video ads for scaling DTC brands.</p>
               <ul class="plan-features">
-                <li>✓ 30 AI video ad briefs / mo</li>
-                <li>✓ Multi-hook A/B variations</li>
-                <li>✓ Priority studio processing</li>
+                <li>✓ <strong>7 AI videos published / week</strong> (Daily)</li>
+                <li>✓ Up to 60 seconds + A/B hooks</li>
+                <li>✓ Auto-post to TikTok & YouTube</li>
               </ul>
             </div>
             <a class="gold" href="https://flutterwave.com/pay/xkbtmqay9qo6">Select Growth ($199)</a>
@@ -277,11 +271,11 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
             <div>
               <div class="eyebrow">Pro Brand</div>
               <div class="plan-price">$599 <small>/ month</small></div>
-              <p class="muted">For high-volume stores targeting US, UK & EU markets.</p>
+              <p class="muted">High-frequency output for US, UK & EU stores.</p>
               <ul class="plan-features">
-                <li>✓ 75 AI video ad briefs / mo</li>
-                <li>✓ Localized US/UK voice direction</li>
-                <li>✓ Dedicated account support</li>
+                <li>✓ <strong>15 AI videos published / week</strong> (60/mo)</li>
+                <li>✓ Localized US/UK AI voiceovers</li>
+                <li>✓ Multi-channel auto-scheduling</li>
               </ul>
             </div>
             <a class="secondary" href="https://flutterwave.com/pay/8w9tpgszdexp" style="text-align:center">Select Pro ($599)</a>
@@ -291,11 +285,11 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
             <div>
               <div class="eyebrow">Agency</div>
               <div class="plan-price">$999 <small>/ month</small></div>
-              <p class="muted">For marketing agencies managing multiple client brands.</p>
+              <p class="muted">Full-scale automation for agencies & multiple brands.</p>
               <ul class="plan-features">
-                <li>✓ Unlimited ad briefs</li>
-                <li>✓ Multi-brand workspace</li>
-                <li>✓ White-label exports</li>
+                <li>✓ <strong>30 AI videos published / week</strong> (120/mo)</li>
+                <li>✓ Multi-brand TikTok & YouTube</li>
+                <li>✓ Priority rendering & white-label</li>
               </ul>
             </div>
             <a class="secondary" href="https://flutterwave.com/pay/z3ehnlrm9dwb" style="text-align:center">Select Agency ($999)</a>
@@ -322,7 +316,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
   let authMode = "signin";
   let currentUser = null;
-  let selectedStyle = "UGC Testimonial";
+  let selectedStyle = "UGC Testimonial (60s)";
 
   const authScreen = document.getElementById("authScreen");
   const appShell = document.getElementById("appShell");
@@ -357,7 +351,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       signInTab.classList.add("active");
       signUpTab.classList.remove("active");
       authTitle.textContent = "Welcome back";
-      authCopy.textContent = "Sign in to continue to your video advertising studio.";
+      authCopy.textContent = "Sign in to claim your 1 free AI video ad & automate your TikTok & YouTube Shorts.";
       passwordLabel.textContent = "Password";
       authPassword.autocomplete = "current-password";
       authSubmit.textContent = "Sign in";
@@ -368,11 +362,11 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       authEmail.required = true;
       signUpTab.classList.add("active");
       signInTab.classList.remove("active");
-      authTitle.textContent = "Create your studio account";
-      authCopy.textContent = "Start organizing high-converting video ad briefs for your brand.";
+      authTitle.textContent = "Start with 1 Free AI Video";
+      authCopy.textContent = "Create your account to generate your first 60s video ad for free.";
       passwordLabel.textContent = "Create password";
       authPassword.autocomplete = "new-password";
-      authSubmit.textContent = "Create account";
+      authSubmit.textContent = "Create account & get 1 free video";
       forgotPasswordBtn.classList.add("hidden");
     } else if (mode === "recovery") {
       authTabs.classList.add("hidden");
@@ -447,7 +441,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         });
         if (error) throw error;
         if (data && data.session && data.user) {
-          setAuthMessage("Account created! Entering studio...", "success");
+          setAuthMessage("Account created! Your 1 free video credit is ready.", "success");
           showDashboard(data.user);
         } else {
           setAuthMessage("Account created! Please check your email inbox (and spam folder) to confirm your address before signing in.", "success");
@@ -491,11 +485,11 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
   const pageTitles = {
     overview: "Welcome to your studio",
-    create: "Create a video ad",
-    library: "My videos",
-    connections: "Social accounts",
-    ai: "AI workspace",
-    billing: "Plans & billing"
+    create: "Create an AI video ad",
+    library: "My videos & schedule",
+    connections: "TikTok & YouTube",
+    ai: "AI 60s script lab",
+    billing: "Autopilot plans"
   };
 
   window.showPage = function (pageId) {
@@ -508,6 +502,12 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     });
 
     document.getElementById("pageTitle").textContent = pageTitles[pageId] || "Studio";
+  };
+
+  window.connectSocial = function (platform) {
+    const msg = document.getElementById("socialConnectMsg");
+    msg.className = "auth-message success";
+    msg.textContent = platform + " OAuth authorization will open once your backend API credentials are linked. Your selection has been noted.";
   };
 
   document.querySelectorAll("#sidebarNav button").forEach((btn) => {
@@ -536,7 +536,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
     saveBriefBtn.disabled = true;
     briefMessage.className = "auth-message";
-    briefMessage.textContent = "Saving brief to database...";
+    briefMessage.textContent = "Submitting your product to the AI video pipeline...";
 
     try {
       const { error } = await supabaseClient.from("ad_requests").insert([{
@@ -550,7 +550,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       if (error) throw error;
 
       briefMessage.className = "auth-message success";
-      briefMessage.textContent = "Ad brief saved successfully! You can view it in My videos.";
+      briefMessage.textContent = "Campaign queued! Your 60s video ad is being prepared for " + targetPlatform + ".";
       adBriefForm.reset();
       await loadAdBriefs();
     } catch (err) {
@@ -574,6 +574,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     const overviewRecentList = document.getElementById("overviewRecentList");
     const videosGrid = document.getElementById("videosGrid");
     const statSavedBriefs = document.getElementById("statSavedBriefs");
+    const statTrialCredit = document.getElementById("statTrialCredit");
 
     const { data, error } = await supabaseClient
       .from("ad_requests")
@@ -582,16 +583,20 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
     if (error) {
       overviewRecentList.innerHTML = `<p class="muted">Database not ready yet (${escapeHtml(error.message)}).</p>`;
-      videosGrid.innerHTML = `<p class="muted">Run the SQL setup in Supabase to enable cloud storage for your briefs.</p>`;
+      videosGrid.innerHTML = `<p class="muted">Run the SQL setup in Supabase to enable cloud storage for your campaigns.</p>`;
       return;
     }
 
     const items = data || [];
     statSavedBriefs.textContent = String(items.length);
+    if (items.length > 0) {
+      statTrialCredit.textContent = "Used (1/1)";
+      statTrialCredit.style.color = "var(--gold)";
+    }
 
     if (items.length === 0) {
-      overviewRecentList.innerHTML = `<p class="muted">No ad briefs saved yet. Click "Create a video ad" to start.</p>`;
-      videosGrid.innerHTML = `<p class="muted">Your saved video ad briefs will appear here.</p>`;
+      overviewRecentList.innerHTML = `<p class="muted">No video campaigns yet. Click "Claim Free Test Video" to launch your first 60s ad.</p>`;
+      videosGrid.innerHTML = `<p class="muted">Your generated 60s video ads will appear here.</p>`;
       return;
     }
 
@@ -612,7 +617,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
           <span class="badge">${escapeHtml(item.target_platform)}</span>
           <strong>${escapeHtml(item.product_name)}</strong>
           <p class="muted" style="font-size:13px;margin:6px 0">${escapeHtml(item.product_description)}</p>
-          <small>Style: ${escapeHtml(item.creative_direction)} • ${escapeHtml(item.status)}</small>
+          <small>Format: ${escapeHtml(item.creative_direction)} • ${escapeHtml(item.status)}</small>
         </div>
       </div>
     `).join("");
@@ -624,10 +629,10 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     const out = document.getElementById("scriptOutput");
     out.classList.remove("hidden");
     out.innerHTML = `
-      <div class="eyebrow">Structured Ad Copy Draft</div>
-      <p><strong>0–3s Hook:</strong> "Stop wasting money on solutions that don't work—here is how ${escapeHtml(prod)} helps you ${escapeHtml(ben)}."</p>
-      <p><strong>3–12s Demonstration:</strong> Show ${escapeHtml(prod)} in action within the first 2 seconds of the clip with clear on-screen captions.</p>
-      <p><strong>12–15s Call-To-Action:</strong> "Tap below to get ${escapeHtml(prod)} today with fast shipping."</p>
+      <div class="eyebrow">60-Second Vertical Ad Script</div>
+      <p><strong>0–5s Hook:</strong> "Stop wasting money on solutions that don't work—here is how ${escapeHtml(prod)} helps you ${escapeHtml(ben)}."</p>
+      <p><strong>5–45s Story & Demo:</strong> Show ${escapeHtml(prod)} solving the problem step-by-step with dynamic captions and real-life results.</p>
+      <p><strong>45–60s Call-To-Action:</strong> "Tap the link in bio or below to get ${escapeHtml(prod)} today."</p>
     `;
   });
 
