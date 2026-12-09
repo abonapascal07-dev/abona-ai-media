@@ -18,7 +18,6 @@ app.get("/", (req, res) => {
   res.json({ status: "ABONA AI Video Engine Online" });
 });
 
-// 1. Démarrer la connexion OAuth YouTube
 app.get("/auth/youtube", (req, res) => {
   const { user_id } = req.query;
   if (!user_id) {
@@ -41,7 +40,6 @@ app.get("/auth/youtube", (req, res) => {
   res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
 });
 
-// 2. Callback OAuth YouTube -> Sauvegarde dans Supabase social_accounts
 app.get("/auth/youtube/callback", async (req, res) => {
   const { code, state: user_id, error } = req.query;
 
@@ -68,7 +66,6 @@ app.get("/auth/youtube/callback", async (req, res) => {
       return res.redirect(`${FRONTEND_URL}/?youtube=token_error`);
     }
 
-    // Récupérer le nom de la chaîne YouTube
     let channelName = "YouTube Channel";
     try {
       const chRes = await fetch(
@@ -104,7 +101,6 @@ app.get("/auth/youtube/callback", async (req, res) => {
   }
 });
 
-// Helper : Rafraîchir le token YouTube et uploader la vidéo en Short
 async function publishToYouTubeShort(userId, videoUrl, title, description) {
   const { data: account } = await supabase
     .from("social_accounts")
@@ -113,7 +109,9 @@ async function publishToYouTubeShort(userId, videoUrl, title, description) {
     .eq("platform", "youtube")
     .single();
 
-  if (!account) return { published: false, reason: "no_youtube_account" };
+  if (!account) {
+    throw new Error("No connected YouTube account found for this user");
+  }
 
   let accessToken = account.access_token;
 
@@ -138,11 +136,9 @@ async function publishToYouTubeShort(userId, videoUrl, title, description) {
     }
   }
 
-  // Télécharger le MP4 depuis Fal.ai
   const videoRes = await fetch(videoUrl);
   const videoBuffer = Buffer.from(await videoRes.arrayBuffer());
 
-  // Initialiser l'upload resumable YouTube Data API v3
   const metadata = {
     snippet: {
       title: `${title} #Shorts`.slice(0, 95),
@@ -188,7 +184,6 @@ async function publishToYouTubeShort(userId, videoUrl, title, description) {
   return { published: true, youtube_id: uploaded.id };
 }
 
-// 3. Générer le script Gemini + lancer Fal.ai
 app.post("/api/generate-video", async (req, res) => {
   const { brief_id, product_name, product_description, creative_direction, target_platform } = req.body;
 
@@ -257,7 +252,6 @@ app.post("/api/generate-video", async (req, res) => {
   }
 });
 
-// 4. Vérifier le rendu Fal.ai + publier sur YouTube Shorts si connecté
 app.get("/api/check-video/:brief_id", async (req, res) => {
   const { brief_id } = req.params;
 
@@ -272,8 +266,8 @@ app.get("/api/check-video/:brief_id", async (req, res) => {
       return res.status(404).json({ error: "Brief not found" });
     }
 
-    if (brief.video_url) {
-      return res.json({ status: "Completed", video_url: brief.video_url });
+    if (brief.video_url && !brief.status?.startsWith("Rendering:")) {
+      return res.json({ status: brief.status, video_url: brief.video_url });
     }
 
     if (!brief.status || !brief.status.startsWith("Rendering:")) {
@@ -292,39 +286,70 @@ app.get("/api/check-video/:brief_id", async (req, res) => {
     const videoUrl = resultData?.video?.url || resultData?.data?.video?.url;
 
     if (videoUrl) {
-      let finalStatus = "Completed";
-
-      // Publication automatique sur YouTube Shorts si l'utilisateur a connecté sa chaîne
-      if (brief.user_id && String(brief.target_platform || "").toLowerCase().includes("youtube")) {
-        try {
-          const ytResult = await publishToYouTubeShort(
-            brief.user_id,
-            videoUrl,
-            brief.product_name || "AI Short",
-            brief.product_description || ""
-          );
-          if (ytResult.published) {
-            finalStatus = "Completed & Published on YouTube";
-          }
-        } catch (ytErr) {
-          console.error("YouTube auto-publish error:", ytErr);
-          finalStatus = "Completed (YouTube upload failed)";
-        }
-      }
-
+      const nextStatus = "Ready for Review";
       await supabase
         .from("ad_requests")
         .update({
-          status: finalStatus,
+          status: nextStatus,
           video_url: videoUrl
         })
         .eq("id", brief_id);
 
-      return res.json({ status: finalStatus, video_url: videoUrl });
+      return res.json({ status: nextStatus, video_url: videoUrl });
     }
 
     res.json({ status: "Still rendering..." });
   } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Nouvelle route : publier uniquement après confirmation explicite dans le chat
+app.post("/api/publish-video", async (req, res) => {
+  const { brief_id } = req.body;
+  if (!brief_id) {
+    return res.status(400).json({ error: "Missing brief_id" });
+  }
+
+  try {
+    const { data: brief, error } = await supabase
+      .from("ad_requests")
+      .select("*")
+      .eq("id", brief_id)
+      .single();
+
+    if (error || !brief || !brief.video_url) {
+      return res.status(404).json({ error: "Video not ready yet" });
+    }
+
+    await supabase
+      .from("ad_requests")
+      .update({ status: "Publishing..." })
+      .eq("id", brief_id);
+
+    const results = [];
+    if (brief.user_id) {
+      const ytResult = await publishToYouTubeShort(
+        brief.user_id,
+        brief.video_url,
+        brief.product_name || "AI Short",
+        brief.product_description || ""
+      );
+      results.push(ytResult);
+    }
+
+    await supabase
+      .from("ad_requests")
+      .update({ status: "Completed & Published on YouTube" })
+      .eq("id", brief_id);
+
+    res.json({ ok: true, status: "Completed & Published on YouTube", results });
+  } catch (err) {
+    console.error("Publish error:", err);
+    await supabase
+      .from("ad_requests")
+      .update({ status: "Ready for Review" })
+      .eq("id", brief_id);
     res.status(500).json({ error: err.message });
   }
 });
