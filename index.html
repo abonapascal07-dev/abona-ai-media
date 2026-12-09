@@ -59,92 +59,92 @@ aside{background:#090b0f;border-right:1px solid var(--line);padding:16px 14px;di
 .nav{display:grid;gap:4px}.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:9px 12px;border-radius:12px;font-weight:500;font-size:13px}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--white)}.nav b{color:var(--lime);margin-right:8px}
 .plan{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.plan small{color:var(--muted);display:block;font-size:11px}.plan strong{display:block;margin:3px 0;font-size:13px}.progress{height:5px;background:#222630;border-radius:999px;overflow:hidden;margin:8px 0}.progress i{display:block;width:100%;height:100%;background:var(--lime)}
 
-main{padding:12px 18px 76px;max-width:1280px;width:100%;margin:auto;position:relative}
+main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:relative}
 
 /* Compact Top bar */
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.top-left-title{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.top-left-title{font-size:15px;font-weight:800;letter-spacing:-.01em}
 .top-sub{color:var(--muted);font-size:11px}
 .top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .upgrade-pill{background:var(--lime);color:#090b0e;border:0;border-radius:999px;padding:6px 13px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:5px}
 .user{border:1px solid var(--line);background:var(--panel);padding:4px 7px 4px 10px;border-radius:999px;color:#dbe2ec;display:flex;align-items:center;gap:6px;max-width:210px;font-size:11px}
 .user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.logout{background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:10px;flex-shrink:0}
 
-/* Compact Hero + Direct Chat Box on Home */
-.hero-chat-box{border-radius:18px;border:1px solid #2d293b;background:radial-gradient(circle at 85% 18%,rgba(217,242,78,.18),transparent 36%),radial-gradient(circle at 90% 85%,rgba(196,79,144,.22),transparent 42%),linear-gradient(125deg,#221528 0%,#131622 52%,#0b0d13 100%);padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+/* Compact Hero + Conversational ABONA Chat Box */
+.hero-chat-box{border-radius:16px;border:1px solid #2d293b;background:radial-gradient(circle at 85% 18%,rgba(217,242,78,.16),transparent 36%),radial-gradient(circle at 90% 85%,rgba(196,79,144,.2),transparent 42%),linear-gradient(125deg,#221528 0%,#131622 52%,#0b0d13 100%);padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .hero-top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.spotlight-tag{display:inline-block;background:rgba(217,242,78,.15);color:var(--lime);border:1px solid rgba(217,242,78,.35);font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:3px 9px;border-radius:999px;width:fit-content}
-.spotlight-visual-pill{font-size:10px;font-weight:700;color:#e5e9f2;background:rgba(10,12,18,.68);border:1px solid rgba(255,255,255,.12);padding:3px 9px;border-radius:999px}
-.hero-headline-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
-.hero-chat-box h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
-.hero-chat-box p{margin:3px 0 0;color:#cfd6e4;font-size:12px;max-width:620px;line-height:1.35}
+.spotlight-tag{display:inline-block;background:rgba(217,242,78,.15);color:var(--lime);border:1px solid rgba(217,242,78,.35);font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;padding:2px 8px;border-radius:999px;width:fit-content}
+.spotlight-visual-pill{font-size:10px;font-weight:700;color:#e5e9f2;background:rgba(10,12,18,.68);border:1px solid rgba(255,255,255,.12);padding:2px 8px;border-radius:999px}
+.hero-headline-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-chat-box h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.hero-chat-box p{margin:2px 0 0;color:#cfd6e4;font-size:12px;max-width:620px;line-height:1.3}
 
-/* Direct chat thread & prompt bar */
-.home-chat-thread{max-height:165px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(8,10,15,.72);border:1px solid rgba(255,255,255,.08)}
-.home-msg{padding:8px 11px;border-radius:12px;font-size:12px;line-height:1.4;max-width:90%}
+/* Conversational thread & compact prompt bar */
+.home-chat-thread{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:7px 9px;border-radius:12px;background:rgba(8,10,15,.72);border:1px solid rgba(255,255,255,.08)}
+.home-msg{padding:7px 10px;border-radius:11px;font-size:12px;line-height:1.38;max-width:92%}
 .home-msg.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);color:var(--white)}
 .home-msg.user{align-self:flex-end;background:#232914;border:1px solid #4e5d24;color:var(--white)}
-.home-prompt-bar{display:flex;align-items:center;gap:8px;background:rgba(9,11,16,.9);border:1px solid #303645;border-radius:16px;padding:6px 8px 6px 12px}
-.home-prompt-input{flex:1;background:transparent;border:0;color:var(--white);font-size:13px;outline:none;padding:6px 0}
-.home-prompt-send{width:34px;height:34px;border-radius:999px;border:0;background:var(--lime);color:#090b0e;font-weight:900;font-size:15px;display:grid;place-items:center;flex-shrink:0}
-.home-quick-chips{display:flex;gap:6px;flex-wrap:wrap}
-.home-chip{background:rgba(24,27,34,.9);border:1px solid var(--line);color:#dce2ec;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600}
+.home-prompt-bar{display:flex;align-items:center;gap:8px;background:rgba(9,11,16,.92);border:1px solid #303645;border-radius:14px;padding:5px 7px 5px 11px}
+.home-prompt-input{flex:1;background:transparent;border:0;color:var(--white);font-size:13px;outline:none;padding:5px 0}
+.home-prompt-send{width:32px;height:32px;border-radius:999px;border:0;background:var(--lime);color:#090b0e;font-weight:900;font-size:15px;display:grid;place-items:center;flex-shrink:0}
+.home-quick-chips{display:flex;gap:5px;flex-wrap:wrap}
+.home-chip{background:rgba(24,27,34,.9);border:1px solid var(--line);color:#dce2ec;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:600}
 .home-chip:hover{border-color:var(--lime);color:var(--lime)}
 
 /* Tight Quick circle action row */
-.quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.quick-item{background:transparent;border:0;color:var(--white);display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px;text-align:center}
-.quick-circle{width:46px;height:46px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;transition:transform .15s ease,border-color .15s ease}
+.quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.quick-item{background:transparent;border:0;color:var(--white);display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px;text-align:center}
+.quick-circle{width:44px;height:44px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:16px;transition:transform .15s ease,border-color .15s ease}
 .quick-circle.mcp-glow{background:linear-gradient(145deg,#3a1914,#1a1216);border-color:#7a3629;color:#ff845e}
 .quick-item:hover .quick-circle{transform:translateY(-1px);border-color:var(--lime)}
 .quick-item strong{font-size:11px;font-weight:700;color:#e5e9f0;line-height:1.15}
 .quick-item small{font-size:10px;color:var(--lime);font-weight:700}
 
 /* Compact Mode tabs row */
-.mode-tabs{display:flex;gap:16px;border-bottom:1px solid var(--line);padding:0 2px;margin-bottom:8px;overflow-x:auto}
-.mode-tab{background:transparent;border:0;color:var(--muted);padding:7px 2px;font-size:13px;font-weight:700;position:relative;white-space:nowrap}
+.mode-tabs{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:0 2px;margin-bottom:8px;overflow-x:auto}
+.mode-tab{background:transparent;border:0;color:var(--muted);padding:6px 2px;font-size:12px;font-weight:700;position:relative;white-space:nowrap}
 .mode-tab.active{color:var(--white)}
 .mode-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--white);border-radius:2px}
 
 /* Compact Promo strip */
-.promo-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.promo-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}
 .promo-strip h3{margin:0;font-size:13px;font-weight:800}
 .promo-strip p{margin:1px 0 0;color:var(--lime);font-size:11px;font-weight:700}
 
 /* Tight 2-column video feed grid */
-.feed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.feed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:8px}
 .feed-tile{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel);cursor:pointer;aspect-ratio:16/9;display:flex;align-items:flex-end}
 .feed-tile video,.feed-tile .feed-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.feed-art{display:grid;place-items:center;font-size:28px}
-.feed-overlay{position:relative;z-index:2;width:100%;padding:20px 9px 7px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.2) 65%,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
+.feed-art{display:grid;place-items:center;font-size:26px}
+.feed-overlay{position:relative;z-index:2;width:100%;padding:18px 8px 6px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.2) 65%,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
 .feed-title{font-size:11px;font-weight:800;color:#fff;line-height:1.15}
 .feed-badge{background:rgba(217,242,78,.94);color:#090b0e;font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;white-space:nowrap}
 
-/* MCP cards grid (Claude, Gemini, ChatGPT) */
+/* MCP cards grid */
 .mcp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .mcp-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .mcp-code{background:#0c0f16;border:1px solid var(--line);border-radius:10px;padding:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#cbd5e1;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
 
 /* Floating bottom Discover apps pill */
-.discover-fab{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:30;background:var(--white);color:#090b0e;border:0;border-radius:999px;padding:9px 18px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 10px 26px rgba(0,0,0,.65)}
+.discover-fab{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;background:var(--white);color:#090b0e;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 10px 26px rgba(0,0,0,.65)}
 
 /* Compact Cards & stats */
-.grid{display:grid;grid-template-columns:1.2fr .9fr;gap:10px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.grid{display:grid;grid-template-columns:1.2fr .9fr;gap:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
 .gold{background:var(--lime);color:#090b0e;border:0;border-radius:999px;padding:8px 15px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
-.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:600;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .pill-white{background:var(--white);color:#090b0e;border:0;border-radius:999px;padding:7px 13px;font-weight:800;font-size:11px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .card h3{margin:0 0 3px;font-size:14px;font-weight:800}
 .muted{color:var(--muted)}
-.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.stat strong{font-size:17px;display:block;font-weight:850}.stat span{color:var(--muted);font-size:11px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.stat strong{font-size:16px;display:block;font-weight:850}.stat span{color:var(--muted);font-size:11px}
 
 .field{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--white);outline:none;margin-top:4px;margin-bottom:10px;font-size:13px}
 .field:focus{border-color:var(--lime)}textarea.field{min-height:76px;resize:vertical}
 
-.socials{display:grid;gap:8px;margin-top:8px}
-.social{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.socials{display:grid;gap:6px;margin-top:6px}
+.social{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 11px}
 .connect-btn{background:var(--panel2);border:1px solid var(--line);color:var(--white);border-radius:999px;padding:6px 12px;font-weight:700;font-size:11px}
 .connect-btn:hover{border-color:var(--lime);color:var(--lime)}
 
@@ -158,10 +158,10 @@ main{padding:12px 18px 76px;max-width:1280px;width:100%;margin:auto;position:rel
 .plan-card.featured{border-color:var(--lime);background:linear-gradient(180deg,#1a1f10,var(--bg))}
 .plan-price{font-size:24px;font-weight:900;margin:6px 0}.plan-price small{font-size:12px;font-weight:500;color:var(--muted)}
 .plan-features{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:6px;font-size:12px;color:#cdd4e0}
-.section{margin-top:12px}.hidden{display:none !important}
+.section{margin-top:10px}.hidden{display:none !important}
 
 /* Chat studio */
-.chat-studio{display:flex;flex-direction:column;height:calc(100vh - 135px);min-height:440px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.chat-studio{display:flex;flex-direction:column;height:calc(100vh - 130px);min-height:440px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .chat-header{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0c0e13;flex-wrap:wrap}
 .chat-messages{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:86%;padding:10px 13px;border-radius:14px;line-height:1.45;font-size:13px}
@@ -192,10 +192,10 @@ main{padding:12px 18px 76px;max-width:1280px;width:100%;margin:auto;position:rel
   .subbrand,.plan{display:none}
   .nav{display:flex;overflow-x:auto;gap:4px}
   .nav button{white-space:nowrap;padding:6px 10px;font-size:12px}
-  main{padding:10px 10px 76px}
+  main{padding:8px 10px 72px}
   .grid{grid-template-columns:1fr}
   .samples{grid-template-columns:1fr 1fr}
-  .chat-studio{height:calc(100vh - 150px)}
+  .chat-studio{height:calc(100vh - 145px)}
   .msg{max-width:92%}
 }
 @media(max-width:560px){
@@ -205,7 +205,7 @@ main{padding:12px 18px 76px;max-width:1280px;width:100%;margin:auto;position:rel
   .plans-grid{grid-template-columns:1fr}
   .statrow{grid-template-columns:1fr}
   .samples{grid-template-columns:1fr}
-  .hero-chat-box h2{font-size:18px}
+  .hero-chat-box h2{font-size:17px}
   .auth-body{padding:16px}
   .auth-split-actions{grid-template-columns:1fr}
   .user{max-width:100%}
@@ -277,7 +277,7 @@ main{padding:12px 18px 76px;max-width:1280px;width:100%;margin:auto;position:rel
       <small style="color:var(--lime);font-weight:700">FREE TRIAL ACTIVE</small>
       <strong>1 Free AI Video Credit</strong>
       <div class="progress"><i></i></div>
-      <small>Generate your first 9:16 video ad in chat.</small>
+      <small>Chat first, then launch your 9:16 video ad when ready.</small>
     </div>
   </aside>
 
@@ -297,24 +297,24 @@ main{padding:12px 18px 76px;max-width:1280px;width:100%;margin:auto;position:rel
     </div>
 
     <section id="overview" class="page">
-      <!-- Direct Chat with ABONA right on Home -->
+      <!-- Conversational ABONA chat box: chats naturally first, acts only when asked -->
       <div class="hero-chat-box" id="heroSpotlight">
         <div class="hero-top-bar">
           <span class="spotlight-tag" id="heroBadge">ABONA AGENT • 9:16 STUDIO</span>
-          <span class="spotlight-visual-pill" id="heroRightPill">TikTok • Shorts • Support</span>
+          <span class="spotlight-visual-pill" id="heroRightPill">Chat • Video Ads • Support</span>
         </div>
 
         <div class="hero-headline-row">
           <div>
             <h2 id="heroTitle">Ask ABONA to create...</h2>
-            <p id="heroDesc">Chat with ABONA about your product, generate 9:16 video ads, preview in chat, or set up automated customer email replies.</p>
+            <p id="heroDesc">Chat naturally with ABONA first. Tell me what you need and I only launch video creation when you ask or confirm.</p>
           </div>
-          <button type="button" class="secondary" onclick="showPage('create')">Full Chat Studio ↗</button>
+          <button type="button" class="secondary" onclick="showPage('create')">Open Studio ↗</button>
         </div>
 
         <div class="home-chat-thread" id="homeChatThread">
           <div class="home-msg ai">
-            <strong>ABONA:</strong> Hey! Tell me what you want to create today—a 9:16 TikTok/Shorts video ad, a 60s hook script, or automated customer email replies.
+            <strong>ABONA:</strong> Hey! How can I help you today? We can talk about your product, ad ideas, scripts, or email support—just tell me what you want to do first.
           </div>
         </div>
 
@@ -323,17 +323,17 @@ main{padding:12px 18px 76px;max-width:1280px;width:100%;margin:auto;position:rel
             type="text"
             class="home-prompt-input"
             id="homeChatInput"
-            placeholder="Ask ABONA to create a 9:16 ad, script, or ask anything..."
+            placeholder="Say hi, ask a question, or tell ABONA what to create..."
             required
           >
           <button type="submit" class="home-prompt-send" id="homeChatSend" title="Send to ABONA">↑</button>
         </form>
 
         <div class="home-quick-chips">
-          <button type="button" class="home-chip" onclick="quickHomeChat('Create a 9:16 TikTok ad for my store product')">🎬 9:16 Video Ad</button>
-          <button type="button" class="home-chip" onclick="quickHomeChat('Write a 60-second hook script for a DTC product')">✍️ 60s Script</button>
-          <button type="button" class="home-chip" onclick="quickHomeChat('How do I connect my store email for 24/7 auto-reply?')">📩 Auto-Reply Setup</button>
-          <button type="button" class="home-chip" onclick="showPage('mcp')">✳ MCP Connect</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Hi ABONA! Let us plan a video ad for my product.')">👋 Say Hi &amp; Plan</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Create a 9:16 TikTok ad for my store product')">🎬 Create 9:16 Ad</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Write a 60-second hook script for my product')">✍️ Write 60s Script</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('How does automated email support work?')">📩 Email Support</button>
         </div>
       </div>
 
@@ -387,8 +387,8 @@ main{padding:12px 18px 76px;max-width:1280px;width:100%;margin:auto;position:rel
           <h3>Recent Studio Activity</h3>
           <div id="overviewRecentList" class="socials">
             <div class="social">
-              <div><strong>9:16 Vertical Video Studio</strong><br><small class="muted">Type an idea above or in Create Video to launch a render.</small></div>
-              <span style="color:var(--lime);font-size:11px;font-weight:700">Ready</span>
+              <div><strong>ABONA Conversational Agent</strong><br><small class="muted">Talks first, confirms details, and runs video creation on request.</small></div>
+              <span style="color:var(--lime);font-size:11px;font-weight:700">Active</span>
             </div>
             <div class="social">
               <div><strong>MCP Connector (Claude, Gemini, ChatGPT)</strong><br><small class="muted">Trigger video ads &amp; scripts from your AI assistant.</small></div>
@@ -399,9 +399,9 @@ main{padding:12px 18px 76px;max-width:1280px;width:100%;margin:auto;position:rel
         <div class="card">
           <h3>Autopilot Workflow</h3>
           <div class="socials">
-            <div class="social"><span>1. Free Trial Credit (1 Video)</span><span style="color:var(--lime);font-size:11px;font-weight:700">Ready</span></div>
-            <div class="social"><span>2. Preview &amp; Confirm in Chat</span><span style="color:var(--lime);font-size:11px;font-weight:700">Active</span></div>
-            <div class="social"><span>3. Auto-Reply Email &amp; Shorts</span><span style="color:var(--gold);font-size:11px;font-weight:700">Connected</span></div>
+            <div class="social"><span>1. Chat &amp; Define Your Idea</span><span style="color:var(--lime);font-size:11px;font-weight:700">Step 1</span></div>
+            <div class="social"><span>2. Generate &amp; Preview 9:16 Video</span><span style="color:var(--lime);font-size:11px;font-weight:700">Step 2</span></div>
+            <div class="social"><span>3. Confirm Publish &amp; Auto-Reply</span><span style="color:var(--gold);font-size:11px;font-weight:700">Step 3</span></div>
           </div>
         </div>
       </div>
@@ -462,7 +462,7 @@ Auth: Bearer / Account Session</div>
         <div class="chat-header">
           <div>
             <strong style="font-size:14px">✦ ABONA AI Video Director</strong>
-            <div class="muted" style="font-size:11px">Preview in chat, then tap Confirm to publish or Modify to adjust.</div>
+            <div class="muted" style="font-size:11px">Chat first to refine your idea, or ask ABONA to generate your 9:16 video ad.</div>
           </div>
           <span class="badge" style="margin:0">9:16 Vertical • Up to 60s</span>
         </div>
@@ -470,14 +470,14 @@ Auth: Bearer / Account Session</div>
         <div class="chat-messages" id="chatMessages">
           <div class="msg ai">
             <div class="msg-meta">ABONA AI</div>
-            Tell me what video you want to create! Once generated, I'll show it here so you can tap <strong>Confirm &amp; Publish</strong> or <strong>Modify</strong>.
+            Hey! Tell me about your product or what you'd like to do first. We can brainstorm hooks together, or if you're ready, tell me to <strong>generate</strong> your 9:16 video ad.
           </div>
         </div>
 
         <div class="chat-pills" id="chatPills">
-          <button type="button" class="pill-btn" data-prompt="Create a viral TikTok UGC ad for a posture corrector that fixes back pain in 10 minutes a day.">✨ Posture Corrector UGC</button>
-          <button type="button" class="pill-btn" data-prompt="Luxury cinematic 9:16 video showcase for a minimalist wireless charger on a modern desk.">⚡ Luxury Tech Gadget</button>
-          <button type="button" class="pill-btn" data-prompt="Problem-solution YouTube Short for a portable blender that makes smoothies in 15 seconds.">🥤 Portable Blender Hook</button>
+          <button type="button" class="pill-btn" data-prompt="Generate a viral TikTok UGC ad for a posture corrector that fixes back pain in 10 minutes a day.">✨ Generate Posture Ad</button>
+          <button type="button" class="pill-btn" data-prompt="Let's brainstorm hook ideas for a minimalist wireless charger.">💡 Brainstorm Hooks</button>
+          <button type="button" class="pill-btn" data-prompt="Generate a 9:16 YouTube Short for a portable blender that makes smoothies in 15 seconds.">🥤 Generate Blender Short</button>
         </div>
 
         <form class="chat-composer" id="adBriefForm">
@@ -496,8 +496,8 @@ Auth: Bearer / Account Session</div>
             </div>
           </div>
           <div class="chat-input-row">
-            <textarea class="chat-textarea" id="chatPromptInput" rows="2" placeholder="Describe your video idea here... (e.g., Create a high-converting TikTok ad for my whitening serum)" required></textarea>
-            <button type="submit" class="chat-send" id="saveBriefBtn">Generate ✦</button>
+            <textarea class="chat-textarea" id="chatPromptInput" rows="2" placeholder="Chat with ABONA or say 'Generate a video for...' when ready" required></textarea>
+            <button type="submit" class="chat-send" id="saveBriefBtn">Send ✦</button>
           </div>
         </form>
       </div>
@@ -646,13 +646,14 @@ Auth: Bearer / Account Session</div>
   let authMode = "signin";
   let currentUser = null;
   let userVideosCache = [];
+  let pendingDraftIdea = "";
 
   const HERO_BY_MODE = {
     ugc: {
       badge: "ABONA AGENT • 9:16 STUDIO",
-      pill: "TikTok • Shorts • Support",
+      pill: "Chat • Video Ads • Support",
       title: "Ask ABONA to create...",
-      desc: "Chat with ABONA about your product, generate 9:16 video ads, preview in chat, or set up automated customer email replies.",
+      desc: "Chat naturally with ABONA first. Tell me what you need and I only launch video creation when you ask or confirm.",
       promoTitle: "Automated 9:16 video ads & email support",
       promoSub: "1 Free Test Video • Autopilot from $49/mo"
     },
@@ -676,24 +677,56 @@ Auth: Bearer / Account Session</div>
 
   const FEED_PRESETS = {
     ugc: [
-      { title: "Skincare Glow Hook", badge: "9:16 UGC", emoji: "✨", bg: "linear-gradient(135deg,#3b233a,#191424)", prompt: "High-converting TikTok UGC ad for a hydrating serum with morning sunlight and fast before-after hook." },
-      { title: "Kitchen Blender Demo", badge: "Viral Hook", emoji: "🥤", bg: "linear-gradient(135deg,#1d382c,#101916)", prompt: "Problem-solution 9:16 video ad showing a portable blender making a fresh smoothie in 15 seconds." },
-      { title: "Desk Setup Unboxing", badge: "TikTok Ad", emoji: "⚡", bg: "linear-gradient(135deg,#2d2914,#14161f)", prompt: "Fast-paced 9:16 unboxing video of a sleek wireless charging station on a modern workspace." },
-      { title: "Posture Fix 10 Min", badge: "Shorts Ad", emoji: "🏃", bg: "linear-gradient(135deg,#361c24,#14141c)", prompt: "Relatable UGC video showing how a posture corrector helps during long desk sessions." }
+      { title: "Skincare Glow Hook", badge: "9:16 UGC", emoji: "✨", bg: "linear-gradient(135deg,#3b233a,#191424)", prompt: "Generate a high-converting TikTok UGC ad for a hydrating serum with morning sunlight and fast before-after hook." },
+      { title: "Kitchen Blender Demo", badge: "Viral Hook", emoji: "🥤", bg: "linear-gradient(135deg,#1d382c,#101916)", prompt: "Generate a problem-solution 9:16 video ad showing a portable blender making a fresh smoothie in 15 seconds." },
+      { title: "Desk Setup Unboxing", badge: "TikTok Ad", emoji: "⚡", bg: "linear-gradient(135deg,#2d2914,#14161f)", prompt: "Generate a fast-paced 9:16 unboxing video of a sleek wireless charging station on a modern workspace." },
+      { title: "Posture Fix 10 Min", badge: "Shorts Ad", emoji: "🏃", bg: "linear-gradient(135deg,#361c24,#14141c)", prompt: "Generate a relatable UGC video showing how a posture corrector helps during long desk sessions." }
     ],
     mcp: [
-      { title: "Claude MCP Agent", badge: "Claude", emoji: "✳", bg: "linear-gradient(135deg,#3b1d17,#191216)", prompt: "Use Claude MCP to draft 3 high-converting hooks and render a 9:16 TikTok ad for my store." },
-      { title: "Gemini Studio Flow", badge: "Gemini", emoji: "✦", bg: "linear-gradient(135deg,#19283d,#0f1520)", prompt: "Connect Gemini to generate a 60-second product storytelling video and customer reply script." },
-      { title: "ChatGPT Store Bot", badge: "ChatGPT", emoji: "💬", bg: "linear-gradient(135deg,#1d362a,#101816)", prompt: "Use ChatGPT MCP to launch a product launch video and automate order tracking replies." },
-      { title: "Auto-Reply Inbox", badge: "24/7 Email", emoji: "📩", bg: "linear-gradient(135deg,#2c2414,#14151c)", prompt: "Automate instant polite email responses for shipping, returns, and product questions." }
+      { title: "Claude MCP Agent", badge: "Claude", emoji: "✳", bg: "linear-gradient(135deg,#3b1d17,#191216)", prompt: "Generate a 9:16 TikTok ad using Claude MCP hook ideas for my store." },
+      { title: "Gemini Studio Flow", badge: "Gemini", emoji: "✦", bg: "linear-gradient(135deg,#19283d,#0f1520)", prompt: "Generate a 60-second product storytelling video for my store." },
+      { title: "ChatGPT Store Bot", badge: "ChatGPT", emoji: "💬", bg: "linear-gradient(135deg,#1d362a,#101816)", prompt: "Generate a product launch video ad for my e-commerce store." },
+      { title: "Auto-Reply Inbox", badge: "24/7 Email", emoji: "📩", bg: "linear-gradient(135deg,#2c2414,#14151c)", prompt: "How does automated email support work for my store?" }
     ],
     showcase: [
-      { title: "Luxury Macro Shot", badge: "Cinematic", emoji: "💎", bg: "linear-gradient(135deg,#3a2d16,#13151d)", prompt: "Luxury macro studio showcase for a premium product with dramatic rim lighting." },
-      { title: "3D Motion Reveal", badge: "AI Render", emoji: "🎬", bg: "linear-gradient(135deg,#2c1938,#12141e)", prompt: "Dynamic 3D motion reveal of a product spinning into focus with bold modern typography." },
-      { title: "Street Style Edit", badge: "9:16 Reel", emoji: "🔥", bg: "linear-gradient(135deg,#3b1d28,#14141c)", prompt: "Energetic urban 9:16 showcase with quick cuts and high-impact visual hooks." },
-      { title: "Minimalist Studio", badge: "Brand Ad", emoji: "◻", bg: "linear-gradient(135deg,#1f2633,#0f1218)", prompt: "Clean minimalist studio product video ad tailored for US & UK e-commerce stores." }
+      { title: "Luxury Macro Shot", badge: "Cinematic", emoji: "💎", bg: "linear-gradient(135deg,#3a2d16,#13151d)", prompt: "Generate a luxury macro studio showcase video for a premium product with dramatic rim lighting." },
+      { title: "3D Motion Reveal", badge: "AI Render", emoji: "🎬", bg: "linear-gradient(135deg,#2c1938,#12141e)", prompt: "Generate a dynamic 3D motion reveal video of a product spinning into focus." },
+      { title: "Street Style Edit", badge: "9:16 Reel", emoji: "🔥", bg: "linear-gradient(135deg,#3b1d28,#14141c)", prompt: "Generate an energetic urban 9:16 showcase video with quick cuts." },
+      { title: "Minimalist Studio", badge: "Brand Ad", emoji: "◻", bg: "linear-gradient(135deg,#1f2633,#0f1218)", prompt: "Generate a clean minimalist studio product video ad for US & UK stores." }
     ]
   };
+
+  function isExplicitCreationRequest(text) {
+    const t = String(text || "").toLowerCase().trim();
+    const greetingsOrSmalltalk = /^(hi|hello|hey|yo|bonjour|salut|good morning|good afternoon|good evening|ok|okay|thanks|thank you|cool|nice)\b/.test(t);
+    if (greetingsOrSmalltalk && t.length < 24) return false;
+
+    const actionVerbs = /\b(create|generate|make|render|build|launch|produce|shoot|video|ad|clip|reel|short|génère|générer|crée|créer|lance|lancer|fais|faire)\b/i;
+    const brainstormOnly = /\b(idea|ideas|brainstorm|script|hook|how does|how do|what is|can we talk|let us talk|chat)\b/i;
+
+    if (brainstormOnly.test(t) && !/\b(generate|render|launch|create a video|make a video|génère|lance une vidéo)\b/i.test(t)) {
+      return false;
+    }
+    return actionVerbs.test(t);
+  }
+
+  function buildConversationalReply(userText) {
+    const raw = String(userText || "").trim();
+    const lower = raw.toLowerCase();
+
+    if (/^(hi|hello|hey|yo|bonjour|salut)\b/.test(lower)) {
+      return "Hey! Good to chat with you. Tell me what you're working on today—a product, a 9:16 video ad idea, hooks, or customer email replies—and we'll take it step by step.";
+    }
+    if (lower.includes("email") || lower.includes("reply") || lower.includes("support")) {
+      return "For customer email support, you can connect your store email and Gmail App Password under Channels & Email so ABONA answers customer questions automatically. Want me to walk you through it or focus on video ads?";
+    }
+    if (lower.includes("script") || lower.includes("hook") || lower.includes("idea") || lower.includes("brainstorm")) {
+      pendingDraftIdea = raw;
+      return `Let's shape that idea first! For "${raw.slice(0, 65)}", try opening in the first 3 seconds with a clear viewer pain point or quick demo, then show the product solving it. Whenever you're ready, tell me "generate the video for this" and I'll launch it.`;
+    }
+    pendingDraftIdea = raw;
+    return `Got it—we're talking about "${raw.slice(0, 70)}". Tell me your target audience, main benefit, or style (UGC, hook, or showcase), and say "generate" whenever you want me to create the video.`;
+  }
 
   function appendHomeChatMessage(role, text) {
     const thread = document.getElementById("homeChatThread");
@@ -705,15 +738,35 @@ Auth: Bearer / Account Session</div>
     thread.scrollTop = thread.scrollHeight;
   }
 
-  function buildSmartAbonaReply(userText) {
-    const lower = userText.toLowerCase();
-    if (lower.includes("email") || lower.includes("reply") || lower.includes("support")) {
-      return "Go to Channels & Email to connect your store email + Gmail App Password and store context. ABONA will automatically reply to incoming customer emails.";
+  async function createAndLaunchVideoJob(ideaText, sourceChannel) {
+    if (!currentUser) return;
+    const finalIdea = (ideaText && ideaText.trim()) || pendingDraftIdea || "9:16 product video ad";
+    const autoTitle = finalIdea.split(/\s+/).slice(0, 5).join(" ") + (finalIdea.split(/\s+/).length > 5 ? "..." : "");
+    const selectedStyle = document.getElementById("chatStyle")?.value || "UGC Testimonial (60s)";
+    const targetPlatform = document.getElementById("targetPlatform")?.value || "TikTok + YouTube Shorts (Both)";
+
+    const statusBubble = appendChatMessage(
+      "ai",
+      `On it! Generating your 9:16 video preview for <strong>${escapeHtml(targetPlatform)}</strong>... ⏳`
+    );
+
+    try {
+      const { data, error } = await supabaseClient.from("ad_requests").insert({
+        user_id: currentUser.id,
+        product_name: autoTitle,
+        product_description: finalIdea,
+        creative_direction: selectedStyle,
+        target_platform: targetPlatform
+      }).select().single();
+
+      if (error) throw error;
+      if (data) {
+        triggerVideoGeneration(data, statusBubble);
+      }
+      await loadAdBriefs();
+    } catch (err) {
+      statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Error: ${escapeHtml(err.message)}</span>`;
     }
-    if (lower.includes("script") || lower.includes("hook")) {
-      return `60s Hook Idea for "${userText.slice(0, 48)}": Start (0-5s) with a bold pain/curiosity hook, show product proof (5-45s), and end (45-60s) with a clear call to action. You can also open Script Lab or send this directly to video generation.`;
-    }
-    return `I've sent your request "${userText.slice(0, 60)}" to the video studio! Open Create video to watch the 9:16 preview, confirm publication, or modify the prompt.`;
   }
 
   window.quickHomeChat = function (promptText) {
@@ -738,34 +791,12 @@ Auth: Bearer / Account Session</div>
       input.value = "";
       if (sendBtn) sendBtn.disabled = true;
 
-      const reply = buildSmartAbonaReply(text);
-      appendHomeChatMessage("ai", reply);
-
-      // Also sync into the main studio chat & create an ad brief when video-related
-      const studioInput = document.getElementById("chatPromptInput");
-      if (studioInput) studioInput.value = text;
-
-      if (!text.toLowerCase().includes("email") && !text.toLowerCase().includes("how do i")) {
-        try {
-          const autoTitle = text.split(/\s+/).slice(0, 5).join(" ") + (text.split(/\s+/).length > 5 ? "..." : "");
-          const { data, error } = await supabaseClient.from("ad_requests").insert({
-            user_id: currentUser.id,
-            product_name: autoTitle,
-            product_description: text,
-            creative_direction: document.getElementById("chatStyle")?.value || "UGC Testimonial (60s)",
-            target_platform: document.getElementById("targetPlatform")?.value || "TikTok + YouTube Shorts (Both)"
-          }).select().single();
-
-          if (!error && data) {
-            appendChatMessage("user", escapeHtml(text));
-            const statusBubble = appendChatMessage(
-              "ai",
-              `Got it! Generating your 9:16 video preview for <strong>${escapeHtml(data.target_platform)}</strong>... ⏳`
-            );
-            triggerVideoGeneration(data, statusBubble);
-            await loadAdBriefs();
-          }
-        } catch (_) {}
+      if (isExplicitCreationRequest(text)) {
+        appendHomeChatMessage("ai", "Understood—I'll create that for you now rather than just talking about it.");
+        await createAndLaunchVideoJob(text, "home");
+      } else {
+        const reply = buildConversationalReply(text);
+        appendHomeChatMessage("ai", reply);
       }
 
       if (sendBtn) sendBtn.disabled = false;
@@ -1398,6 +1429,12 @@ Auth: Bearer / Account Session</div>
     appendChatMessage("user", escapeHtml(ideaText));
     chatPromptInput.value = "";
     saveBriefBtn.disabled = true;
+
+    if (!isExplicitCreationRequest(ideaText)) {
+      appendChatMessage("ai", escapeHtml(buildConversationalReply(ideaText)));
+      saveBriefBtn.disabled = false;
+      return;
+    }
 
     const statusBubble = appendChatMessage(
       "ai",
