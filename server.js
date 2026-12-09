@@ -5,7 +5,7 @@ const { ImapFlow } = require("imapflow");
 const nodemailer = require("nodemailer");
 
 const app = express();
-app.use(cors({ origin: "https://abona-ai-media.vercel.app" }));
+app.use(cors({ origin: "*" }));
 app.use(express.json());
 
 const supabase = createClient(
@@ -17,7 +17,7 @@ const YOUTUBE_REDIRECT_URI = "https://abona-ai-media.onrender.com/auth/youtube/c
 const FRONTEND_URL = "https://abona-ai-media.vercel.app";
 
 app.get("/", (req, res) => {
-  res.json({ status: "ABONA AI Video & Email Engine Online" });
+  res.json({ status: "ABONA AI Video & Email Engine Online", mcp: "/mcp" });
 });
 
 // ================= AUTH PROXY (BYPASS MOBILE DNS BLOCKS) =================
@@ -236,6 +236,63 @@ async function publishToYouTubeShort(userId, videoUrl, title, description) {
   return { published: true, youtube_id: uploaded.id };
 }
 
+// ================= CORE VIDEO HELPERS =================
+async function startVideoRender({ brief_id, product_name, product_description, creative_direction, target_platform }) {
+  if (brief_id) {
+    await supabase
+      .from("ad_requests")
+      .update({ status: "Generating AI Script..." })
+      .eq("id", brief_id);
+  }
+
+  const geminiRes = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{
+          parts: [{
+            text: `Write a punchy, high-converting vertical commercial visual prompt (9:16) for ${target_platform || "TikTok + YouTube Shorts"}. Style: ${creative_direction || "UGC Testimonial"}. Product: ${product_name}. Details: ${product_description || product_name}. Describe realistic lighting, camera motion, and product showcase in under 800 characters. Output ONLY the visual prompt.`
+          }]
+        }]
+      })
+    }
+  );
+
+  const geminiData = await geminiRes.json();
+  const videoPrompt =
+    geminiData?.candidates?.[0]?.content?.parts?.[0]?.text ||
+    `${creative_direction || "UGC"} commercial video for ${product_name}: ${product_description || ""}`;
+
+  const falRes = await fetch("https://queue.fal.run/fal-ai/kling-video/v1.6/standard/text-to-video", {
+    method: "POST",
+    headers: {
+      "Authorization": `Key ${process.env.FAL_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      prompt: videoPrompt.slice(0, 950),
+      aspect_ratio: "9:16",
+      duration: "10"
+    })
+  });
+
+  const falData = await falRes.json();
+  if (!falData.request_id) {
+    throw new Error(falData.detail || "Fal.ai did not return a request_id");
+  }
+
+  if (brief_id) {
+    await supabase
+      .from("ad_requests")
+      .update({ status: `Rendering:${falData.request_id}` })
+      .eq("id", brief_id);
+  }
+
+  return { request_id: falData.request_id, prompt: videoPrompt };
+}
+
 // ================= AI VIDEO GENERATION & PUBLISHING =================
 app.post("/api/generate-video", async (req, res) => {
   const { brief_id, product_name, product_description, creative_direction, target_platform } = req.body;
@@ -245,56 +302,14 @@ app.post("/api/generate-video", async (req, res) => {
   }
 
   try {
-    await supabase
-      .from("ad_requests")
-      .update({ status: "Generating AI Script..." })
-      .eq("id", brief_id);
-
-    const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{
-            parts: [{
-              text: `Write a punchy, high-converting vertical commercial visual prompt (9:16) for ${target_platform}. Style: ${creative_direction}. Product: ${product_name}. Details: ${product_description}. Describe realistic lighting, camera motion, and product showcase in under 800 characters. Output ONLY the visual prompt.`
-            }]
-          }]
-        })
-      }
-    );
-
-    const geminiData = await geminiRes.json();
-    const videoPrompt =
-      geminiData?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      `${creative_direction} commercial video for ${product_name}: ${product_description}`;
-
-    const falRes = await fetch("https://queue.fal.run/fal-ai/kling-video/v1.6/standard/text-to-video", {
-      method: "POST",
-      headers: {
-        "Authorization": `Key ${process.env.FAL_KEY}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        prompt: videoPrompt.slice(0, 950),
-        aspect_ratio: "9:16",
-        duration: "10"
-      })
+    const result = await startVideoRender({
+      brief_id,
+      product_name,
+      product_description,
+      creative_direction,
+      target_platform
     });
-
-    const falData = await falRes.json();
-
-    if (!falData.request_id) {
-      throw new Error(falData.detail || "Fal.ai did not return a request_id");
-    }
-
-    await supabase
-      .from("ad_requests")
-      .update({ status: `Rendering:${falData.request_id}` })
-      .eq("id", brief_id);
-
-    res.json({ ok: true, request_id: falData.request_id });
+    res.json({ ok: true, request_id: result.request_id });
   } catch (err) {
     console.error("Generation error:", err);
     await supabase
@@ -403,6 +418,240 @@ app.post("/api/publish-video", async (req, res) => {
       .update({ status: "Ready for Review" })
       .eq("id", brief_id);
     res.status(500).json({ error: err.message });
+  }
+});
+
+// ================= MCP SERVER (CLAUDE, GEMINI, CHATGPT) =================
+const MCP_TOOLS = [
+  {
+    name: "preview_script",
+    description: "Generate a high-converting 60-second vertical (9:16) TikTok/YouTube Shorts ad script for a product.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        product_name: { type: "string", description: "Name of the product or service" },
+        benefit: { type: "string", description: "Main customer benefit or angle" }
+      },
+      required: ["product_name"]
+    }
+  },
+  {
+    name: "generate_video_ad",
+    description: "Launch a 9:16 vertical AI video ad render on ABONA AI Studio and return the brief_id and request_id.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        product_name: { type: "string", description: "Product title" },
+        product_description: { type: "string", description: "Visual description and ad hook" },
+        creative_direction: { type: "string", description: "Style such as UGC Testimonial or Luxury Showcase" },
+        target_platform: { type: "string", description: "TikTok + YouTube Shorts (Both)" }
+      },
+      required: ["product_name", "product_description"]
+    }
+  },
+  {
+    name: "check_video_status",
+    description: "Check the rendering status and retrieve the video URL of a generated ABONA AI video by brief_id or request_id.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        brief_id: { type: "string", description: "Supabase ad_requests UUID" },
+        request_id: { type: "string", description: "Fal.ai request_id if no brief_id was used" }
+      }
+    }
+  }
+];
+
+app.get("/mcp", (req, res) => {
+  res.json({
+    name: "abona-ai-mcp",
+    version: "1.0.0",
+    protocol: "MCP JSON-RPC 2.0 (HTTP POST /mcp)",
+    tools: MCP_TOOLS.map(t => t.name)
+  });
+});
+
+app.post("/mcp", async (req, res) => {
+  const { jsonrpc = "2.0", id = null, method, params = {} } = req.body || {};
+
+  try {
+    if (method === "initialize") {
+      return res.json({
+        jsonrpc,
+        id,
+        result: {
+          protocolVersion: "2024-11-05",
+          capabilities: { tools: {} },
+          serverInfo: { name: "abona-ai-mcp", version: "1.0.0" }
+        }
+      });
+    }
+
+    if (method === "notifications/initialized") {
+      return res.status(204).end();
+    }
+
+    if (method === "tools/list") {
+      return res.json({
+        jsonrpc,
+        id,
+        result: { tools: MCP_TOOLS }
+      });
+    }
+
+    if (method === "tools/call") {
+      const toolName = params.name;
+      const args = params.arguments || {};
+
+      if (toolName === "preview_script") {
+        const prod = args.product_name || "Your Product";
+        const ben = args.benefit || "save time and get instant results";
+        const aiRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Write a 60-second vertical TikTok/Shorts ad script (Hook 0-5s, Demo/Story 5-45s, CTA 45-60s) for "${prod}" focusing on "${ben}".`
+                }]
+              }]
+            })
+          }
+        );
+        const aiData = await aiRes.json();
+        const script = aiData?.candidates?.[0]?.content?.parts?.[0]?.text ||
+          `Hook (0-5s): Stop scrolling if you want to ${ben} with ${prod}.\nDemo (5-45s): Show ${prod} in action.\nCTA (45-60s): Get ${prod} today.`;
+
+        return res.json({
+          jsonrpc,
+          id,
+          result: { content: [{ type: "text", text: script }] }
+        });
+      }
+
+      if (toolName === "generate_video_ad") {
+        const { data: inserted } = await supabase
+          .from("ad_requests")
+          .insert({
+            product_name: args.product_name,
+            product_description: args.product_description || args.product_name,
+            creative_direction: args.creative_direction || "UGC Testimonial (60s)",
+            target_platform: args.target_platform || "TikTok + YouTube Shorts (Both)",
+            status: "Queued via MCP"
+          })
+          .select()
+          .single();
+
+        const render = await startVideoRender({
+          brief_id: inserted?.id || null,
+          product_name: args.product_name,
+          product_description: args.product_description,
+          creative_direction: args.creative_direction,
+          target_platform: args.target_platform
+        });
+
+        const summary = JSON.stringify({
+          status: "Rendering started",
+          brief_id: inserted?.id || null,
+          request_id: render.request_id,
+          prompt: render.prompt
+        }, null, 2);
+
+        return res.json({
+          jsonrpc,
+          id,
+          result: { content: [{ type: "text", text: summary }] }
+        });
+      }
+
+      if (toolName === "check_video_status") {
+        if (args.brief_id) {
+          const { data: brief } = await supabase
+            .from("ad_requests")
+            .select("*")
+            .eq("id", args.brief_id)
+            .single();
+
+          if (!brief) {
+            return res.json({
+              jsonrpc,
+              id,
+              result: { content: [{ type: "text", text: "Brief not found." }], isError: true }
+            });
+          }
+
+          if (brief.video_url && !brief.status?.startsWith("Rendering:")) {
+            return res.json({
+              jsonrpc,
+              id,
+              result: { content: [{ type: "text", text: JSON.stringify({ status: brief.status, video_url: brief.video_url }) }] }
+            });
+          }
+
+          const reqId = brief.status?.startsWith("Rendering:") ? brief.status.split(":")[1] : args.request_id;
+          if (reqId) {
+            const r = await fetch(`https://queue.fal.run/fal-ai/kling-video/v1.6/standard/requests/${reqId}`, {
+              headers: { "Authorization": `Key ${process.env.FAL_KEY}` }
+            });
+            const rData = await r.json();
+            const vUrl = rData?.video?.url || rData?.data?.video?.url;
+            if (vUrl) {
+              await supabase.from("ad_requests").update({ status: "Ready for Review", video_url: vUrl }).eq("id", brief.id);
+              return res.json({
+                jsonrpc,
+                id,
+                result: { content: [{ type: "text", text: JSON.stringify({ status: "Ready for Review", video_url: vUrl }) }] }
+              });
+            }
+          }
+
+          return res.json({
+            jsonrpc,
+            id,
+            result: { content: [{ type: "text", text: JSON.stringify({ status: brief.status || "Still rendering..." }) }] }
+          });
+        }
+
+        if (args.request_id) {
+          const r = await fetch(`https://queue.fal.run/fal-ai/kling-video/v1.6/standard/requests/${args.request_id}`, {
+            headers: { "Authorization": `Key ${process.env.FAL_KEY}` }
+          });
+          const rData = await r.json();
+          const vUrl = rData?.video?.url || rData?.data?.video?.url;
+          return res.json({
+            jsonrpc,
+            id,
+            result: { content: [{ type: "text", text: JSON.stringify({ status: vUrl ? "Completed" : "Still rendering...", video_url: vUrl || null }) }] }
+          });
+        }
+
+        return res.json({
+          jsonrpc,
+          id,
+          result: { content: [{ type: "text", text: "Provide brief_id or request_id." }], isError: true }
+        });
+      }
+
+      return res.json({
+        jsonrpc,
+        id,
+        error: { code: -32601, message: `Unknown tool: ${toolName}` }
+      });
+    }
+
+    return res.json({
+      jsonrpc,
+      id,
+      error: { code: -32601, message: `Unsupported method: ${method}` }
+    });
+  } catch (err) {
+    return res.json({
+      jsonrpc,
+      id,
+      error: { code: -32000, message: err.message }
+    });
   }
 });
 
