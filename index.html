@@ -42,10 +42,15 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 .chat-studio{display:flex;flex-direction:column;height:calc(100vh - 165px);min-height:480px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .chat-header{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d131d;flex-wrap:wrap}
 .chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
-.msg{max-width:82%;padding:14px 16px;border-radius:16px;line-height:1.5;font-size:14px}
+.msg{max-width:85%;padding:14px 16px;border-radius:16px;line-height:1.5;font-size:14px}
 .msg.ai{align-self:flex-start;background:#162030;border:1px solid var(--line);color:var(--white);border-bottom-left-radius:4px}
 .msg.user{align-self:flex-end;background:linear-gradient(135deg,#332917,#221c12);border:1px solid #6b542a;color:var(--white);border-bottom-right-radius:4px}
 .msg-meta{font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;font-weight:700}
+.review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn-confirm{background:var(--green);color:#0b1510;border:0;border-radius:8px;padding:8px 14px;font-weight:750;font-size:13px}
+.btn-modify{background:#1b2635;color:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:8px 14px;font-weight:650;font-size:13px}
+.modify-box{margin-top:10px;display:flex;flex-direction:column;gap:8px;background:#0d141f;padding:10px;border-radius:10px;border:1px solid var(--line)}
+.modify-input{width:100%;background:#131b28;border:1px solid #344257;border-radius:8px;padding:9px 11px;color:#fff;font:inherit;font-size:13px}
 .chat-pills{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 12px}
 .pill-btn{background:#0d141f;border:1px solid var(--line);color:#c8d1dc;border-radius:999px;padding:6px 12px;font-size:12px}
 .pill-btn:hover{border-color:var(--gold);color:var(--gold)}
@@ -130,7 +135,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       <div class="card hero">
         <div class="eyebrow">1 Free Test Video Included</div>
         <h2>Type your idea in AI Chat<br>& generate 60s vertical video ads.</h2>
-        <p>Describe your idea in one message—no long forms. ABONA AI writes the script, generates your 9:16 video ad, and auto-posts to TikTok & YouTube Shorts.</p>
+        <p>Describe your idea in one message—no long forms. ABONA AI writes the script, generates your 9:16 video ad, and lets you confirm before publishing to TikTok & YouTube Shorts.</p>
         <div class="actions">
           <button type="button" class="gold" onclick="showPage('create')" style="font-size:16px;padding:14px 22px">💬 Open AI Video Chat</button>
           <button type="button" class="secondary" onclick="showPage('connections')">Connect TikTok & YouTube</button>
@@ -154,11 +159,11 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         </div>
         <div class="card">
           <h3>Autopilot Pipeline</h3>
-          <p class="muted">How your weekly video schedule runs:</p>
+          <p class="muted">How your video review & publishing works:</p>
           <div class="socials">
             <div class="social"><span>1. Free Trial Credit (1 Video)</span><span style="color:var(--green);font-size:12px">Ready</span></div>
-            <div class="social"><span>2. AI Chat Video Engine (9:16)</span><span style="color:var(--green);font-size:12px">Active</span></div>
-            <div class="social"><span>3. TikTok & YouTube Auto-Post</span><span style="color:var(--gold);font-size:12px">Connect channel</span></div>
+            <div class="social"><span>2. AI Chat Preview & Confirm</span><span style="color:var(--green);font-size:12px">Active</span></div>
+            <div class="social"><span>3. TikTok & YouTube Publish</span><span style="color:var(--gold);font-size:12px">On confirmation</span></div>
           </div>
         </div>
       </div>
@@ -169,7 +174,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         <div class="chat-header">
           <div>
             <strong style="font-size:16px">✦ ABONA AI Video Director</strong>
-            <div class="muted" style="font-size:12px">Type your idea below and hit Generate — no product title form needed.</div>
+            <div class="muted" style="font-size:12px">Preview in chat, then tap Confirm to publish or Modify to adjust.</div>
           </div>
           <span class="badge" style="margin:0">9:16 Vertical • Up to 60s</span>
         </div>
@@ -177,7 +182,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
         <div class="chat-messages" id="chatMessages">
           <div class="msg ai">
             <div class="msg-meta">ABONA AI</div>
-            Tell me what video you want to create! Describe your product, offer, or story in a few words and click <strong>Generate</strong>.
+            Tell me what video you want to create! Once generated, I'll show it here so you can tap <strong>Confirm & Publish</strong> or <strong>Modify</strong>.
           </div>
         </div>
 
@@ -228,14 +233,14 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     <section id="connections" class="page hidden">
       <div class="card">
         <h3>Connect TikTok & YouTube</h3>
-        <p class="muted">Link your accounts so ABONA AI can automatically publish your weekly videos without manual uploads.</p>
+        <p class="muted">Link your accounts so ABONA AI can publish your confirmed videos without manual uploads.</p>
         <div class="socials">
           <div class="social">
-            <div><strong>TikTok Account</strong><br><small class="muted" id="tiktokStatus">Not connected — required for TikTok auto-posting</small></div>
+            <div><strong>TikTok Account</strong><br><small class="muted" id="tiktokStatus">Not connected — required for TikTok publishing</small></div>
             <button type="button" class="connect-btn" onclick="connectSocial('TikTok')">Connect TikTok</button>
           </div>
           <div class="social">
-            <div><strong>YouTube Channel (Shorts)</strong><br><small class="muted" id="youtubeStatus">Not connected — required for YouTube Shorts auto-posting</small></div>
+            <div><strong>YouTube Channel (Shorts)</strong><br><small class="muted" id="youtubeStatus">Not connected — required for YouTube Shorts publishing</small></div>
             <button type="button" class="connect-btn" onclick="connectSocial('YouTube')">Connect YouTube</button>
           </div>
         </div>
@@ -261,7 +266,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     <section id="billing" class="page hidden">
       <div class="card">
         <h3>Autopilot Plans & Weekly Publishing</h3>
-        <p class="muted">Start with 1 free test video. Upgrade anytime to automate weekly AI video creation and auto-posting to TikTok & YouTube Shorts.</p>
+        <p class="muted">Start with 1 free test video. Upgrade anytime to automate weekly AI video creation and publishing to TikTok & YouTube Shorts.</p>
         <div class="plans-grid">
           <div class="plan-card">
             <div>
@@ -432,7 +437,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       showPage("connections");
       if (msg) {
         msg.className = "auth-message success";
-        msg.textContent = "YouTube channel connected successfully! Your Shorts will auto-publish when ready.";
+        msg.textContent = "YouTube channel connected successfully! Confirmed videos will publish directly to your Shorts.";
       }
     } else if (msg) {
       msg.className = "auth-message error";
@@ -607,6 +612,79 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     return div;
   }
 
+  window.confirmPublishVideo = async function (briefId, bubbleId) {
+    const bubble = document.getElementById(bubbleId);
+    if (bubble) {
+      bubble.innerHTML = `<div class="msg-meta">ABONA AI</div>Publishing your confirmed video to YouTube Shorts... 🚀`;
+    }
+    try {
+      const res = await fetch(`${ENGINE_URL}/api/publish-video`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ brief_id: briefId })
+      });
+      const data = await res.json();
+      await loadAdBriefs();
+      if (bubble) {
+        if (res.ok && data.ok) {
+          bubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--green)">✓ Confirmed & published! Your video is now live on YouTube Shorts.</span>`;
+        } else {
+          bubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Publish error: ${escapeHtml(data.error || "Failed")}</span>`;
+        }
+      }
+    } catch (err) {
+      if (bubble) {
+        bubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Network error while publishing.</span>`;
+      }
+    }
+  };
+
+  window.openModifyVideoBox = function (briefId, bubbleId, currentPrompt) {
+    const box = document.getElementById(`modify-box-${bubbleId}`);
+    if (!box) return;
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <input type="text" id="modify-input-${bubbleId}" class="modify-input" value="${escapeHtml(currentPrompt)}" placeholder="Describe your changes...">
+      <button type="button" class="gold" style="padding:7px 12px;font-size:12px" onclick="submitModifiedVideo('${briefId}', '${bubbleId}')">Regenerate Video ✦</button>
+    `;
+  };
+
+  window.submitModifiedVideo = async function (briefId, bubbleId) {
+    const input = document.getElementById(`modify-input-${bubbleId}`);
+    const bubble = document.getElementById(bubbleId);
+    if (!input || !bubble) return;
+    const newIdea = input.value.trim();
+    if (!newIdea) return;
+
+    const newTitle = newIdea.split(/\s+/).slice(0, 5).join(" ") + (newIdea.split(/\s+/).length > 5 ? "..." : "");
+    appendChatMessage("user", `Modify: ${escapeHtml(newIdea)}`);
+    bubble.innerHTML = `<div class="msg-meta">ABONA AI</div>Regenerating your video with your updates... ⏳`;
+
+    try {
+      await supabaseClient
+        .from("ad_requests")
+        .update({
+          product_name: newTitle,
+          product_description: newIdea,
+          video_url: null,
+          status: "Queued for regeneration..."
+        })
+        .eq("id", briefId);
+
+      const briefObj = {
+        id: briefId,
+        product_name: newTitle,
+        product_description: newIdea,
+        creative_direction: document.getElementById("chatStyle").value,
+        target_platform: document.getElementById("targetPlatform").value
+      };
+      triggerVideoGeneration(briefObj, bubble);
+      await loadAdBriefs();
+    } catch (err) {
+      bubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Error updating video: ${escapeHtml(err.message)}</span>`;
+    }
+  };
+
   document.querySelectorAll("#chatPills .pill-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       chatPromptInput.value = btn.dataset.prompt;
@@ -636,7 +714,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
       });
       const data = await res.json();
       if (data.ok) {
-        pollVideoStatus(brief.id, statusBubble);
+        pollVideoStatus(brief, statusBubble);
       }
     } catch (err) {
       console.error("Video engine error:", err);
@@ -646,31 +724,36 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
     }
   }
 
-  function pollVideoStatus(briefId, statusBubble) {
+  function pollVideoStatus(brief, statusBubble) {
+    const bubbleId = statusBubble.id || ("msg-" + Date.now());
+    statusBubble.id = bubbleId;
+
     const timer = setInterval(async () => {
       try {
-        const res = await fetch(`${ENGINE_URL}/api/check-video/${briefId}`);
+        const res = await fetch(`${ENGINE_URL}/api/check-video/${brief.id}`);
         const data = await res.json();
         await loadAdBriefs();
-        if (data.status && String(data.status).startsWith("Completed") && data.video_url) {
+        if (data.video_url && (data.status === "Ready for Review" || String(data.status || "").startsWith("Completed"))) {
           clearInterval(timer);
           if (statusBubble) {
             statusBubble.innerHTML = `
               <div class="msg-meta">ABONA AI</div>
-              <span style="color:var(--green)">✓ ${escapeHtml(data.status)}!</span>
+              <span style="color:var(--gold)">🎬 Video ready! Check the preview below:</span>
               <div style="margin-top:10px;border-radius:12px;overflow:hidden;max-width:280px">
                 <video src="${escapeHtml(data.video_url)}" controls playsinline style="width:100%;display:block"></video>
               </div>
-              <div style="margin-top:10px">
-                <a class="gold" href="${escapeHtml(data.video_url)}" target="_blank" rel="noopener" style="padding:8px 14px;font-size:12px">Download MP4</a>
+              <div class="review-actions">
+                <button type="button" class="btn-confirm" onclick="confirmPublishVideo('${brief.id}', '${bubbleId}')">✓ Confirm & Publish</button>
+                <button type="button" class="btn-modify" onclick="openModifyVideoBox('${brief.id}', '${bubbleId}', ${JSON.stringify(brief.product_description || '')})">✎ Modify</button>
               </div>
+              <div id="modify-box-${bubbleId}" class="modify-box hidden"></div>
             `;
             chatMessages.scrollTop = chatMessages.scrollHeight;
           }
-        } else if (data.status === "Failed") {
+        } else if (data.status === "Failed" || String(data.status || "").startsWith("Error:")) {
           clearInterval(timer);
           if (statusBubble) {
-            statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">Video rendering stopped. Check your video engine credits or logs.</span>`;
+            statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">${escapeHtml(data.status || "Video rendering stopped.")}</span>`;
           }
         }
       } catch (e) {
@@ -699,7 +782,7 @@ main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex
 
     const statusBubble = appendChatMessage(
       "ai",
-      `Got it! Writing your script and generating your 9:16 video for <strong>${escapeHtml(targetPlatform)}</strong>... ⏳`
+      `Got it! Generating your 9:16 video preview for <strong>${escapeHtml(targetPlatform)}</strong>... ⏳`
     );
 
     try {
