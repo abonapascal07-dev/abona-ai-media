@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ABONA AI Media: automated 9:16 video ads for TikTok and YouTube Shorts, hook brainstorming, and AI customer support auto-reply.">
+<meta name="description" content="ABONA AI Media: automated 9:16 video ads for TikTok and YouTube Shorts, AI avatars, hook brainstorming, and AI customer support auto-reply.">
 <title>ABONA AI MEDIA — Automated Video Ad Studio</title>
 <meta name="google-site-verification" content="QhwEf706oKUwvAIcvMTBbW0OBu7u2-o5j36V4POvzLg" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -29,8 +29,8 @@ a{text-decoration:none}
 /* Auth screen */
 .auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(circle at 50% 0%,#262114 0,transparent 45%),var(--bg)}
 .auth-card{width:100%;max-width:430px;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.75)}
-.auth-banner{position:relative;height:132px;background:linear-gradient(135deg,#25162b 0%,#151724 55%,#0c0e14 100%);border-bottom:1px solid var(--line);display:flex;align-items:flex-end;padding:14px 18px}
-.auth-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.auth-banner{position:relative;height:136px;background:linear-gradient(135deg,#25162b 0%,#151724 55%,#0c0e14 100%);border-bottom:1px solid var(--line);display:flex;align-items:flex-end;padding:14px 18px}
+.auth-banner video,.auth-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
 .auth-banner-content{position:relative;z-index:1;width:100%}
 .auth-banner-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .auth-pill{font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--lime);background:rgba(217,242,78,.15);border:1px solid rgba(217,242,78,.35);padding:2px 8px;border-radius:999px}
@@ -61,7 +61,7 @@ aside{background:#090b0f;border-right:1px solid var(--line);padding:16px 14px;di
 .nav{display:grid;gap:4px}.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:9px 12px;border-radius:12px;font-weight:500;font-size:13px}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--white)}.nav b{color:var(--lime);margin-right:8px}
 .plan{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.plan small{color:var(--muted);display:block;font-size:11px}.plan strong{display:block;margin:3px 0;font-size:13px}.progress{height:5px;background:#222630;border-radius:999px;overflow:hidden;margin:8px 0}.progress i{display:block;width:100%;height:100%;background:var(--lime)}
 
-main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:relative}
+main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:relative;display:flex;flex-direction:column;min-height:100vh}
 
 /* Compact Top bar */
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
@@ -82,7 +82,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 .hero-chat-box p{margin:2px 0 0;color:#cfd6e4;font-size:12px;max-width:620px;line-height:1.3}
 
 /* Expanded conversational thread & prompt bar */
-.home-chat-thread{min-height:210px;max-height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px 11px;border-radius:12px;background:rgba(8,10,15,.78);border:1px solid rgba(255,255,255,.1)}
+.home-chat-thread{min-height:190px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px 11px;border-radius:12px;background:rgba(8,10,15,.78);border:1px solid rgba(255,255,255,.1)}
 .home-msg{padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.45;max-width:92%}
 .home-msg.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);color:var(--white)}
 .home-msg.user{align-self:flex-end;background:#232914;border:1px solid #4e5d24;color:var(--white)}
@@ -103,31 +103,39 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 .quick-item small{font-size:10px;color:var(--lime);font-weight:700}
 
 /* Compact Mode tabs row */
-.mode-tabs{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:0 2px;margin-bottom:8px;overflow-x:auto}
+.mode-tabs{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:0 2px;margin-bottom:8px;overflow-x:auto}
+.mode-tabs-left{display:flex;gap:14px}
 .mode-tab{background:transparent;border:0;color:var(--muted);padding:6px 2px;font-size:12px;font-weight:700;position:relative;white-space:nowrap}
 .mode-tab.active{color:var(--white)}
 .mode-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--white);border-radius:2px}
+.live-reel-indicator{font-size:10px;color:var(--lime);font-weight:700;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--lime);animation:pulseDot 1.4s infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
 
 /* Compact Promo strip */
 .promo-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}
 .promo-strip h3{margin:0;font-size:13px;font-weight:800}
 .promo-strip p{margin:1px 0 0;color:var(--lime);font-size:11px;font-weight:700}
 
-/* Tight 2-column video feed grid */
-.feed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:8px}
-.feed-tile{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel);cursor:pointer;aspect-ratio:16/9;display:flex;align-items:flex-end}
-.feed-tile video,.feed-tile .feed-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.feed-art{display:grid;place-items:center;font-size:26px}
-.feed-overlay{position:relative;z-index:2;width:100%;padding:18px 8px 6px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.2) 65%,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
-.feed-title{font-size:11px;font-weight:800;color:#fff;line-height:1.15}
-.feed-badge{background:rgba(217,242,78,.94);color:#090b0e;font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;white-space:nowrap}
+/* Real Video / Visual Showcase Grid with smooth auto-rotation */
+.feed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;transition:opacity .35s ease}
+.feed-grid.switching{opacity:.35}
+.feed-tile{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0d1017;cursor:pointer;aspect-ratio:16/10;display:flex;align-items:flex-end;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.feed-tile:hover{border-color:var(--lime)}
+.feed-tile video,.feed-tile img.feed-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.feed-tile:hover video,.feed-tile:hover img.feed-media{transform:scale(1.04)}
+.feed-live-tag{position:absolute;top:8px;left:8px;z-index:2;background:rgba(6,7,10,.78);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;display:flex;align-items:center;gap:4px}
+.feed-overlay{position:relative;z-index:2;width:100%;padding:24px 10px 8px;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.35) 65%,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
+.feed-title{font-size:12px;font-weight:800;color:#fff;line-height:1.2}
+.feed-sub{display:block;font-size:10px;color:#cbd5e1;font-weight:500;margin-top:1px}
+.feed-badge{background:rgba(217,242,78,.95);color:#090b0e;font-size:9px;font-weight:900;padding:3px 7px;border-radius:999px;white-space:nowrap}
 
 /* MCP cards grid */
 .mcp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .mcp-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .mcp-code{background:#0c0f16;border:1px solid var(--line);border-radius:10px;padding:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#cbd5e1;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
 
-/* Avatar Studio (Alexya AI style + Fal.ai) */
+/* Avatar Studio (Front & Back Consistent Pair + Fal.ai) */
 .avatar-top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .avatar-credits-pill{background:var(--panel2);border:1px solid var(--line);color:var(--lime);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800}
 .avatar-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -136,9 +144,10 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 .avatar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .avatar-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .avatar-dual-view{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.avatar-view-box{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#12151d;aspect-ratio:3/4;display:grid;place-items:center;font-size:32px}
+.avatar-view-box{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#12151d;aspect-ratio:3/4;display:grid;place-items:center}
 .avatar-view-box img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar-view-tag{position:absolute;top:6px;left:6px;background:rgba(6,7,10,.78);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.avatar-view-box img.back-mirror{transform:scaleX(-1);filter:contrast(1.03) brightness(0.96)}
+.avatar-view-tag{position:absolute;top:6px;left:6px;z-index:2;background:rgba(6,7,10,.8);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:999px}
 .avatar-editor-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
 .avatar-lock-banner{background:linear-gradient(145deg,#191624,#0d0f16);border:1px solid #332d4a;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .avatar-builder-banner{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 35%,#1a2234,#080a0f 70%);padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -146,7 +155,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 .avatar-ref-pair img{width:56px;height:72px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.2)}
 
 /* Floating bottom Discover apps pill */
-.discover-fab{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;background:var(--white);color:#090b0e;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 10px 26px rgba(0,0,0,.65)}
+.discover-fab{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:30;background:var(--white);color:#090b0e;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 10px 26px rgba(0,0,0,.65)}
 
 /* Compact Cards & stats */
 .grid{display:grid;grid-template-columns:1.2fr .9fr;gap:8px}
@@ -180,8 +189,16 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 .plan-features{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:6px;font-size:12px;color:#cdd4e0}
 .section{margin-top:10px}.hidden{display:none !important}
 
+/* Legal Footer & Modal */
+.site-footer{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.footer-links button{background:none;border:0;color:var(--muted);padding:0;font-size:11px;text-decoration:underline}
+.footer-links button:hover{color:var(--lime)}
+.legal-modal{position:fixed;inset:0;z-index:60;background:rgba(4,5,8,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.legal-modal-card{width:100%;max-width:560px;max-height:82vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+
 /* Chat studio */
-.chat-studio{display:flex;flex-direction:column;height:calc(100vh - 130px);min-height:440px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.chat-studio{display:flex;flex-direction:column;height:calc(100vh - 150px);min-height:440px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .chat-header{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0c0e13;flex-wrap:wrap}
 .chat-messages{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:86%;padding:10px 13px;border-radius:14px;line-height:1.45;font-size:13px}
@@ -212,10 +229,10 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
   .subbrand,.plan{display:none}
   .nav{display:flex;overflow-x:auto;gap:4px}
   .nav button{white-space:nowrap;padding:6px 10px;font-size:12px}
-  main{padding:8px 10px 72px}
+  main{padding:8px 10px 76px}
   .grid,.avatar-grid{grid-template-columns:1fr}
   .samples{grid-template-columns:1fr 1fr}
-  .chat-studio{height:calc(100vh - 145px)}
+  .chat-studio{height:calc(100vh - 165px)}
   .msg{max-width:92%}
 }
 @media(max-width:560px){
@@ -236,11 +253,11 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 <section class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="auth-banner">
-      <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80" alt="ABONA AI 9:16 Video Studio">
+      <video src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-cream-on-her-face-39879-large.mp4" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80"></video>
       <div class="auth-banner-content">
         <div class="auth-banner-top">
           <span class="auth-pill">9:16 VERTICAL STUDIO</span>
-          <span class="auth-banner-tag">TikTok • Shorts • Auto-Reply</span>
+          <span class="auth-banner-tag">TikTok • Shorts • Avatars</span>
         </div>
         <div class="auth-brand">ABONA<span> AI</span> MEDIA</div>
       </div>
@@ -275,7 +292,13 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 
       <button type="button" id="forgotPassword" style="background:none;border:0;color:var(--lime);padding:10px 0 0;font-size:12px;font-weight:600">Forgot password?</button>
       <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
-      <div class="auth-foot">Protected by Supabase Authentication. Start with 1 free AI video ad before upgrading.</div>
+      <div class="auth-foot">
+        Protected by Supabase Authentication. Start with 1 free AI video ad before upgrading.
+        <div style="margin-top:6px;display:flex;gap:12px">
+          <button type="button" onclick="openLegalModal('terms')" style="background:none;border:0;color:var(--muted);padding:0;font-size:11px;text-decoration:underline">Terms of Service</button>
+          <button type="button" onclick="openLegalModal('privacy')" style="background:none;border:0;color:var(--muted);padding:0;font-size:11px;text-decoration:underline">Privacy Policy</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -350,10 +373,10 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
         </form>
 
         <div class="home-quick-chips">
-          <button type="button" class="home-chip" onclick="quickHomeChat('How do you work?')">💬 How do you work?</button>
-          <button type="button" class="home-chip" onclick="quickHomeChat('Give me 3 viral hook ideas for a product video')">✍️ Hook ideas</button>
-          <button type="button" class="home-chip" onclick="quickHomeChat('Generate a 9:16 video ad for my product')">🎬 Generate video</button>
-          <button type="button" class="home-chip" onclick="quickHomeChat('How does automated email support work?')">📩 Auto email</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('How do you work?')">How do you work?</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Give me 3 viral hook ideas for a product video')">Hook ideas</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('Generate a 9:16 video ad for my product')">Generate video</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('How does automated email support work?')">Auto email</button>
         </div>
       </div>
 
@@ -381,9 +404,14 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
       </div>
 
       <div class="mode-tabs" id="homeModeTabs">
-        <button type="button" class="mode-tab active" data-mode="ugc">UGC Video Ads</button>
-        <button type="button" class="mode-tab" data-mode="mcp">MCP Agents</button>
-        <button type="button" class="mode-tab" data-mode="showcase">Store Showcase</button>
+        <div class="mode-tabs-left">
+          <button type="button" class="mode-tab active" data-mode="ugc">UGC Video Ads</button>
+          <button type="button" class="mode-tab" data-mode="mcp">MCP Agents</button>
+          <button type="button" class="mode-tab" data-mode="showcase">Store Showcase</button>
+        </div>
+        <div class="live-reel-indicator">
+          <span class="live-dot"></span> Live Previews
+        </div>
       </div>
 
       <div class="promo-strip">
@@ -427,7 +455,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
       </div>
     </section>
 
-    <!-- AVATAR STUDIO (ENGLISH + VISUAL SHOWCASE + FAL.AI) -->
+    <!-- AVATAR STUDIO -->
     <section id="avatars" class="page hidden">
       <div class="card">
         <div class="avatar-top-bar">
@@ -442,7 +470,6 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
           </div>
         </div>
 
-        <!-- Subscription Notice Banner (Always keeps visual gallery visible below) -->
         <div id="avatarSubscriptionLock" class="avatar-lock-banner hidden">
           <div>
             <span class="spotlight-tag">SUBSCRIPTION REQUIRED TO GENERATE</span>
@@ -452,7 +479,6 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
           <button type="button" class="gold" onclick="showPage('billing')">View Plans (from $49/mo) ↗</button>
         </div>
 
-        <!-- Reference Builder Showcase Banner (Like Image 4) -->
         <div class="avatar-builder-banner">
           <div>
             <span class="badge" style="margin:0 0 6px">● Build avatars with AI</span>
@@ -468,7 +494,6 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
           </div>
         </div>
 
-        <!-- Always Visible Avatar Gallery (Front & Back Dual View like Images 2 & 3) -->
         <div id="avatarUnlockedContent">
           <div class="avatar-filters" id="avatarFilterBar">
             <button type="button" class="filter-chip active" data-filter="all">All</button>
@@ -479,7 +504,6 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 
           <div class="avatar-grid" id="avatarGalleryGrid"></div>
 
-          <!-- Step 1 & 2: Customize Avatar (Front + Back) & Click "Ready" -->
           <div class="avatar-editor-box hidden" id="avatarCustomizePanel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
               <div>
@@ -514,7 +538,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
               </div>
             </div>
 
-            <label class="auth-label" for="avatarModPrompt">Describe to ABONA AI what you want to change (body shape, curves, outfit, hair, studio style...)</label>
+            <label class="auth-label" for="avatarModPrompt">Describe to ABONA AI what you want to change (body shape, outfit, hair, studio style...)</label>
             <textarea id="avatarModPrompt" class="field" rows="2" placeholder="e.g., Athletic sculpted silhouette, black fitted activewear, soft studio lighting..."></textarea>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -524,7 +548,6 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
             <div id="avatarCustomizeMsg" class="auth-message" role="status"></div>
           </div>
 
-          <!-- Step 3: Avatar is Ready -> Describe what the avatar does & Generate -->
           <div class="avatar-editor-box hidden" id="avatarActionPanel" style="border-color:var(--lime)">
             <span class="badge" style="margin:0">STEP 2 • AVATAR READY</span>
             <h4 id="readyAvatarHeading" style="margin:6px 0 4px;font-size:16px">What is your avatar doing?</h4>
@@ -578,7 +601,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
               <p class="muted" style="font-size:11px;margin:0">Use this base endpoint to connect Gemini workflows with ABONA AI.</p>
             </div>
             <div class="mcp-code" id="mcpGeminiConfig">Endpoint: https://abona-ai-media.onrender.com/mcp
-Actions: generate_video_ad, check_video_status, preview_script</div>
+Tools: preview_script, generate_video_ad, check_video_status</div>
             <button type="button" class="secondary" onclick="copyMcpSnippet('mcpGeminiConfig', this)">Copy Gemini Endpoint</button>
           </div>
 
@@ -589,7 +612,7 @@ Actions: generate_video_ad, check_video_status, preview_script</div>
               <p class="muted" style="font-size:11px;margin:0">Connect ChatGPT to trigger product videos and ad hooks on demand.</p>
             </div>
             <div class="mcp-code" id="mcpChatgptConfig">Server URL: https://abona-ai-media.onrender.com/mcp
-Auth: Bearer / Account Session</div>
+Protocol: JSON-RPC 2.0 HTTP POST</div>
             <button type="button" class="gold" onclick="copyMcpSnippet('mcpChatgptConfig', this)">Copy ChatGPT Setup</button>
           </div>
         </div>
@@ -616,9 +639,9 @@ Auth: Bearer / Account Session</div>
         </div>
 
         <div class="chat-pills" id="chatPills">
-          <button type="button" class="pill-btn" data-prompt="Generate a viral TikTok UGC ad for a posture corrector that fixes back pain in 10 minutes a day.">✨ Generate Posture Ad</button>
-          <button type="button" class="pill-btn" data-prompt="Let's brainstorm hook ideas for a minimalist wireless charger.">💡 Brainstorm Hooks</button>
-          <button type="button" class="pill-btn" data-prompt="Generate a 9:16 YouTube Short for a portable blender that makes smoothies in 15 seconds.">🥤 Generate Blender Short</button>
+          <button type="button" class="pill-btn" data-prompt="Generate a viral TikTok UGC ad for a posture corrector that fixes back pain in 10 minutes a day.">Generate Posture Ad</button>
+          <button type="button" class="pill-btn" data-prompt="Let's brainstorm hook ideas for a minimalist wireless charger.">Brainstorm Hooks</button>
+          <button type="button" class="pill-btn" data-prompt="Generate a 9:16 YouTube Short for a portable blender that makes smoothies in 15 seconds.">Generate Blender Short</button>
         </div>
 
         <form class="chat-composer" id="adBriefForm">
@@ -651,7 +674,7 @@ Auth: Bearer / Account Session</div>
             <h3>My AI Videos &amp; Scheduled Posts</h3>
             <p class="muted" style="font-size:12px;margin:0">Watch and download your generated 9:16 video ads.</p>
           </div>
-          <button type="button" class="gold" onclick="showPage('create')">💬 New Video Chat</button>
+          <button type="button" class="gold" onclick="showPage('create')">New Video Chat</button>
         </div>
         <div id="videosGrid" class="samples section">
           <p class="muted">No videos generated yet. Click "New Video Chat" to create your first 9:16 ad.</p>
@@ -706,7 +729,7 @@ Auth: Bearer / Account Session</div>
     <section id="billing" class="page hidden">
       <div class="card">
         <h3>Autopilot Plans &amp; Weekly Publishing</h3>
-        <p class="muted" style="font-size:12px;margin:0">Start with 1 free test video. Upgrade anytime to automate weekly AI video creation and publishing.</p>
+        <p class="muted" style="font-size:12px;margin:0">Start with 1 free test video. Upgrade anytime to automate weekly AI video creation, avatars, and publishing.</p>
         <div class="plans-grid">
           <div class="plan-card">
             <div>
@@ -715,7 +738,7 @@ Auth: Bearer / Account Session</div>
               <p class="muted" style="font-size:12px">Consistent weekly presence on TikTok &amp; YouTube Shorts.</p>
               <ul class="plan-features">
                 <li>✓ <strong>3 AI videos published / week</strong> (~12/mo)</li>
-                <li>✓ Up to 60 seconds per video (9:16)</li>
+                <li>✓ Access to Avatars Studio (Front &amp; Back)</li>
                 <li>✓ Auto-post to TikTok &amp; YouTube</li>
               </ul>
             </div>
@@ -729,7 +752,7 @@ Auth: Bearer / Account Session</div>
               <p class="muted" style="font-size:12px">Daily automated video ads for scaling DTC brands.</p>
               <ul class="plan-features">
                 <li>✓ <strong>7 AI videos published / week</strong> (Daily)</li>
-                <li>✓ Up to 60 seconds + A/B hooks</li>
+                <li>✓ Full AI Avatar Builder + A/B hooks</li>
                 <li>✓ Auto-post to TikTok &amp; YouTube</li>
               </ul>
             </div>
@@ -766,7 +789,27 @@ Auth: Bearer / Account Session</div>
         </div>
       </div>
     </section>
+
+    <footer class="site-footer">
+      <div>© 2026 ABONA AI MEDIA • Autonomous 9:16 Video &amp; Support Studio</div>
+      <div class="footer-links">
+        <button type="button" onclick="openLegalModal('terms')">Terms of Service</button>
+        <button type="button" onclick="openLegalModal('privacy')">Privacy Policy</button>
+        <button type="button" onclick="showPage('billing')">Plans &amp; Pricing</button>
+      </div>
+    </footer>
   </main>
+</div>
+
+<!-- Legal Modal (Terms & Privacy) -->
+<div class="legal-modal hidden" id="legalModal" onclick="if(event.target===this) closeLegalModal()">
+  <div class="legal-modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 id="legalModalTitle" style="margin:0;font-size:16px">Terms of Service</h3>
+      <button type="button" class="secondary" onclick="closeLegalModal()">Close</button>
+    </div>
+    <div id="legalModalBody" class="muted" style="font-size:12.5px;line-height:1.6"></div>
+  </div>
 </div>
 
 <script>
@@ -793,14 +836,46 @@ Auth: Bearer / Account Session</div>
     { role: "assistant", content: "Hi! What can I do for you?" }
   ];
 
-  /* Avatar Studio State (English + Front & Back Dual View + Fal.ai) */
+  /* Legal Modal */
+  window.openLegalModal = function (type) {
+    const modal = document.getElementById("legalModal");
+    const title = document.getElementById("legalModalTitle");
+    const body = document.getElementById("legalModalBody");
+    if (!modal || !title || !body) return;
+
+    if (type === "privacy") {
+      title.textContent = "Privacy Policy — ABONA AI MEDIA";
+      body.innerHTML = `
+        <p><strong>1. Data We Collect:</strong> We collect your account email, authentication tokens via Supabase, video generation briefs, and optional OAuth/email credentials you explicitly connect.</p>
+        <p><strong>2. How We Use Your Data:</strong> Your data is used solely to generate 9:16 marketing videos, animate AI avatars, publish to your authorized social channels, and send automated customer support email replies on your behalf.</p>
+        <p><strong>3. Security &amp; Third-Party APIs:</strong> Video and text prompts are processed via encrypted API connections (Gemini, Fal.ai, YouTube Data API). We never sell your personal or store data.</p>
+        <p><strong>4. Your Rights:</strong> You may disconnect your social accounts, remove email credentials, or request account deletion at any time.</p>
+      `;
+    } else {
+      title.textContent = "Terms of Service — ABONA AI MEDIA";
+      body.innerHTML = `
+        <p><strong>1. Service Overview:</strong> ABONA AI MEDIA provides AI-powered 9:16 video ad generation, AI avatar customization, MCP connectors, and automated customer email replies.</p>
+        <p><strong>2. Free Trial &amp; Subscriptions:</strong> New accounts receive 1 complimentary test video credit. Paid plans ($49–$999/mo via Flutterwave) unlock recurring weekly video generation and full Avatars Studio access.</p>
+        <p><strong>3. Acceptable Use:</strong> You retain commercial rights to the ads you generate, provided your content complies with TikTok, YouTube, and applicable advertising laws (no impersonation without consent, fraud, or unlawful content).</p>
+        <p><strong>4. Service Availability:</strong> Rendering times depend on third-party GPU queues. Unused monthly credits reset according to your billing cycle.</p>
+      `;
+    }
+    modal.classList.remove("hidden");
+  };
+
+  window.closeLegalModal = function () {
+    document.getElementById("legalModal")?.classList.add("hidden");
+  };
+
+  /* Avatar Studio State — Consistent Front & Back Identity */
   const PRESET_AVATARS = [
     {
       id: "preset-luna",
       name: "Luna",
       gender: "female",
       front: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-      back: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+      back: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+      backMirror: true,
       desc: "Curly warm hair, studio fitness & lifestyle model"
     },
     {
@@ -808,7 +883,8 @@ Auth: Bearer / Account Session</div>
       name: "Jessica",
       gender: "female",
       front: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
-      back: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80",
+      back: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+      backMirror: true,
       desc: "Modern studio look, sculpted activewear silhouette"
     },
     {
@@ -816,7 +892,8 @@ Auth: Bearer / Account Session</div>
       name: "Lina",
       gender: "female",
       front: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
-      back: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=600&q=80",
+      back: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
+      backMirror: true,
       desc: "Editorial beauty & wellness brand spokesperson"
     },
     {
@@ -824,7 +901,8 @@ Auth: Bearer / Account Session</div>
       name: "Marcus",
       gender: "male",
       front: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
-      back: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+      back: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+      backMirror: true,
       desc: "Athletic male creator, clean studio look"
     },
     {
@@ -832,7 +910,8 @@ Auth: Bearer / Account Session</div>
       name: "Noah",
       gender: "male",
       front: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
-      back: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
+      back: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+      backMirror: true,
       desc: "Streetwear & tech reviewer male avatar"
     }
   ];
@@ -870,26 +949,148 @@ Auth: Bearer / Account Session</div>
     }
   };
 
+  /* Real Video & High-Res Visual Reels that auto-rotate smoothly on Home */
   const FEED_PRESETS = {
     ugc: [
-      { title: "Skincare Glow Hook", badge: "9:16 UGC", emoji: "✨", bg: "linear-gradient(135deg,#3b233a,#191424)", prompt: "Generate a high-converting TikTok UGC ad for a hydrating serum with morning sunlight and fast before-after hook." },
-      { title: "Kitchen Blender Demo", badge: "Viral Hook", emoji: "🥤", bg: "linear-gradient(135deg,#1d382c,#101916)", prompt: "Generate a problem-solution 9:16 video ad showing a portable blender making a fresh smoothie in 15 seconds." },
-      { title: "Desk Setup Unboxing", badge: "TikTok Ad", emoji: "⚡", bg: "linear-gradient(135deg,#2d2914,#14161f)", prompt: "Generate a fast-paced 9:16 unboxing video of a sleek wireless charging station on a modern workspace." },
-      { title: "Posture Fix 10 Min", badge: "Shorts Ad", emoji: "🏃", bg: "linear-gradient(135deg,#361c24,#14141c)", prompt: "Generate a relatable UGC video showing how a posture corrector helps during long desk sessions." }
+      [
+        {
+          title: "Skincare Glow Hook",
+          sub: "Morning routine • 9:16 UGC",
+          badge: "9:16 UGC",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-woman-applying-cream-on-her-face-39879-large.mp4",
+          poster: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a high-converting TikTok UGC ad for a hydrating serum with morning sunlight and fast before-after hook."
+        },
+        {
+          title: "Kitchen Blender Demo",
+          sub: "15s smoothie • Problem-Solution",
+          badge: "Viral Hook",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-pouring-milk-into-a-glass-with-berries-42923-large.mp4",
+          poster: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a problem-solution 9:16 video ad showing a portable blender making a fresh smoothie in 15 seconds."
+        },
+        {
+          title: "Desk Setup Unboxing",
+          sub: "Tech aesthetic • Fast cuts",
+          badge: "TikTok Ad",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-man-working-on-his-laptop-4834-large.mp4",
+          poster: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a fast-paced 9:16 unboxing video of a sleek wireless charging station on a modern workspace."
+        },
+        {
+          title: "Fitness & Posture Fix",
+          sub: "Active lifestyle • 10 min/day",
+          badge: "Shorts Ad",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-woman-doing-stretching-exercises-at-home-40014-large.mp4",
+          poster: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a relatable UGC video showing how a posture corrector helps during long desk sessions."
+        }
+      ],
+      [
+        {
+          title: "Coffee Barista Reel",
+          sub: "Espresso pour • High retention",
+          badge: "9:16 Hook",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-pouring-coffee-in-a-cup-42931-large.mp4",
+          poster: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a 9:16 TikTok ad for a portable espresso maker with rich crema close-up."
+        },
+        {
+          title: "Streetwear Drop Teaser",
+          sub: "Urban lookbook • 60s Reel",
+          badge: "Fashion Ad",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-young-woman-walking-in-the-city-40005-large.mp4",
+          poster: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate an energetic urban 9:16 streetwear lookbook video ad."
+        },
+        {
+          title: "Smartwatch Daily Track",
+          sub: "Health & steps • Demo ad",
+          badge: "Tech UGC",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-man-looking-at-his-smartwatch-while-running-40022-large.mp4",
+          poster: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a 9:16 YouTube Short demonstrating a fitness smartwatch during a morning run."
+        },
+        {
+          title: "Home Scent & Candle",
+          sub: "Cozy aesthetic • Story ad",
+          badge: "DTC Ad",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-lighting-a-scented-candle-at-home-42915-large.mp4",
+          poster: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a warm aesthetic 9:16 ad for a luxury soy candle brand."
+        }
+      ]
     ],
     mcp: [
-      { title: "Claude MCP Agent", badge: "Claude", emoji: "✳", bg: "linear-gradient(135deg,#3b1d17,#191216)", prompt: "Generate a 9:16 TikTok ad using Claude MCP hook ideas for my store." },
-      { title: "Gemini Studio Flow", badge: "Gemini", emoji: "✦", bg: "linear-gradient(135deg,#19283d,#0f1520)", prompt: "Generate a 60-second product storytelling video for my store." },
-      { title: "ChatGPT Store Bot", badge: "ChatGPT", emoji: "💬", bg: "linear-gradient(135deg,#1d362a,#101816)", prompt: "Generate a product launch video ad for my e-commerce store." },
-      { title: "Auto-Reply Inbox", badge: "24/7 Email", emoji: "📩", bg: "linear-gradient(135deg,#2c2414,#14151c)", prompt: "How does automated email support work for my store?" }
+      [
+        {
+          title: "Claude MCP Agent",
+          sub: "Auto script + render",
+          badge: "Claude",
+          poster: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a 9:16 TikTok ad using Claude MCP hook ideas for my store."
+        },
+        {
+          title: "Gemini Studio Flow",
+          sub: "Multi-scene creative",
+          badge: "Gemini",
+          poster: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a 60-second product storytelling video for my store."
+        },
+        {
+          title: "ChatGPT Store Bot",
+          sub: "On-demand video launch",
+          badge: "ChatGPT",
+          poster: "https://images.unsplash.com/photo-1676299081847-824916de030a?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a product launch video ad for my e-commerce store."
+        },
+        {
+          title: "Auto-Reply Inbox",
+          sub: "24/7 customer support",
+          badge: "24/7 Email",
+          poster: "https://images.unsplash.com/photo-1557200134-90327ee9fafa?auto=format&fit=crop&w=800&q=80",
+          prompt: "How does automated email support work for my store?"
+        }
+      ]
     ],
     showcase: [
-      { title: "Luxury Macro Shot", badge: "Cinematic", emoji: "💎", bg: "linear-gradient(135deg,#3a2d16,#13151d)", prompt: "Generate a luxury macro studio showcase video for a premium product with dramatic rim lighting." },
-      { title: "3D Motion Reveal", badge: "AI Render", emoji: "🎬", bg: "linear-gradient(135deg,#2c1938,#12141e)", prompt: "Generate a dynamic 3D motion reveal video of a product spinning into focus." },
-      { title: "Street Style Edit", badge: "9:16 Reel", emoji: "🔥", bg: "linear-gradient(135deg,#3b1d28,#14141c)", prompt: "Generate an energetic urban 9:16 showcase video with quick cuts." },
-      { title: "Minimalist Studio", badge: "Brand Ad", emoji: "◻", bg: "linear-gradient(135deg,#1f2633,#0f1218)", prompt: "Generate a clean minimalist studio product video ad for US & UK stores." }
+      [
+        {
+          title: "Luxury Macro Shot",
+          sub: "Rim lighting • Premium",
+          badge: "Cinematic",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-luxury-watch-42938-large.mp4",
+          poster: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a luxury macro studio showcase video for a premium product with dramatic rim lighting."
+        },
+        {
+          title: "Perfume Mist Reveal",
+          sub: "Slow motion • 9:16",
+          badge: "AI Render",
+          video: "https://assets.mixkit.co/videos/preview/mixkit-woman-spraying-perfume-on-her-neck-39884-large.mp4",
+          poster: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a slow-motion luxury fragrance commercial in 9:16 vertical format."
+        },
+        {
+          title: "Minimalist Studio",
+          sub: "Clean DTC product look",
+          badge: "Brand Ad",
+          poster: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a clean minimalist studio product video ad for US & UK stores."
+        },
+        {
+          title: "Sneaker Drop 360",
+          sub: "Dynamic studio lighting",
+          badge: "9:16 Reel",
+          poster: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+          prompt: "Generate a dynamic 9:16 sneaker commercial with dramatic studio lighting."
+        }
+      ]
     ]
   };
+
+  let currentHomeMode = "ugc";
+  let feedBatchIndex = 0;
 
   /* Avatar Studio Functions */
   async function loadAvatarStudioData() {
@@ -934,6 +1135,7 @@ Auth: Bearer / Account Session</div>
         gender: a.gender,
         front: a.front_image_url,
         back: a.back_image_url,
+        backMirror: false,
         desc: a.prompt_description || "Custom avatar",
         isMine: true
       }));
@@ -971,8 +1173,8 @@ Auth: Bearer / Account Session</div>
             <img src="${escapeHtml(av.front)}" alt="${escapeHtml(av.name)} front">
           </div>
           <div class="avatar-view-box">
-            <span class="avatar-view-tag">Back</span>
-            <img src="${escapeHtml(av.back)}" alt="${escapeHtml(av.name)} back">
+            <span class="avatar-view-tag">Back / Angle</span>
+            <img class="${av.backMirror ? "back-mirror" : ""}" src="${escapeHtml(av.back)}" alt="${escapeHtml(av.name)} back">
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -1185,6 +1387,7 @@ Auth: Bearer / Account Session</div>
         gender: finalGender,
         front: editingAvatar.front,
         back: editingAvatar.back,
+        backMirror: false,
         desc: finalDesc,
         isMine: true
       };
@@ -1318,45 +1521,15 @@ Auth: Bearer / Account Session</div>
     const asksFeatures = /\b(fonctionnalit|feature|features|quoi comme|c'est quoi|ce quoi|tu fais quoi|what can you do|how it works|comment ça marche|comment ca marche|comment vous|comment tu|how do you work|help|aide)\b/i.test(lower);
     if (asksFeatures) {
       if (lang === "fr") {
-        return "Je fonctionne en deux temps : d'abord on discute librement de ton produit, de tes hooks ou de ta boutique sans rien lancer par surprise. Ensuite, quand tu me demandes de générer une vidéo 9:16, je prépare l'aperçu pour que tu puisses le valider ou le modifier avant publication. Je peux aussi t'aider sur la réponse email automatique et la connexion MCP.";
+        return "Je fonctionne en deux temps : d'abord on discute librement de ton produit, de tes hooks ou de ta boutique sans rien lancer par surprise. Ensuite, quand tu me demandes de générer une vidéo 9:16, je prépare l'aperçu pour que tu puisses le valider ou le modifier avant publication.";
       }
-      return "I work in two steps: first we chat freely about your product, hooks, or store without triggering anything unexpected. Then, whenever you ask me to generate a 9:16 video, I create a preview so you can review or tweak it before publishing. I can also help with automated email replies and MCP connections.";
-    }
-
-    if (/\b(parle|parler|speak|talk)\b.*\b(français|francais|french)\b/i.test(lower)) {
-      chatLang = "fr";
-      return "Bien sûr, on peut parler en français sans souci. Sur quoi veux-tu qu'on échange ?";
-    }
-    if (/\b(parle|parler|speak|talk)\b.*\b(english|anglais)\b/i.test(lower)) {
-      chatLang = "en";
-      return "Of course! We can chat in English anytime. What would you like to talk about?";
+      return "I work in two steps: first we chat freely about your product, hooks, or store without triggering anything unexpected. Then, whenever you ask me to generate a 9:16 video, I create a preview so you can review or tweak it before publishing.";
     }
 
     if (lang === "fr") {
-      if (/^(salut|bonjour|bonsoir|coucou|hey|yo|ça va|ca va)\b/.test(lower)) {
-        return "Salut ! Tout est prêt. On peut discuter de ton produit, trouver des idées de vidéos, configurer les réponses email ou répondre à tes questions. Qu'est-ce que tu veux faire ?";
-      }
-      if (lower.includes("email") || lower.includes("mail") || lower.includes("répond") || lower.includes("support")) {
-        return "Pour les réponses email automatiques, tu connectes l'email de ta boutique et un mot de passe d'application Gmail dans « Channels & Email » avec les infos de ta boutique (livraison, retours, produits). Tu veux qu'on prépare ces infos ensemble ?";
-      }
-      if (lower.includes("hook") || lower.includes("idée") || lower.includes("idées") || lower.includes("idees") || lower.includes("script")) {
-        pendingDraftIdea = raw;
-        return "Pour capter l'attention dans les 3 premières secondes, tu peux partir sur : 1) Un problème précis du quotidien ; 2) Une démonstration directe du résultat ; 3) Une comparaison simple avant/après. Dis-moi quel produit tu veux mettre en avant.";
-      }
-      return "Je t'écoute. Dis-moi ce que tu as en tête—une idée de produit, une question sur l'outil ou un angle de vidéo—et on en discute avant de lancer quoi que ce soit.";
-    } else {
-      if (/^(hi|hello|hey|yo|what's up|whats up|how are you)\b/.test(lower)) {
-        return "Hi! What can I do for you? We can talk through a product idea, brainstorm hooks, set up email auto-replies, or answer questions—what's on your mind?";
-      }
-      if (lower.includes("email") || lower.includes("reply") || lower.includes("support")) {
-        return "Automated email support connects your store email and Gmail App Password under Channels & Email, using your store details (shipping, returns, products) to reply automatically. Want help drafting your store info?";
-      }
-      if (lower.includes("hook") || lower.includes("idea") || lower.includes("ideas") || lower.includes("script")) {
-        pendingDraftIdea = raw;
-        return "For the first 3 seconds, three strong angles are: 1) Call out a clear everyday pain point; 2) Show the product solving it right away; 3) Contrast before vs. after. What product are we focusing on?";
-      }
-      return "I'm here—tell me what you're thinking about, whether it's a product idea, a question about how ABONA works, or a video angle, and we can talk it through first.";
+      return "Je t'écoute. Dis-moi ce que tu as en tête—une idée de produit, un avatar ou un angle de vidéo—et on en discute avant de lancer quoi que ce soit.";
     }
+    return "I'm here—tell me what you're thinking about, whether it's a product idea, an avatar concept, or a video angle, and we can talk it through first.";
   }
 
   function appendHomeChatMessage(role, text) {
@@ -1379,9 +1552,7 @@ Auth: Bearer / Account Session</div>
 
     const statusBubble = appendChatMessage(
       "ai",
-      chatLang === "fr"
-        ? `C'est lancé ! Je génère l'aperçu vidéo 9:16 pour ${escapeHtml(targetPlatform)}...`
-        : `On it! Generating your 9:16 video preview for ${escapeHtml(targetPlatform)}...`
+      `On it! Generating your 9:16 video preview for ${escapeHtml(targetPlatform)}...`
     );
 
     try {
@@ -1428,9 +1599,7 @@ Auth: Bearer / Account Session</div>
       if (sendBtn) sendBtn.disabled = true;
 
       if (isExplicitCreationRequest(text)) {
-        const launchMsg = chatLang === "fr"
-          ? "D'accord, je lance la création de la vidéo maintenant."
-          : "Got it—I'll launch your 9:16 video creation now.";
+        const launchMsg = "Got it—I'll launch your 9:16 video creation now.";
         conversationHistory.push({ role: "assistant", content: launchMsg });
         appendHomeChatMessage("ai", launchMsg);
         await createAndLaunchVideoJob(text);
@@ -1445,8 +1614,9 @@ Auth: Bearer / Account Session</div>
     });
   }
 
-  function renderHomeFeed(mode) {
+  function renderHomeFeed(mode, animateSwitch = false) {
     const activeMode = HERO_BY_MODE[mode] ? mode : "ugc";
+    currentHomeMode = activeMode;
     const hero = HERO_BY_MODE[activeMode];
     const badgeEl = document.getElementById("heroBadge");
     const pillEl = document.getElementById("heroRightPill");
@@ -1465,29 +1635,64 @@ Auth: Bearer / Account Session</div>
     const grid = document.getElementById("dynamicFeedGrid");
     if (!grid) return;
 
+    const batches = FEED_PRESETS[activeMode] || FEED_PRESETS.ugc;
+    const items = batches[feedBatchIndex % batches.length] || batches[0];
     const realWithVideo = (userVideosCache || []).filter(v => v.video_url);
-    const items = FEED_PRESETS[activeMode] || FEED_PRESETS.ugc;
 
-    grid.innerHTML = items.map((item, idx) => {
-      const realVid = realWithVideo[idx];
-      const mediaHtml = realVid
-        ? `<video src="${escapeHtml(realVid.video_url)}" muted loop playsinline autoplay></video>`
-        : `<div class="feed-art" style="background:${item.bg}">${item.emoji}</div>`;
-      const titleText = realVid ? escapeHtml(realVid.product_name) : escapeHtml(item.title);
-      const badgeText = realVid ? "YOUR VIDEO" : escapeHtml(item.badge);
-      const promptText = escapeHtml(item.prompt);
+    const applyHtml = () => {
+      grid.innerHTML = items.map((item, idx) => {
+        const realVid = realWithVideo[idx];
+        let mediaHtml = "";
+        if (realVid) {
+          mediaHtml = `<video src="${escapeHtml(realVid.video_url)}" muted loop playsinline autoplay></video>`;
+        } else if (item.video) {
+          mediaHtml = `<video src="${escapeHtml(item.video)}" poster="${escapeHtml(item.poster || "")}" muted loop playsinline autoplay></video>`;
+        } else {
+          mediaHtml = `<img class="feed-media" src="${escapeHtml(item.poster || "")}" alt="${escapeHtml(item.title)}">`;
+        }
 
-      return `
-        <div class="feed-tile" onclick="launchPromptFromFeed('${promptText}')">
-          ${mediaHtml}
-          <div class="feed-overlay">
-            <span class="feed-title">${titleText}</span>
-            <span class="feed-badge">${badgeText}</span>
+        const titleText = realVid ? escapeHtml(realVid.product_name) : escapeHtml(item.title);
+        const subText = realVid ? "Your Generated Ad" : escapeHtml(item.sub || "9:16 Vertical Ad");
+        const badgeText = realVid ? "YOUR VIDEO" : escapeHtml(item.badge);
+        const promptText = escapeHtml(item.prompt);
+
+        return `
+          <div class="feed-tile" onclick="launchPromptFromFeed('${promptText}')">
+            <span class="feed-live-tag"><span class="live-dot"></span> ${item.video || realVid ? "VIDEO" : "STUDIO"}</span>
+            ${mediaHtml}
+            <div class="feed-overlay">
+              <div>
+                <span class="feed-title">${titleText}</span>
+                <span class="feed-sub">${subText}</span>
+              </div>
+              <span class="feed-badge">${badgeText}</span>
+            </div>
           </div>
-        </div>
-      `;
-    }).join("");
+        `;
+      }).join("");
+    };
+
+    if (animateSwitch) {
+      grid.classList.add("switching");
+      setTimeout(() => {
+        applyHtml();
+        grid.classList.remove("switching");
+      }, 220);
+    } else {
+      applyHtml();
+    }
   }
+
+  /* Auto-rotate Home video showcases smoothly every 5.5 seconds */
+  setInterval(() => {
+    const overviewEl = document.getElementById("overview");
+    if (!overviewEl || overviewEl.classList.contains("hidden")) return;
+    const batches = FEED_PRESETS[currentHomeMode] || [];
+    if (batches.length > 1) {
+      feedBatchIndex = (feedBatchIndex + 1) % batches.length;
+      renderHomeFeed(currentHomeMode, true);
+    }
+  }, 5500);
 
   window.launchPromptFromFeed = function (promptText) {
     const homeInput = document.getElementById("homeChatInput");
@@ -1587,7 +1792,7 @@ Auth: Bearer / Account Session</div>
     authScreen.style.display = "none";
     appShell.style.display = "grid";
     accountEmailEl.textContent = user.email || "My account";
-    renderHomeFeed("ugc");
+    renderHomeFeed("ugc", false);
     checkYouTubeQueryStatus();
     loadSocialAccounts();
     loadAdBriefs();
@@ -1812,7 +2017,8 @@ Auth: Bearer / Account Session</div>
     tab.addEventListener("click", () => {
       document.querySelectorAll("#homeModeTabs .mode-tab").forEach(t => t.classList.remove("active"));
       tab.classList.add("active");
-      renderHomeFeed(tab.dataset.mode);
+      feedBatchIndex = 0;
+      renderHomeFeed(tab.dataset.mode, true);
     });
   });
 
@@ -1832,7 +2038,7 @@ Auth: Bearer / Account Session</div>
 
     if (msg) {
       msg.className = "auth-message success";
-      msg.textContent = platform + " OAuth authorization will open once your backend API credentials are linked. Your account is ready.";
+      msg.textContent = platform + " OAuth authorization is ready once your TikTok developer credentials are linked.";
     }
   };
 
@@ -2134,8 +2340,7 @@ Auth: Bearer / Account Session</div>
 
       const items = data;
       userVideosCache = items;
-      const activeTab = document.querySelector("#homeModeTabs .mode-tab.active");
-      renderHomeFeed(activeTab ? activeTab.dataset.mode : "ugc");
+      renderHomeFeed(currentHomeMode, false);
 
       statSavedBriefs.textContent = String(items.length);
       statTrialCredit.textContent = "Used (1/1)";
