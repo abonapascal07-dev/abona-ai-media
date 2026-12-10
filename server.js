@@ -6,7 +6,7 @@ const nodemailer = require("nodemailer");
 
 const app = express();
 app.use(cors({ origin: "*" }));
-app.use(express.json());
+app.use(express.json({ limit: "10mb" }));
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -64,6 +64,178 @@ app.post("/api/auth/signup", async (req, res) => {
       return res.status(r.status).json({ error: data.msg || data.error_description || data.error || "Sign up failed." });
     }
     res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ================= CONVERSATIONAL CHAT (/api/chat) =================
+app.post("/api/chat", async (req, res) => {
+  const { message, history = [], language = "en" } = req.body || {};
+  if (!message) {
+    return res.status(400).json({ error: "Missing message" });
+  }
+
+  try {
+    const formattedHistory = Array.isArray(history)
+      ? history.slice(-8).map((m) => ({
+          role: m.role === "assistant" ? "model" : "user",
+          parts: [{ text: String(m.content || "") }]
+        }))
+      : [];
+
+    const systemInstruction =
+      language === "fr"
+        ? "Tu es ABONA AI, un assistant IA direct, clair et utile pour créateurs et boutiques e-commerce. Réponds en français naturel. Discute d'abord des idées, hooks, emails ou questions sans lancer de rendu vidéo sauf si l'utilisateur demande explicitement de générer/créer une vidéo."
+        : "You are ABONA AI, a clear and helpful AI assistant for creators and e-commerce stores. Reply in natural English. Chat first about ideas, hooks, emails, or questions without launching video renders unless the user explicitly asks to generate/create a video.";
+
+    const geminiRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents: [
+            ...formattedHistory,
+            { role: "user", parts: [{ text: String(message) }] }
+          ]
+        })
+      }
+    );
+
+    const data = await geminiRes.json();
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    if (!reply) {
+      return res.status(502).json({ error: "Empty response from Gemini" });
+    }
+
+    res.json({ ok: true, reply });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ================= AVATAR STUDIO (FAL.AI) =================
+app.post("/api/avatar/customize", async (req, res) => {
+  const { name, gender, base_front_url, base_back_url, modification_prompt } = req.body || {};
+  if (!modification_prompt) {
+    return res.status(400).json({ error: "Missing modification_prompt" });
+  }
+
+  try {
+    const frontPrompt = `Studio portrait avatar (${gender || "female"}, ${name || "Avatar"}), front view, clean neutral studio backdrop, sharp realistic details, ${modification_prompt}`;
+    const backPrompt = `Studio portrait avatar (${gender || "female"}, ${name || "Avatar"}), back view facing away from camera, clean neutral studio backdrop, matching styling and proportions, ${modification_prompt}`;
+
+    const [frontRes, backRes] = await Promise.all([
+      fetch("https://fal.run/fal-ai/flux/schnell", {
+        method: "POST",
+        headers: {
+          "Authorization": `Key ${process.env.FAL_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt: frontPrompt.slice(0, 900),
+          image_url: base_front_url,
+          image_size: "portrait_4_3",
+          num_images: 1
+        })
+      }),
+      fetch("https://fal.run/fal-ai/flux/schnell", {
+        method: "POST",
+        headers: {
+          "Authorization": `Key ${process.env.FAL_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt: backPrompt.slice(0, 900),
+          image_url: base_back_url,
+          image_size: "portrait_4_3",
+          num_images: 1
+        })
+      })
+    ]);
+
+    const frontData = await frontRes.json();
+    const backData = await backRes.json();
+
+    const frontUrl = frontData?.images?.[0]?.url || base_front_url;
+    const backUrl = backData?.images?.[0]?.url || base_back_url;
+
+    res.json({
+      ok: true,
+      front_image_url: frontUrl,
+      back_image_url: backUrl
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post("/api/avatar/generate-video", async (req, res) => {
+  const { user_id, avatar_name, front_image_url, action_description, target_platform } = req.body || {};
+  if (!action_description) {
+    return res.status(400).json({ error: "Missing action_description" });
+  }
+
+  try {
+    const title = `${avatar_name || "Avatar"} — ${action_description.split(/\s+/).slice(0, 4).join(" ")}`;
+
+    const { data: brief, error: insertErr } = await supabase
+      .from("ad_requests")
+      .insert({
+        user_id: user_id || null,
+        product_name: title.slice(0, 120),
+        product_description: action_description,
+        creative_direction: `Avatar (${avatar_name || "Custom"})`,
+        target_platform: target_platform || "TikTok + YouTube Shorts (Both)",
+        status: "Queued avatar video..."
+      })
+      .select()
+      .single();
+
+    if (insertErr) throw insertErr;
+
+    const falEndpoint = front_image_url
+      ? "https://queue.fal.run/fal-ai/kling-video/v1.6/standard/image-to-video"
+      : "https://queue.fal.run/fal-ai/kling-video/v1.6/standard/text-to-video";
+
+    const payload = front_image_url
+      ? {
+          prompt: action_description.slice(0, 900),
+          image_url: front_image_url,
+          duration: "10"
+        }
+      : {
+          prompt: action_description.slice(0, 900),
+          aspect_ratio: "9:16",
+          duration: "10"
+        };
+
+    const falRes = await fetch(falEndpoint, {
+      method: "POST",
+      headers: {
+        "Authorization": `Key ${process.env.FAL_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const falData = await falRes.json();
+    if (!falData.request_id) {
+      throw new Error(falData.detail || "Fal.ai did not return a request_id");
+    }
+
+    await supabase
+      .from("ad_requests")
+      .update({ status: `Rendering:${falData.request_id}` })
+      .eq("id", brief.id);
+
+    res.json({
+      ok: true,
+      brief_id: brief.id,
+      request_id: falData.request_id
+    });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -656,81 +828,89 @@ app.post("/mcp", async (req, res) => {
 });
 
 // ================= AUTO-REPLY EMAIL ENGINE =================
+let isSyncingEmails = false;
+
 async function runEmailAutoReply(targetUserId = null) {
-  let query = supabase.from("email_accounts").select("*").eq("auto_reply", true);
-  if (targetUserId) query = query.eq("user_id", targetUserId);
-  const { data: accounts } = await query;
+  if (isSyncingEmails) return 0;
+  isSyncingEmails = true;
 
   let repliedCount = 0;
+  try {
+    let query = supabase.from("email_accounts").select("*").eq("auto_reply", true);
+    if (targetUserId) query = query.eq("user_id", targetUserId);
+    const { data: accounts } = await query;
 
-  for (const acc of accounts || []) {
-    const client = new ImapFlow({
-      host: acc.imap_host || "imap.gmail.com",
-      port: 993,
-      secure: true,
-      auth: { user: acc.email_address, pass: acc.app_password },
-      logger: false
-    });
-
-    try {
-      await client.connect();
-      const lock = await client.getMailboxLock("INBOX");
+    for (const acc of accounts || []) {
+      const client = new ImapFlow({
+        host: acc.imap_host || "imap.gmail.com",
+        port: 993,
+        secure: true,
+        auth: { user: acc.email_address, pass: acc.app_password },
+        logger: false
+      });
 
       try {
-        const unseenUids = await client.search({ seen: false });
-        const recentUids = unseenUids.slice(-5);
+        await client.connect();
+        const lock = await client.getMailboxLock("INBOX");
 
-        const transporter = nodemailer.createTransport({
-          host: acc.smtp_host || "smtp.gmail.com",
-          port: 465,
-          secure: true,
-          auth: { user: acc.email_address, pass: acc.app_password }
-        });
+        try {
+          const unseenUids = await client.search({ seen: false });
+          const recentUids = unseenUids.slice(-5);
 
-        for (const uid of recentUids) {
-          const msg = await client.fetchOne(uid, { envelope: true, source: true });
-          const sender = msg.envelope?.from?.[0]?.address;
-          const subject = msg.envelope?.subject || "Your inquiry";
-          if (!sender || sender.includes("noreply") || sender === acc.email_address) continue;
-
-          const rawText = msg.source.toString("utf8").slice(-2000);
-
-          const aiRes = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                contents: [{
-                  parts: [{
-                    text: `You are a polite, helpful customer support agent for this store: ${acc.store_context || "Online Store"}. Reply concisely in the same language as the customer.\nSubject: ${subject}\nMessage snippet:\n${rawText}`
-                  }]
-                }]
-              })
-            }
-          );
-
-          const aiData = await aiRes.json();
-          const replyText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!replyText) continue;
-
-          await transporter.sendMail({
-            from: acc.email_address,
-            to: sender,
-            subject: subject.startsWith("Re:") ? subject : `Re: ${subject}`,
-            text: replyText
+          const transporter = nodemailer.createTransport({
+            host: acc.smtp_host || "smtp.gmail.com",
+            port: 465,
+            secure: true,
+            auth: { user: acc.email_address, pass: acc.app_password }
           });
 
-          await client.messageFlagsAdd(uid, ["\\Seen"]);
-          repliedCount++;
+          for (const uid of recentUids) {
+            const msg = await client.fetchOne(uid, { envelope: true, source: true });
+            const sender = msg.envelope?.from?.[0]?.address;
+            const subject = msg.envelope?.subject || "Your inquiry";
+            if (!sender || sender.includes("noreply") || sender === acc.email_address) continue;
+
+            const rawText = msg.source.toString("utf8").slice(-2000);
+
+            const aiRes = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{
+                    parts: [{
+                      text: `You are a polite, helpful customer support agent for this store: ${acc.store_context || "Online Store"}. Reply concisely in the same language as the customer.\nSubject: ${subject}\nMessage snippet:\n${rawText}`
+                    }]
+                  }]
+                })
+              }
+            );
+
+            const aiData = await aiRes.json();
+            const replyText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!replyText) continue;
+
+            await transporter.sendMail({
+              from: acc.email_address,
+              to: sender,
+              subject: subject.startsWith("Re:") ? subject : `Re: ${subject}`,
+              text: replyText
+            });
+
+            await client.messageFlagsAdd(uid, ["\\Seen"]);
+            repliedCount++;
+          }
+        } finally {
+          lock.release();
         }
-      } finally {
-        lock.release();
+        await client.logout();
+      } catch (err) {
+        console.error(`Email sync error for ${acc.email_address}:`, err.message);
       }
-      await client.logout();
-    } catch (err) {
-      console.error(`Email sync error for ${acc.email_address}:`, err.message);
     }
+  } finally {
+    isSyncingEmails = false;
   }
 
   return repliedCount;
