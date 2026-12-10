@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ABONA AI Media: automated 9:16 video ads for TikTok and YouTube Shorts, AI avatars, hook brainstorming, and AI customer support auto-reply.">
+<meta name="description" content="ABONA AI Media: automated 9:16 video ads for TikTok and YouTube Shorts, long-form AI films up to 3 hours, AI avatars, and AI customer support auto-reply.">
 <title>ABONA AI MEDIA — Automated Video Ad Studio</title>
 <meta name="google-site-verification" content="QhwEf706oKUwvAIcvMTBbW0OBu7u2-o5j36V4POvzLg" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -61,7 +61,7 @@ aside{background:#090b0f;border-right:1px solid var(--line);padding:16px 14px;di
 .nav{display:grid;gap:4px}.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:9px 12px;border-radius:12px;font-weight:500;font-size:13px}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--white)}.nav b{color:var(--lime);margin-right:8px}
 .plan{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.plan small{color:var(--muted);display:block;font-size:11px}.plan strong{display:block;margin:3px 0;font-size:13px}.progress{height:5px;background:#222630;border-radius:999px;overflow:hidden;margin:8px 0}.progress i{display:block;width:100%;height:100%;background:var(--lime)}
 
-main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:relative;display:flex;flex-direction:column;min-height:100vh}
+main{padding:10px 16px 76px;max-width:1360px;width:100%;margin:auto;position:relative;display:flex;flex-direction:column;min-height:100vh}
 
 /* Compact Top bar */
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
@@ -135,7 +135,7 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
 .mcp-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .mcp-code{background:#0c0f16;border:1px solid var(--line);border-radius:10px;padding:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#cbd5e1;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
 
-/* Avatar Studio (Front & Back Consistent Pair + Fal.ai) */
+/* Avatar Studio */
 .avatar-top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .avatar-credits-pill{background:var(--panel2);border:1px solid var(--line);color:var(--lime);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800}
 .avatar-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -182,11 +182,13 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
 .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#251d36,#151922);display:grid;place-items:center;font-size:24px;overflow:hidden}.thumb video{width:100%;height:100%;object-fit:cover}.sample-body{padding:10px}.sample small{color:var(--muted);font-size:11px}
 .badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--panel2);color:var(--lime);border:1px solid var(--line);margin-bottom:5px}
 
-.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.plan-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+/* 5-tier pricing grid including $10,000 Enterprise */
+.plans-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.plan-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
 .plan-card.featured{border-color:var(--lime);background:linear-gradient(180deg,#1a1f10,var(--bg))}
-.plan-price{font-size:24px;font-weight:900;margin:6px 0}.plan-price small{font-size:12px;font-weight:500;color:var(--muted)}
-.plan-features{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:6px;font-size:12px;color:#cdd4e0}
+.plan-card.enterprise{border-color:var(--gold);background:linear-gradient(180deg,#251e10,var(--bg))}
+.plan-price{font-size:22px;font-weight:900;margin:6px 0}.plan-price small{font-size:11px;font-weight:500;color:var(--muted)}
+.plan-features{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:6px;font-size:11.5px;color:#cdd4e0}
 .section{margin-top:10px}.hidden{display:none !important}
 
 /* Legal Footer & Modal */
@@ -222,7 +224,8 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
 .chat-send{background:var(--lime);color:#090b0e;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:12px;white-space:nowrap}
 .chat-send:disabled{opacity:.6;cursor:not-allowed}
 
-@media(max-width:1100px){.plans-grid{grid-template-columns:repeat(2,1fr)}.mcp-grid{grid-template-columns:1fr}}
+@media(max-width:1280px){.plans-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.plans-grid{grid-template-columns:repeat(2,1fr)}.mcp-grid{grid-template-columns:1fr}}
 @media(max-width:900px){
   .app{grid-template-columns:1fr}
   aside{padding:8px 10px;gap:6px;border-right:0;border-bottom:1px solid var(--line)}
@@ -256,17 +259,17 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
       <video src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-cream-on-her-face-39879-large.mp4" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80"></video>
       <div class="auth-banner-content">
         <div class="auth-banner-top">
-          <span class="auth-pill">9:16 VERTICAL STUDIO</span>
-          <span class="auth-banner-tag">TikTok • Shorts • Avatars</span>
+          <span class="auth-pill">9:16 VERTICAL &amp; LONG STUDIO</span>
+          <span class="auth-banner-tag">TikTok • Shorts • Films up to 3h</span>
         </div>
         <div class="auth-brand">ABONA<span> AI</span> MEDIA</div>
       </div>
     </div>
 
     <div class="auth-body">
-      <div class="auth-kicker">Autonomous Video Ad Engine</div>
+      <div class="auth-kicker">Autonomous Video Ad &amp; Film Engine</div>
       <h1 id="authTitle">Welcome back</h1>
-      <p class="auth-copy" id="authCopy">Sign in to claim your 1 free AI video ad &amp; automate your TikTok &amp; YouTube Shorts.</p>
+      <p class="auth-copy" id="authCopy">Sign in to claim your 1 free AI video ad &amp; automate your TikTok, YouTube Shorts &amp; long-form productions.</p>
 
       <div class="auth-tabs" id="authTabs">
         <button type="button" id="signInTab" class="active">Sign in</button>
@@ -321,7 +324,7 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
       <small style="color:var(--lime);font-weight:700">FREE TRIAL ACTIVE</small>
       <strong>1 Free AI Video Credit</strong>
       <div class="progress"><i></i></div>
-      <small>Chat first, then launch your 9:16 video ad when ready.</small>
+      <small>Chat first, then launch your video when ready.</small>
     </div>
   </aside>
 
@@ -344,20 +347,20 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
       <div class="hero-chat-box" id="heroSpotlight">
         <div class="hero-top-bar">
           <span class="spotlight-tag" id="heroBadge">ABONA AI • CONVERSATIONAL STUDIO</span>
-          <span class="spotlight-visual-pill" id="heroRightPill">Live AI Chat • 9:16 Video • Email</span>
+          <span class="spotlight-visual-pill" id="heroRightPill">Live AI Chat • Seconds to 3h Video • Email</span>
         </div>
 
         <div class="hero-headline-row">
           <div>
             <h2 id="heroTitle">Hi! What can I do for you?</h2>
-            <p id="heroDesc">Chat with ABONA just like a real AI assistant. Ask questions, brainstorm ideas, or tell ABONA when to create your 9:16 video ad.</p>
+            <p id="heroDesc">Chat with ABONA just like a real AI assistant. Ask questions, brainstorm ideas, or tell ABONA when to create your video.</p>
           </div>
           <button type="button" class="secondary" onclick="showPage('create')">Open Studio ↗</button>
         </div>
 
         <div class="home-chat-thread" id="homeChatThread">
           <div class="home-msg ai">
-            <strong>ABONA:</strong> Hi! What can I do for you? We can chat about your product, ad hooks, automated customer emails, or generate a 9:16 video whenever you're ready.
+            <strong>ABONA:</strong> Hi! What can I do for you? We can chat about your product, ad hooks, automated customer emails, or generate a video (from seconds up to 3h films) whenever you're ready.
           </div>
         </div>
 
@@ -389,7 +392,7 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
         <button type="button" class="quick-item" onclick="showPage('create')">
           <span class="quick-circle">🎥</span>
           <strong>Create Video</strong>
-          <small>9:16 Ad</small>
+          <small>Sec – 3h</small>
         </button>
         <button type="button" class="quick-item" onclick="showPage('mcp')">
           <span class="quick-circle mcp-glow">✳</span>
@@ -416,10 +419,10 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
 
       <div class="promo-strip">
         <div>
-          <h3 id="promoTitle">Automated 9:16 video ads &amp; email support</h3>
-          <p id="promoSubtitle">1 Free Test Video • Autopilot from $49/mo</p>
+          <h3 id="promoTitle">Automated 9:16 video ads &amp; long-form films up to 3 hours</h3>
+          <p id="promoSubtitle">1 Free Test Video • Plans from $49/mo • Enterprise $10,000/mo (Unlimited Sec &amp; Min for 1 Mo + 30m + 1h10, 2h &amp; 3h)</p>
         </div>
-        <button type="button" class="pill-white" onclick="showPage('billing')">Try now</button>
+        <button type="button" class="pill-white" onclick="showPage('billing')">View Plans</button>
       </div>
 
       <div class="feed-grid" id="dynamicFeedGrid"></div>
@@ -448,7 +451,7 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
           <h3>Autopilot Workflow</h3>
           <div class="socials">
             <div class="social"><span>1. Chat &amp; Define Your Idea</span><span style="color:var(--lime);font-size:11px;font-weight:700">Step 1</span></div>
-            <div class="social"><span>2. Generate &amp; Preview 9:16 Video</span><span style="color:var(--lime);font-size:11px;font-weight:700">Step 2</span></div>
+            <div class="social"><span>2. Generate &amp; Preview Video</span><span style="color:var(--lime);font-size:11px;font-weight:700">Step 2</span></div>
             <div class="social"><span>3. Confirm Publish &amp; Auto-Reply</span><span style="color:var(--gold);font-size:11px;font-weight:700">Step 3</span></div>
           </div>
         </div>
@@ -474,7 +477,7 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
           <div>
             <span class="spotlight-tag">SUBSCRIPTION REQUIRED TO GENERATE</span>
             <div style="font-size:14px;font-weight:800;margin-top:4px">Unlock AI Avatar Creation &amp; Video Animation</div>
-            <div class="muted" style="font-size:12px">Explore our Front &amp; Back studio avatars below. Subscribe to customize your own and generate 9:16 videos.</div>
+            <div class="muted" style="font-size:12px">Explore our Front &amp; Back studio avatars below. Subscribe to customize your own and generate videos.</div>
           </div>
           <button type="button" class="gold" onclick="showPage('billing')">View Plans (from $49/mo) ↗</button>
         </div>
@@ -483,7 +486,7 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
           <div>
             <span class="badge" style="margin:0 0 6px">● Build avatars with AI</span>
             <h4 style="margin:0 0 4px;font-size:16px">AI Avatar Builder — Choose Your Reference</h4>
-            <p class="muted" style="font-size:12px;margin:0;max-width:460px">Choose style, body &amp; outfit. ABONA AI generates both <strong>Front</strong> and <strong>Back</strong> studio views before animating your 9:16 video.</p>
+            <p class="muted" style="font-size:12px;margin:0;max-width:460px">Choose style, body &amp; outfit. ABONA AI generates both <strong>Front</strong> and <strong>Back</strong> studio views before animating your video.</p>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
             <div class="avatar-ref-pair">
@@ -558,6 +561,13 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
             <textarea id="avatarActionPrompt" class="field" rows="3" placeholder="e.g., Walking into a bright modern studio, smiling at the camera and presenting the product..."></textarea>
 
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <select id="avatarVideoFormat" class="chat-select">
+                <option value="short_10_30s">Duration: Short (10–30s)</option>
+                <option value="medium_60s">Duration: Medium (60s)</option>
+                <option value="long_12m">Duration: Story (Up to 12m — Growth $199+)</option>
+                <option value="long_30m">Duration: Deep-Dive (30 min — Enterprise $10,000)</option>
+                <option value="ultra_long_1h10_3h">Duration: Cinema / Documentary (1h10, 2h &amp; 3h — Enterprise $10,000)</option>
+              </select>
               <select id="avatarVideoPlatform" class="chat-select">
                 <option value="TikTok + YouTube Shorts (Both)">Post to: TikTok + YouTube</option>
                 <option value="TikTok Only (9:16)">Post to: TikTok Only</option>
@@ -575,7 +585,7 @@ main{padding:10px 16px 76px;max-width:1280px;width:100%;margin:auto;position:rel
       <div class="card">
         <div class="spotlight-tag" style="margin-bottom:6px">MCP INTEGRATION • CLAUDE • GEMINI • CHATGPT</div>
         <h3>Connect ABONA AI MCP to Your AI Assistants</h3>
-        <p class="muted" style="font-size:12px">Use ABONA AI tools inside <strong>Claude</strong>, <strong>Gemini</strong>, and <strong>ChatGPT</strong> to generate ad scripts, launch 9:16 videos, and check campaign status.</p>
+        <p class="muted" style="font-size:12px">Use ABONA AI tools inside <strong>Claude</strong>, <strong>Gemini</strong>, and <strong>ChatGPT</strong> to generate ad scripts, launch videos, and check campaign status.</p>
 
         <div class="mcp-grid">
           <div class="mcp-card">
@@ -626,15 +636,15 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
         <div class="chat-header">
           <div>
             <strong style="font-size:14px">✦ ABONA AI Video Director</strong>
-            <div class="muted" style="font-size:11px">Hi! What can I do for you? Chat naturally first, or tell ABONA to generate your 9:16 video ad.</div>
+            <div class="muted" style="font-size:11px">Hi! What can I do for you? Chat naturally first, or tell ABONA to generate your video (seconds up to 3h films).</div>
           </div>
-          <span class="badge" style="margin:0">9:16 Vertical • Up to 60s</span>
+          <span class="badge" style="margin:0">Sec • 12m • 30m • 1h10–3h</span>
         </div>
 
         <div class="chat-messages" id="chatMessages">
           <div class="msg ai">
             <div class="msg-meta">ABONA AI</div>
-            Hi! What can I do for you? Tell me about your product or what you'd like to do first. We can brainstorm hooks together, or if you're ready, tell me to <strong>generate</strong> your 9:16 video ad.
+            Hi! What can I do for you? Tell me about your product or film concept first. We can brainstorm hooks together, or if you're ready, tell me to <strong>generate</strong> your video.
           </div>
         </div>
 
@@ -647,15 +657,24 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
         <form class="chat-composer" id="adBriefForm">
           <div class="chat-options">
             <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <select class="chat-select" id="videoDurationFormat">
+                <option value="short_10_30s">Format: 10–30s Short</option>
+                <option value="medium_60s">Format: 60s Video</option>
+                <option value="long_12m">Format: Up to 12m (Growth $199+)</option>
+                <option value="long_30m">Format: 30 min Video (Enterprise $10,000)</option>
+                <option value="ultra_long_1h10_3h">Format: 1h10, 2h &amp; 3h Film (Enterprise $10,000)</option>
+              </select>
               <select class="chat-select" id="chatStyle">
                 <option value="UGC Testimonial (60s)">Style: UGC Testimonial</option>
                 <option value="Problem-Solution Hook (45s)">Style: Problem-Solution Hook</option>
                 <option value="Luxury Brand Showcase (60s)">Style: Luxury Showcase</option>
+                <option value="Long-Form Documentary / Cinema">Style: Long-Form Documentary / Cinema</option>
               </select>
               <select class="chat-select" id="targetPlatform">
                 <option value="TikTok + YouTube Shorts (Both)">Post to: TikTok + YouTube</option>
                 <option value="TikTok Only (9:16)">Post to: TikTok Only</option>
                 <option value="YouTube Shorts Only (9:16)">Post to: YouTube Shorts Only</option>
+                <option value="YouTube Long-Form (16:9 / 9:16)">Post to: YouTube Long-Form</option>
               </select>
             </div>
           </div>
@@ -672,12 +691,12 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <div>
             <h3>My AI Videos &amp; Scheduled Posts</h3>
-            <p class="muted" style="font-size:12px;margin:0">Watch and download your generated 9:16 video ads.</p>
+            <p class="muted" style="font-size:12px;margin:0">Watch and download your generated short ads &amp; long-form films.</p>
           </div>
           <button type="button" class="gold" onclick="showPage('create')">New Video Chat</button>
         </div>
         <div id="videosGrid" class="samples section">
-          <p class="muted">No videos generated yet. Click "New Video Chat" to create your first 9:16 ad.</p>
+          <p class="muted">No videos generated yet. Click "New Video Chat" to create your first video.</p>
         </div>
       </div>
     </section>
@@ -692,7 +711,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
             <button type="button" class="connect-btn" onclick="connectSocial('TikTok')">Connect TikTok</button>
           </div>
           <div class="social">
-            <div><strong>YouTube Channel (Shorts)</strong><br><small class="muted" id="youtubeStatus">Not connected — required for YouTube Shorts publishing</small></div>
+            <div><strong>YouTube Channel (Shorts &amp; Long-Form)</strong><br><small class="muted" id="youtubeStatus">Not connected — required for YouTube publishing</small></div>
             <button type="button" class="connect-btn" onclick="connectSocial('YouTube')">Connect YouTube</button>
           </div>
         </div>
@@ -728,18 +747,19 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
 
     <section id="billing" class="page hidden">
       <div class="card">
-        <h3>Autopilot Plans &amp; Weekly Publishing</h3>
-        <p class="muted" style="font-size:12px;margin:0">Start with 1 free test video. Upgrade anytime to automate weekly AI video creation, avatars, and publishing.</p>
+        <h3>Autopilot Plans &amp; Video Quotas</h3>
+        <p class="muted" style="font-size:12px;margin:0">Start with 1 free test video. Long-form videos up to 12 min start at $199/mo, and <strong>unlimited seconds &amp; minutes for 1 month + 30-min videos + long videos (1h10, 2h &amp; up to 3h)</strong> unlock on <strong>Enterprise ($10,000/mo)</strong>.</p>
         <div class="plans-grid">
           <div class="plan-card">
             <div>
-              <div style="color:var(--lime);font-size:11px;font-weight:800;text-transform:uppercase">Starter Autopilot</div>
+              <div style="color:var(--lime);font-size:11px;font-weight:800;text-transform:uppercase">Starter</div>
               <div class="plan-price">$49 <small>/ month</small></div>
-              <p class="muted" style="font-size:12px">Consistent weekly presence on TikTok &amp; YouTube Shorts.</p>
+              <p class="muted" style="font-size:11.5px">Short &amp; 60s video ads for growing stores.</p>
               <ul class="plan-features">
-                <li>✓ <strong>3 AI videos published / week</strong> (~12/mo)</li>
-                <li>✓ Access to Avatars Studio (Front &amp; Back)</li>
-                <li>✓ Auto-post to TikTok &amp; YouTube</li>
+                <li>✓ <strong>10 short videos</strong> (10–30s) / mo</li>
+                <li>✓ <strong>5 medium videos</strong> (60s) / mo</li>
+                <li>— <em>12-min videos: From $199/mo</em></li>
+                <li>✓ Avatars Studio &amp; Auto-Reply Email</li>
               </ul>
             </div>
             <a class="secondary" href="https://flutterwave.com/pay/ltpvgjjl53bk" target="_blank" rel="noopener" style="text-align:center">Select Starter ($49)</a>
@@ -747,11 +767,12 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
 
           <div class="plan-card featured">
             <div>
-              <div style="color:var(--lime);font-size:11px;font-weight:800;text-transform:uppercase">Growth (Most Popular)</div>
+              <div style="color:var(--lime);font-size:11px;font-weight:800;text-transform:uppercase">Growth (Popular)</div>
               <div class="plan-price">$199 <small>/ month</small></div>
-              <p class="muted" style="font-size:12px">Daily automated video ads for scaling DTC brands.</p>
+              <p class="muted" style="font-size:11.5px">Includes 2 videos up to 12 minutes + short &amp; 60s ads.</p>
               <ul class="plan-features">
-                <li>✓ <strong>7 AI videos published / week</strong> (Daily)</li>
+                <li>✓ <strong>2 long videos</strong> (up to 12 min) / mo</li>
+                <li>✓ <strong>15 medium</strong> (60s) + <strong>30 short</strong> (10–30s)</li>
                 <li>✓ Full AI Avatar Builder + A/B hooks</li>
                 <li>✓ Auto-post to TikTok &amp; YouTube</li>
               </ul>
@@ -763,9 +784,10 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
             <div>
               <div style="color:var(--lime);font-size:11px;font-weight:800;text-transform:uppercase">Pro Brand</div>
               <div class="plan-price">$599 <small>/ month</small></div>
-              <p class="muted" style="font-size:12px">High-frequency output for US, UK &amp; EU stores.</p>
+              <p class="muted" style="font-size:11.5px">High-volume creatives &amp; 12-min stories for scaling brands.</p>
               <ul class="plan-features">
-                <li>✓ <strong>15 AI videos published / week</strong> (60/mo)</li>
+                <li>✓ <strong>6 long videos</strong> (up to 12 min) / mo</li>
+                <li>✓ <strong>40 medium</strong> (60s) + <strong>80 short</strong> (10–30s)</li>
                 <li>✓ Localized US/UK AI voiceovers</li>
                 <li>✓ Multi-channel auto-scheduling</li>
               </ul>
@@ -777,21 +799,37 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
             <div>
               <div style="color:var(--lime);font-size:11px;font-weight:800;text-transform:uppercase">Agency</div>
               <div class="plan-price">$999 <small>/ month</small></div>
-              <p class="muted" style="font-size:12px">Full-scale automation for agencies &amp; multiple brands.</p>
+              <p class="muted" style="font-size:11.5px">Full-scale automation for agencies &amp; multiple brands.</p>
               <ul class="plan-features">
-                <li>✓ <strong>30 AI videos published / week</strong> (120/mo)</li>
+                <li>✓ <strong>15 long videos</strong> (up to 12 min) / mo</li>
+                <li>✓ <strong>80 medium</strong> (60s) + <strong>160 short</strong> (10–30s)</li>
                 <li>✓ Multi-brand TikTok &amp; YouTube</li>
                 <li>✓ Priority rendering &amp; white-label</li>
               </ul>
             </div>
             <a class="secondary" href="https://flutterwave.com/pay/z3ehnlrm9dwb" target="_blank" rel="noopener" style="text-align:center">Select Agency ($999)</a>
           </div>
+
+          <div class="plan-card enterprise">
+            <div>
+              <div style="color:var(--gold);font-size:11px;font-weight:900;text-transform:uppercase">Enterprise Cinema</div>
+              <div class="plan-price">$10,000 <small>/ month</small></div>
+              <p class="muted" style="font-size:11.5px">Unlimited seconds &amp; minutes for 1 month + 30-min videos + long films (1h10, 2h &amp; up to 3h).</p>
+              <ul class="plan-features">
+                <li>✓ <strong>UNLIMITED seconds &amp; minutes</strong> for 1 month</li>
+                <li>✓ <strong>30-minute videos</strong> included / mo</li>
+                <li>✓ <strong>Long videos: 1h10, 2h &amp; up to 3h</strong></li>
+                <li>✓ Dedicated GPU cluster &amp; 24/7 VIP support</li>
+              </ul>
+            </div>
+            <a class="gold" style="background:var(--gold);color:#090b0e;text-align:center" href="https://flutterwave.com/pay/z3ehnlrm9dwb" target="_blank" rel="noopener">Select Enterprise ($10,000)</a>
+          </div>
         </div>
       </div>
     </section>
 
     <footer class="site-footer">
-      <div>© 2026 ABONA AI MEDIA • Autonomous 9:16 Video &amp; Support Studio</div>
+      <div>© 2026 ABONA AI MEDIA • Autonomous Video &amp; Support Studio</div>
       <div class="footer-links">
         <button type="button" onclick="openLegalModal('terms')">Terms of Service</button>
         <button type="button" onclick="openLegalModal('privacy')">Privacy Policy</button>
@@ -833,6 +871,34 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
     return email === CREATOR_EMAIL;
   }
 
+  function hasTwelveMinAccess() {
+    if (isCreatorAccount(currentUser)) return true;
+    const plan = String(userSubscription?.plan || "free").toLowerCase();
+    return userSubscription?.status === "active" && ["growth", "pro", "agency", "enterprise"].includes(plan);
+  }
+
+  function hasEnterpriseAccess() {
+    if (isCreatorAccount(currentUser)) return true;
+    const plan = String(userSubscription?.plan || "free").toLowerCase();
+    return userSubscription?.status === "active" && plan === "enterprise";
+  }
+
+  function validateDurationAccess(durationFormat) {
+    if (durationFormat === "long_12m" && !hasTwelveMinAccess()) {
+      return {
+        allowed: false,
+        message: "12-minute videos are available starting on the Growth ($199/mo) plan. Opening Plans & Billing..."
+      };
+    }
+    if ((durationFormat === "long_30m" || durationFormat === "ultra_long_1h10_3h") && !hasEnterpriseAccess()) {
+      return {
+        allowed: false,
+        message: "30-minute videos and long videos (1h10, 2h and up to 3h) require the Enterprise ($10,000/mo) plan. Opening Plans & Billing..."
+      };
+    }
+    return { allowed: true, message: "" };
+  }
+
   let authMode = "signin";
   let currentUser = null;
   let userVideosCache = [];
@@ -853,17 +919,17 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       title.textContent = "Privacy Policy — ABONA AI MEDIA";
       body.innerHTML = `
         <p><strong>1. Data We Collect:</strong> We collect your account email, authentication tokens via Supabase, video generation briefs, and optional OAuth/email credentials you explicitly connect.</p>
-        <p><strong>2. How We Use Your Data:</strong> Your data is used solely to generate 9:16 marketing videos, animate AI avatars, publish to your authorized social channels, and send automated customer support email replies on your behalf.</p>
+        <p><strong>2. How We Use Your Data:</strong> Your data is used solely to generate 9:16 marketing videos, long-form films, animate AI avatars, publish to your authorized social channels, and send automated customer support email replies on your behalf.</p>
         <p><strong>3. Security &amp; Third-Party APIs:</strong> Video and text prompts are processed via encrypted API connections (Gemini, Fal.ai, YouTube Data API). We never sell your personal or store data.</p>
         <p><strong>4. Your Rights:</strong> You may disconnect your social accounts, remove email credentials, or request account deletion at any time.</p>
       `;
     } else {
       title.textContent = "Terms of Service — ABONA AI MEDIA";
       body.innerHTML = `
-        <p><strong>1. Service Overview:</strong> ABONA AI MEDIA provides AI-powered 9:16 video ad generation, AI avatar customization, MCP connectors, and automated customer email replies.</p>
-        <p><strong>2. Free Trial &amp; Subscriptions:</strong> New accounts receive 1 complimentary test video credit. Paid plans ($49–$999/mo via Flutterwave) unlock recurring weekly video generation and full Avatars Studio access.</p>
-        <p><strong>3. Acceptable Use:</strong> You retain commercial rights to the ads you generate, provided your content complies with TikTok, YouTube, and applicable advertising laws (no impersonation without consent, fraud, or unlawful content).</p>
-        <p><strong>4. Service Availability:</strong> Rendering times depend on third-party GPU queues. Unused monthly credits reset according to your billing cycle.</p>
+        <p><strong>1. Service Overview:</strong> ABONA AI MEDIA provides AI-powered video generation (from seconds up to 3-hour films), AI avatar customization, MCP connectors, and automated customer email replies.</p>
+        <p><strong>2. Free Trial &amp; Subscriptions:</strong> New accounts receive 1 complimentary test video credit. Paid plans ($49–$10,000/mo via Flutterwave) unlock recurring video generation and Avatars Studio access; 12-minute videos start on Growth ($199/mo), while unlimited seconds &amp; minutes for 1 month, 30-minute videos, and long videos (1h10, 2h and up to 3h) are included in Enterprise ($10,000/mo).</p>
+        <p><strong>3. Acceptable Use:</strong> You retain commercial rights to the videos you generate, provided your content complies with TikTok, YouTube, and applicable advertising laws.</p>
+        <p><strong>4. Service Availability:</strong> Rendering times depend on third-party GPU queues and video duration. Unused monthly credits reset according to your billing cycle.</p>
       `;
     }
     modal.classList.remove("hidden");
@@ -873,7 +939,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
     document.getElementById("legalModal")?.classList.add("hidden");
   };
 
-  /* Avatar Studio State — Consistent Front & Back Identity */
+  /* Avatar Studio State */
   const PRESET_AVATARS = [
     {
       id: "preset-luna",
@@ -931,11 +997,11 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
   const HERO_BY_MODE = {
     ugc: {
       badge: "ABONA AI • CONVERSATIONAL STUDIO",
-      pill: "Live AI Chat • 9:16 Video • Email",
+      pill: "Live AI Chat • Seconds to 3h Video • Email",
       title: "Hi! What can I do for you?",
-      desc: "Chat with ABONA just like a real AI assistant. Ask questions, brainstorm ideas, or tell ABONA when to create your 9:16 video ad.",
-      promoTitle: "Automated 9:16 video ads & email support",
-      promoSub: "1 Free Test Video • Autopilot from $49/mo"
+      desc: "Chat with ABONA just like a real AI assistant. Ask questions, brainstorm ideas, or tell ABONA when to create your video.",
+      promoTitle: "Automated 9:16 video ads & long-form films up to 3 hours",
+      promoSub: "1 Free Test Video • Plans from $49/mo • Enterprise $10,000/mo (Unlimited Sec & Min for 1 Mo + 30m + 1h10, 2h & 3h)"
     },
     mcp: {
       badge: "MCP CONNECTOR • CLAUDE • GEMINI • GPT",
@@ -946,16 +1012,15 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       promoSub: "Instant API & Agent Workflow Integration"
     },
     showcase: {
-      badge: "DTC SHOWCASE • HIGH CONVERSION",
-      pill: "9:16 • Hooks • Auto-Publish",
+      badge: "DTC & CINEMA SHOWCASE • HIGH CONVERSION",
+      pill: "Sec • 12m • 30m • 1h10–3h Cinema",
       title: "Hi! What can I do for you?",
-      desc: "Launch scroll-stopping product hooks, luxury showcases, and before-after ads tailored for US, UK & EU e-commerce stores.",
-      promoTitle: "Scale your e-commerce creatives every week",
-      promoSub: "Up to 30 AI videos / week on Agency plan"
+      desc: "Launch scroll-stopping product hooks, luxury showcases, and long-form brand documentaries tailored for global audiences.",
+      promoTitle: "Scale your video production from seconds to 3h films",
+      promoSub: "Unlimited Sec & Min for 1 Mo + 30m + 1h10, 2h & 3h on Enterprise ($10,000/mo)"
     }
   };
 
-  /* Real Video & High-Res Visual Reels that auto-rotate smoothly on Home */
   const FEED_PRESETS = {
     ugc: [
       [
@@ -1106,7 +1171,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
 
     if (isCreatorAccount(currentUser)) {
       userSubscription = {
-        plan: "agency",
+        plan: "enterprise",
         status: "active",
         credits: 999999
       };
@@ -1122,7 +1187,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       if (subData) {
         if (isCreatorAccount(currentUser)) {
           userSubscription = {
-            plan: subData.plan || "agency",
+            plan: subData.plan || "enterprise",
             status: "active",
             credits: Math.max(Number(subData.credits || 0), 999999)
           };
@@ -1439,6 +1504,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
   document.getElementById("generateAvatarVideoBtn")?.addEventListener("click", async () => {
     if (!currentUser || !readyAvatar) return;
     const actionDesc = document.getElementById("avatarActionPrompt").value.trim();
+    const durationFormat = document.getElementById("avatarVideoFormat")?.value || "short_10_30s";
     const platform = document.getElementById("avatarVideoPlatform").value;
     const msgEl = document.getElementById("avatarActionMsg");
     const genBtn = document.getElementById("generateAvatarVideoBtn");
@@ -1449,9 +1515,17 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       return;
     }
 
+    const accessCheck = validateDurationAccess(durationFormat);
+    if (!accessCheck.allowed) {
+      msgEl.className = "auth-message error";
+      msgEl.textContent = accessCheck.message;
+      setTimeout(() => showPage("billing"), 900);
+      return;
+    }
+
     genBtn.disabled = true;
     msgEl.className = "auth-message";
-    msgEl.textContent = "Launching 9:16 video generation with your avatar on Fal.ai...";
+    msgEl.textContent = "Launching video generation with your avatar on Fal.ai...";
 
     try {
       const res = await fetch(`${ENGINE_URL}/api/avatar/generate-video`, {
@@ -1463,6 +1537,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
           front_image_url: readyAvatar.front,
           back_image_url: readyAvatar.back,
           action_description: actionDesc,
+          duration_format: durationFormat,
           target_platform: platform
         })
       });
@@ -1518,7 +1593,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
     if (explicitGenerate.test(t)) return true;
     if (brainstormOnly.test(t)) return false;
 
-    return /\b(génère|générer|crée|créer|lance|lancer|render|generate)\b/i.test(t) && /\b(vidéo|video|ad|pub|short|reel)\b/i.test(t);
+    return /\b(génère|générer|crée|créer|lance|lancer|render|generate)\b/i.test(t) && /\b(vidéo|video|ad|pub|short|reel|film)\b/i.test(t);
   }
 
   async function tryBackendChat(userText) {
@@ -1552,9 +1627,9 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
     const asksFeatures = /\b(fonctionnalit|feature|features|quoi comme|c'est quoi|ce quoi|tu fais quoi|what can you do|how it works|comment ça marche|comment ca marche|comment vous|comment tu|how do you work|help|aide)\b/i.test(lower);
     if (asksFeatures) {
       if (lang === "fr") {
-        return "Je fonctionne en deux temps : d'abord on discute librement de ton produit, de tes hooks ou de ta boutique sans rien lancer par surprise. Ensuite, quand tu me demandes de générer une vidéo 9:16, je prépare l'aperçu pour que tu puisses le valider ou le modifier avant publication.";
+        return "Je fonctionne en deux temps : d'abord on discute librement de ton produit, de tes hooks ou de ton projet sans rien lancer par surprise. Ensuite, quand tu me demandes de générer une vidéo (des secondes illimitées sur 1 mois, 30 min ou 1h10, 2h et jusqu'à 3h sur le plan Enterprise à $10,000/mois), je prépare l'aperçu pour validation avant publication.";
       }
-      return "I work in two steps: first we chat freely about your product, hooks, or store without triggering anything unexpected. Then, whenever you ask me to generate a 9:16 video, I create a preview so you can review or tweak it before publishing.";
+      return "I work in two steps: first we chat freely about your product, hooks, or project without triggering anything unexpected. Then, whenever you ask me to generate a video (unlimited seconds & minutes for 1 month, 30m, or 1h10, 2h and up to 3h films on the $10,000/mo Enterprise plan), I create a preview so you can review or tweak it before publishing.";
     }
 
     if (lang === "fr") {
@@ -1574,8 +1649,15 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
     thread.scrollTop = thread.scrollHeight;
   }
 
-  async function createAndLaunchVideoJob(ideaText) {
+  async function createAndLaunchVideoJob(ideaText, durationFormat = "short_10_30s") {
     if (!currentUser) return;
+    const accessCheck = validateDurationAccess(durationFormat);
+    if (!accessCheck.allowed) {
+      appendChatMessage("ai", escapeHtml(accessCheck.message));
+      showPage("billing");
+      return;
+    }
+
     const finalIdea = (ideaText && ideaText.trim()) || pendingDraftIdea || "9:16 product video ad";
     const autoTitle = finalIdea.split(/\s+/).slice(0, 5).join(" ") + (finalIdea.split(/\s+/).length > 5 ? "..." : "");
     const selectedStyle = document.getElementById("chatStyle")?.value || "UGC Testimonial (60s)";
@@ -1583,7 +1665,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
 
     const statusBubble = appendChatMessage(
       "ai",
-      `On it! Generating your 9:16 video preview for ${escapeHtml(targetPlatform)}...`
+      `On it! Generating your video preview (${escapeHtml(durationFormat)}) for ${escapeHtml(targetPlatform)}...`
     );
 
     try {
@@ -1591,13 +1673,13 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
         user_id: currentUser.id,
         product_name: autoTitle,
         product_description: finalIdea,
-        creative_direction: selectedStyle,
+        creative_direction: `${selectedStyle} [${durationFormat}]`,
         target_platform: targetPlatform
       }).select().single();
 
       if (error) throw error;
       if (data) {
-        triggerVideoGeneration(data, statusBubble);
+        triggerVideoGeneration({ ...data, duration_format: durationFormat }, statusBubble);
       }
       await loadAdBriefs();
     } catch (err) {
@@ -1630,10 +1712,10 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       if (sendBtn) sendBtn.disabled = true;
 
       if (isExplicitCreationRequest(text)) {
-        const launchMsg = "Got it—I'll launch your 9:16 video creation now.";
+        const launchMsg = "Got it—I'll launch your video creation now.";
         conversationHistory.push({ role: "assistant", content: launchMsg });
         appendHomeChatMessage("ai", launchMsg);
-        await createAndLaunchVideoJob(text);
+        await createAndLaunchVideoJob(text, "short_10_30s");
       } else {
         const backendReply = await tryBackendChat(text);
         const reply = backendReply || buildConversationalReply(text);
@@ -1714,7 +1796,6 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
     }
   }
 
-  /* Auto-rotate Home video showcases smoothly every 5.5 seconds */
   setInterval(() => {
     const overviewEl = document.getElementById("overview");
     if (!overviewEl || overviewEl.classList.contains("hidden")) return;
@@ -1782,7 +1863,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       signInTab.classList.add("active");
       signUpTab.classList.remove("active");
       authTitle.textContent = "Welcome back";
-      authCopy.textContent = "Sign in to claim your 1 free AI video ad & automate your TikTok & YouTube Shorts.";
+      authCopy.textContent = "Sign in to claim your 1 free AI video ad & automate your TikTok, YouTube Shorts & long-form productions.";
       passwordLabel.textContent = "Password";
       authPassword.autocomplete = "current-password";
       authSubmit.textContent = "Sign in";
@@ -1821,7 +1902,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
   function showDashboard(user) {
     currentUser = user;
     if (isCreatorAccount(user)) {
-      userSubscription = { plan: "agency", status: "active", credits: 999999 };
+      userSubscription = { plan: "enterprise", status: "active", credits: 999999 };
     }
     authScreen.style.display = "none";
     appShell.style.display = "grid";
@@ -1850,7 +1931,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       showPage("connections");
       if (msg) {
         msg.className = "auth-message success";
-        msg.textContent = "YouTube channel connected successfully! Confirmed videos will publish directly to your Shorts.";
+        msg.textContent = "YouTube channel connected successfully! Confirmed videos will publish directly to your channel.";
       }
     } else if (msg) {
       msg.className = "auth-message error";
@@ -2146,7 +2227,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
   window.confirmPublishVideo = async function (briefId, bubbleId) {
     const bubble = document.getElementById(bubbleId);
     if (bubble) {
-      bubble.innerHTML = `<div class="msg-meta">ABONA AI</div>Publishing your confirmed video to YouTube Shorts... ⏳`;
+      bubble.innerHTML = `<div class="msg-meta">ABONA AI</div>Publishing your confirmed video to YouTube... ⏳`;
     }
     try {
       const res = await fetch(`${ENGINE_URL}/api/publish-video`, {
@@ -2236,16 +2317,20 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          user_id: currentUser?.id || null,
           brief_id: brief.id,
           product_name: brief.product_name,
           product_description: brief.product_description,
           creative_direction: brief.creative_direction,
+          duration_format: brief.duration_format || "short_10_30s",
           target_platform: brief.target_platform
         })
       });
       const data = await res.json();
       if (data.ok) {
         pollVideoStatus(brief, statusBubble);
+      } else if (statusBubble) {
+        statusBubble.innerHTML = `<div class="msg-meta">ABONA AI</div><span style="color:var(--red)">${escapeHtml(data.error || "Could not start video generation.")}</span>`;
       }
     } catch (err) {
       console.error("Video engine error:", err);
@@ -2305,6 +2390,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
 
     detectLanguage(ideaText);
     const autoTitle = ideaText.split(/\s+/).slice(0, 5).join(" ") + (ideaText.split(/\s+/).length > 5 ? "..." : "");
+    const durationFormat = document.getElementById("videoDurationFormat")?.value || "short_10_30s";
     const selectedStyle = document.getElementById("chatStyle").value;
     const targetPlatform = document.getElementById("targetPlatform").value;
 
@@ -2319,9 +2405,17 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       return;
     }
 
+    const accessCheck = validateDurationAccess(durationFormat);
+    if (!accessCheck.allowed) {
+      appendChatMessage("ai", escapeHtml(accessCheck.message));
+      saveBriefBtn.disabled = false;
+      showPage("billing");
+      return;
+    }
+
     const statusBubble = appendChatMessage(
       "ai",
-      `Got it! Generating your 9:16 video preview for <strong>${escapeHtml(targetPlatform)}</strong>... ⏳`
+      `Got it! Generating your video preview (<strong>${escapeHtml(durationFormat)}</strong>) for <strong>${escapeHtml(targetPlatform)}</strong>... ⏳`
     );
 
     try {
@@ -2329,14 +2423,14 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
         user_id: currentUser.id,
         product_name: autoTitle,
         product_description: ideaText,
-        creative_direction: selectedStyle,
+        creative_direction: `${selectedStyle} [${durationFormat}]`,
         target_platform: targetPlatform
       }).select().single();
 
       if (error) throw error;
 
       if (data) {
-        triggerVideoGeneration(data, statusBubble);
+        triggerVideoGeneration({ ...data, duration_format: durationFormat }, statusBubble);
       }
 
       await loadAdBriefs();
