@@ -13,6 +13,11 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
+const SUPABASE_AUTH_KEY =
+  process.env.SUPABASE_ANON_KEY ||
+  process.env.SUPABASE_PUBLISHABLE_KEY ||
+  process.env.SUPABASE_SERVICE_ROLE_KEY;
+
 const YOUTUBE_REDIRECT_URI = "https://abona-ai-media.onrender.com/auth/youtube/callback";
 const FRONTEND_URL = "https://abona-ai-media.vercel.app";
 
@@ -31,7 +36,7 @@ app.post("/api/auth/login", async (req, res) => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "apikey": process.env.SUPABASE_SERVICE_ROLE_KEY
+        "apikey": SUPABASE_AUTH_KEY
       },
       body: JSON.stringify({ email, password })
     });
@@ -55,7 +60,7 @@ app.post("/api/auth/signup", async (req, res) => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "apikey": process.env.SUPABASE_SERVICE_ROLE_KEY
+        "apikey": SUPABASE_AUTH_KEY
       },
       body: JSON.stringify({ email, password, email_redirect_to: emailRedirectTo })
     });
