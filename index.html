@@ -140,7 +140,10 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
 .avatar-view-box img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar-view-tag{position:absolute;top:6px;left:6px;background:rgba(6,7,10,.78);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:999px}
 .avatar-editor-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
-.avatar-lock-card{background:linear-gradient(145deg,#191624,#0d0f16);border:1px solid #332d4a;border-radius:16px;padding:20px;text-align:center}
+.avatar-lock-banner{background:linear-gradient(145deg,#191624,#0d0f16);border:1px solid #332d4a;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.avatar-builder-banner{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 35%,#1a2234,#080a0f 70%);padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.avatar-ref-pair{display:flex;gap:8px}
+.avatar-ref-pair img{width:56px;height:72px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.2)}
 
 /* Floating bottom Discover apps pill */
 .discover-fab{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;background:var(--white);color:#090b0e;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 10px 26px rgba(0,0,0,.65)}
@@ -347,7 +350,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
         </form>
 
         <div class="home-quick-chips">
-          <button type="button" class="home-chip" onclick="quickHomeChat('Comment tu fonctionnes ?')">💬 Comment tu fonctionnes ?</button>
+          <button type="button" class="home-chip" onclick="quickHomeChat('How do you work?')">💬 How do you work?</button>
           <button type="button" class="home-chip" onclick="quickHomeChat('Give me 3 viral hook ideas for a product video')">✍️ Hook ideas</button>
           <button type="button" class="home-chip" onclick="quickHomeChat('Generate a 9:16 video ad for my product')">🎬 Generate video</button>
           <button type="button" class="home-chip" onclick="quickHomeChat('How does automated email support work?')">📩 Auto email</button>
@@ -358,7 +361,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
         <button type="button" class="quick-item" onclick="showPage('avatars')">
           <span class="quick-circle">◉</span>
           <strong>Avatars</strong>
-          <small>Face &amp; Back</small>
+          <small>Front &amp; Back</small>
         </button>
         <button type="button" class="quick-item" onclick="showPage('create')">
           <span class="quick-circle">🎥</span>
@@ -424,14 +427,14 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
       </div>
     </section>
 
-    <!-- AVATAR STUDIO (ALEXYA AI STYLE + FAL.AI) -->
+    <!-- AVATAR STUDIO (ENGLISH + VISUAL SHOWCASE + FAL.AI) -->
     <section id="avatars" class="page hidden">
       <div class="card">
         <div class="avatar-top-bar">
           <div>
-            <span class="spotlight-tag">FAL.AI AVATAR BUILDER • FACE &amp; BACK</span>
+            <span class="spotlight-tag">FAL.AI AVATAR BUILDER • FRONT &amp; BACK</span>
             <h3 style="margin-top:6px">Avatars Studio</h3>
-            <p class="muted" style="font-size:12px;margin:0">Choisis une femme ou un homme, décris tes modifications à ABONA AI, clique sur <strong>Prêt</strong>, puis décris ce que fait ton avatar.</p>
+            <p class="muted" style="font-size:12px;margin:0">Choose a female or male reference, describe your changes to ABONA AI, click <strong>Ready</strong>, and describe what your avatar does.</p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="avatar-credits-pill" id="avatarCreditsBadge">0 credits</span>
@@ -439,81 +442,97 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
           </div>
         </div>
 
-        <!-- Subscription Lock Screen -->
-        <div id="avatarSubscriptionLock" class="avatar-lock-card hidden">
-          <span class="spotlight-tag">ABONNEMENT REQUIS</span>
-          <h3 style="font-size:18px;margin:8px 0 6px">Débloque la création &amp; l'animation d'Avatars IA</h3>
-          <p class="muted" style="max-width:480px;margin:0 auto 14px;font-size:12.5px">
-            L'accès aux avatars personnalisés (vue Face + Dos, modification par description à ABONA AI et génération vidéo avec ton avatar) est réservé aux membres abonnés.
-          </p>
-          <button type="button" class="gold" onclick="showPage('billing')">Voir les abonnements (à partir de $49/mo) ↗</button>
+        <!-- Subscription Notice Banner (Always keeps visual gallery visible below) -->
+        <div id="avatarSubscriptionLock" class="avatar-lock-banner hidden">
+          <div>
+            <span class="spotlight-tag">SUBSCRIPTION REQUIRED TO GENERATE</span>
+            <div style="font-size:14px;font-weight:800;margin-top:4px">Unlock AI Avatar Creation &amp; Video Animation</div>
+            <div class="muted" style="font-size:12px">Explore our Front &amp; Back studio avatars below. Subscribe to customize your own and generate 9:16 videos.</div>
+          </div>
+          <button type="button" class="gold" onclick="showPage('billing')">View Plans (from $49/mo) ↗</button>
         </div>
 
-        <!-- Unlocked Avatar Content -->
+        <!-- Reference Builder Showcase Banner (Like Image 4) -->
+        <div class="avatar-builder-banner">
+          <div>
+            <span class="badge" style="margin:0 0 6px">● Build avatars with AI</span>
+            <h4 style="margin:0 0 4px;font-size:16px">AI Avatar Builder — Choose Your Reference</h4>
+            <p class="muted" style="font-size:12px;margin:0;max-width:460px">Choose style, body &amp; outfit. ABONA AI generates both <strong>Front</strong> and <strong>Back</strong> studio views before animating your 9:16 video.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div class="avatar-ref-pair">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Female Reference">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80" alt="Male Reference">
+            </div>
+            <button type="button" class="secondary" id="tryBuilderBtn">Create my own</button>
+          </div>
+        </div>
+
+        <!-- Always Visible Avatar Gallery (Front & Back Dual View like Images 2 & 3) -->
         <div id="avatarUnlockedContent">
           <div class="avatar-filters" id="avatarFilterBar">
             <button type="button" class="filter-chip active" data-filter="all">All</button>
-            <button type="button" class="filter-chip" data-filter="female">Femmes</button>
-            <button type="button" class="filter-chip" data-filter="male">Hommes</button>
-            <button type="button" class="filter-chip" data-filter="mine">Mes Avatars</button>
+            <button type="button" class="filter-chip" data-filter="female">Women</button>
+            <button type="button" class="filter-chip" data-filter="male">Men</button>
+            <button type="button" class="filter-chip" data-filter="mine">My Avatars</button>
           </div>
 
           <div class="avatar-grid" id="avatarGalleryGrid"></div>
 
-          <!-- Step 1 & 2: Customize Avatar (Face + Back) & Click "Prêt" -->
+          <!-- Step 1 & 2: Customize Avatar (Front + Back) & Click "Ready" -->
           <div class="avatar-editor-box hidden" id="avatarCustomizePanel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
               <div>
-                <span class="badge" style="margin:0">ÉTAPE 1 • MODIFICATION AVATAR (FACE + DOS)</span>
-                <h4 id="customizeTitle" style="margin:4px 0 0;font-size:15px">Personnaliser l'avatar</h4>
+                <span class="badge" style="margin:0">STEP 1 • CUSTOMIZE AVATAR (FRONT + BACK)</span>
+                <h4 id="customizeTitle" style="margin:4px 0 0;font-size:15px">Customize Avatar</h4>
               </div>
-              <button type="button" class="secondary" id="closeCustomizeBtn">Fermer</button>
+              <button type="button" class="secondary" id="closeCustomizeBtn">Close</button>
             </div>
 
             <div class="avatar-dual-view" style="max-width:420px;margin-bottom:12px">
               <div class="avatar-view-box">
-                <span class="avatar-view-tag">Face</span>
+                <span class="avatar-view-tag">Front</span>
                 <img id="previewFrontImg" src="" alt="Front view">
               </div>
               <div class="avatar-view-box">
-                <span class="avatar-view-tag">Dos</span>
+                <span class="avatar-view-tag">Back</span>
                 <img id="previewBackImg" src="" alt="Back view">
               </div>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
               <div>
-                <label class="auth-label" for="avatarNameInput">Nom de l'avatar</label>
-                <input id="avatarNameInput" class="field" type="text" placeholder="Ex. Luna, Alex...">
+                <label class="auth-label" for="avatarNameInput">Avatar Name</label>
+                <input id="avatarNameInput" class="field" type="text" placeholder="e.g., Luna, Jessica, Marcus...">
               </div>
               <div>
-                <label class="auth-label" for="avatarGenderSelect">Genre</label>
+                <label class="auth-label" for="avatarGenderSelect">Gender</label>
                 <select id="avatarGenderSelect" class="field">
-                  <option value="female">Femme</option>
-                  <option value="male">Homme</option>
+                  <option value="female">Woman</option>
+                  <option value="male">Man</option>
                 </select>
               </div>
             </div>
 
-            <label class="auth-label" for="avatarModPrompt">Décris à ABONA AI ce que tu veux modifier (forme, courbes, fessiers, tenue, style...)</label>
-            <textarea id="avatarModPrompt" class="field" rows="2" placeholder="Ex. Silhouette plus athlétique, hanches et fessiers plus galbés, tenue fitness noire..."></textarea>
+            <label class="auth-label" for="avatarModPrompt">Describe to ABONA AI what you want to change (body shape, curves, outfit, hair, studio style...)</label>
+            <textarea id="avatarModPrompt" class="field" rows="2" placeholder="e.g., Athletic sculpted silhouette, black fitted activewear, soft studio lighting..."></textarea>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="secondary" id="applyAvatarModBtn">✦ Modifier avec ABONA AI (Fal.ai)</button>
-              <button type="button" class="gold" id="avatarReadyBtn">Prêt ✓ (Valider l'avatar)</button>
+              <button type="button" class="secondary" id="applyAvatarModBtn">✦ Modify with ABONA AI (Fal.ai)</button>
+              <button type="button" class="gold" id="avatarReadyBtn">Ready ✓ (Confirm Avatar)</button>
             </div>
             <div id="avatarCustomizeMsg" class="auth-message" role="status"></div>
           </div>
 
           <!-- Step 3: Avatar is Ready -> Describe what the avatar does & Generate -->
           <div class="avatar-editor-box hidden" id="avatarActionPanel" style="border-color:var(--lime)">
-            <span class="badge" style="margin:0">ÉTAPE 2 • AVATAR PRÊT</span>
-            <h4 id="readyAvatarHeading" style="margin:6px 0 4px;font-size:16px">Que fait ton avatar ?</h4>
+            <span class="badge" style="margin:0">STEP 2 • AVATAR READY</span>
+            <h4 id="readyAvatarHeading" style="margin:6px 0 4px;font-size:16px">What is your avatar doing?</h4>
             <p class="muted" style="font-size:12px;margin:0 0 10px">
-              Ton avatar est prêt. Décris précisément l'action ou la scène de ton avatar et clique sur <strong>Générer →</strong>.
+              Your avatar is ready. Describe the exact scene or action and click <strong>Generate →</strong>.
             </p>
 
-            <textarea id="avatarActionPrompt" class="field" rows="3" placeholder="Ex. Elle marche dans un studio moderne et présente le produit face caméra en souriant..."></textarea>
+            <textarea id="avatarActionPrompt" class="field" rows="3" placeholder="e.g., Walking into a bright modern studio, smiling at the camera and presenting the product..."></textarea>
 
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
               <select id="avatarVideoPlatform" class="chat-select">
@@ -521,7 +540,7 @@ main{padding:10px 16px 72px;max-width:1280px;width:100%;margin:auto;position:rel
                 <option value="TikTok Only (9:16)">Post to: TikTok Only</option>
                 <option value="YouTube Shorts Only (9:16)">Post to: YouTube Shorts Only</option>
               </select>
-              <button type="button" class="gold" id="generateAvatarVideoBtn">Générer →</button>
+              <button type="button" class="gold" id="generateAvatarVideoBtn">Generate →</button>
             </div>
             <div id="avatarActionMsg" class="auth-message" role="status"></div>
           </div>
@@ -659,11 +678,11 @@ Auth: Bearer / Account Session</div>
 
       <div class="card" style="margin-top:10px;">
         <h3>Auto-Reply Email Support</h3>
-        <p class="muted" style="font-size:12px;margin:0">Connecte l'email de ta boutique : ABONA l'enregistre et répond automatiquement à chaque message client.</p>
-        <input id="clientEmailInput" class="field" type="email" placeholder="contact@taboutique.com">
-        <input id="clientAppPassInput" class="field" type="password" placeholder="App Password (16 lettres Gmail)">
-        <textarea id="storeContextInput" class="field" rows="3" placeholder="Infos boutique : délais de livraison, politique de retour, produits..."></textarea>
-        <button id="connectEmailBtn" type="button" class="gold" style="width:100%;" onclick="connectClientEmail()">Connecter ABONA à l'email</button>
+        <p class="muted" style="font-size:12px;margin:0">Connect your store email so ABONA automatically replies to every customer inquiry 24/7.</p>
+        <input id="clientEmailInput" class="field" type="email" placeholder="support@yourstore.com">
+        <input id="clientAppPassInput" class="field" type="password" placeholder="Gmail App Password (16 characters)">
+        <textarea id="storeContextInput" class="field" rows="3" placeholder="Store details: shipping times, return policy, products..."></textarea>
+        <button id="connectEmailBtn" type="button" class="gold" style="width:100%;" onclick="connectClientEmail()">Connect ABONA to Email</button>
         <div id="emailConnectedBadge" class="hidden" style="margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(92,224,158,0.12);border:1px solid rgba(92,224,158,0.35);color:var(--green);font-size:12px;font-weight:600;"></div>
         <div id="emailConnectStatus" style="margin-top:8px;font-size:12px;color:var(--red);"></div>
       </div>
@@ -774,7 +793,7 @@ Auth: Bearer / Account Session</div>
     { role: "assistant", content: "Hi! What can I do for you?" }
   ];
 
-  /* Avatar Studio State (Alexya AI style + Fal.ai) */
+  /* Avatar Studio State (English + Front & Back Dual View + Fal.ai) */
   const PRESET_AVATARS = [
     {
       id: "preset-luna",
@@ -785,12 +804,20 @@ Auth: Bearer / Account Session</div>
       desc: "Curly warm hair, studio fitness & lifestyle model"
     },
     {
-      id: "preset-lina",
-      name: "Lina",
+      id: "preset-jessica",
+      name: "Jessica",
       gender: "female",
       front: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
       back: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80",
-      desc: "Modern editorial look, sculpted silhouette"
+      desc: "Modern studio look, sculpted activewear silhouette"
+    },
+    {
+      id: "preset-lina",
+      name: "Lina",
+      gender: "female",
+      front: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
+      back: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=600&q=80",
+      desc: "Editorial beauty & wellness brand spokesperson"
     },
     {
       id: "preset-marcus",
@@ -813,8 +840,8 @@ Auth: Bearer / Account Session</div>
   let userSubscription = { plan: "free", status: "inactive", credits: 0 };
   let savedCustomAvatars = [];
   let activeAvatarFilter = "all";
-  let editingAvatar = null; // { id, name, gender, front, back, prompt_description }
-  let readyAvatar = null;   // validated avatar ready for action video generation
+  let editingAvatar = null;
+  let readyAvatar = null;
 
   const HERO_BY_MODE = {
     ugc: {
@@ -869,7 +896,6 @@ Auth: Bearer / Account Session</div>
     if (!currentUser) return;
     const creditsBadge = document.getElementById("avatarCreditsBadge");
     const lockEl = document.getElementById("avatarSubscriptionLock");
-    const unlockedEl = document.getElementById("avatarUnlockedContent");
 
     try {
       const { data: subData } = await supabaseClient
@@ -892,14 +918,9 @@ Auth: Bearer / Account Session</div>
     }
 
     const hasActiveSub = userSubscription.status === "active";
-    if (!hasActiveSub) {
-      if (lockEl) lockEl.classList.remove("hidden");
-      if (unlockedEl) unlockedEl.classList.add("hidden");
-      return;
+    if (lockEl) {
+      lockEl.classList.toggle("hidden", hasActiveSub);
     }
-
-    if (lockEl) lockEl.classList.add("hidden");
-    if (unlockedEl) unlockedEl.classList.remove("hidden");
 
     try {
       const { data: avatarsData } = await supabaseClient
@@ -938,7 +959,7 @@ Auth: Bearer / Account Session</div>
     });
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<p class="muted">Aucun avatar dans cette catégorie pour le moment. Clique sur "+ New avatar" pour en créer un.</p>`;
+      grid.innerHTML = `<p class="muted">No avatars in this category yet. Click "+ New avatar" to create one.</p>`;
       return;
     }
 
@@ -946,23 +967,23 @@ Auth: Bearer / Account Session</div>
       <div class="avatar-card">
         <div class="avatar-dual-view">
           <div class="avatar-view-box">
-            <span class="avatar-view-tag">Face</span>
+            <span class="avatar-view-tag">Front</span>
             <img src="${escapeHtml(av.front)}" alt="${escapeHtml(av.name)} front">
           </div>
           <div class="avatar-view-box">
-            <span class="avatar-view-tag">Dos</span>
+            <span class="avatar-view-tag">Back</span>
             <img src="${escapeHtml(av.back)}" alt="${escapeHtml(av.name)} back">
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div>
             <strong>${escapeHtml(av.name)}</strong>
-            <span class="badge" style="margin-left:6px">${av.gender === "male" ? "Homme" : "Femme"}</span>
+            <span class="badge" style="margin-left:6px">${av.gender === "male" ? "Man" : "Woman"}</span>
             <div class="muted" style="font-size:11px;margin-top:2px">${escapeHtml(av.desc || "")}</div>
           </div>
           <div style="display:flex;gap:6px">
-            <button type="button" class="secondary" onclick="selectAvatarToCustomize('${escapeHtml(av.id)}')">Modifier</button>
-            <button type="button" class="gold" onclick="quickUseAvatarReady('${escapeHtml(av.id)}')">Prêt ✓</button>
+            <button type="button" class="secondary" onclick="selectAvatarToCustomize('${escapeHtml(av.id)}')">Customize</button>
+            <button type="button" class="gold" onclick="quickUseAvatarReady('${escapeHtml(av.id)}')">Ready ✓</button>
           </div>
         </div>
       </div>
@@ -975,7 +996,16 @@ Auth: Bearer / Account Session</div>
     return PRESET_AVATARS.find(a => a.id === id) || PRESET_AVATARS[0];
   }
 
+  function ensureActiveSubscription() {
+    if (userSubscription.status !== "active") {
+      showPage("billing");
+      return false;
+    }
+    return true;
+  }
+
   window.selectAvatarToCustomize = function (avatarId) {
+    if (!ensureActiveSubscription()) return;
     const av = findAvatarById(avatarId);
     editingAvatar = {
       id: av.id,
@@ -991,7 +1021,7 @@ Auth: Bearer / Account Session</div>
     if (actionPanel) actionPanel.classList.add("hidden");
     if (panel) panel.classList.remove("hidden");
 
-    document.getElementById("customizeTitle").textContent = `Personnaliser : ${av.name}`;
+    document.getElementById("customizeTitle").textContent = `Customize: ${av.name}`;
     document.getElementById("avatarNameInput").value = av.isMine ? av.name : `${av.name} Custom`;
     document.getElementById("avatarGenderSelect").value = av.gender || "female";
     document.getElementById("avatarModPrompt").value = "";
@@ -1002,6 +1032,7 @@ Auth: Bearer / Account Session</div>
   };
 
   window.quickUseAvatarReady = function (avatarId) {
+    if (!ensureActiveSubscription()) return;
     const av = findAvatarById(avatarId);
     readyAvatar = {
       name: av.name,
@@ -1018,7 +1049,7 @@ Auth: Bearer / Account Session</div>
     const actionPanel = document.getElementById("avatarActionPanel");
     const heading = document.getElementById("readyAvatarHeading");
     const msg = document.getElementById("avatarActionMsg");
-    if (heading) heading.textContent = `Que fait ton avatar (${readyAvatar.name}) ?`;
+    if (heading) heading.textContent = `What is your avatar (${readyAvatar.name}) doing?`;
     if (msg) msg.textContent = "";
     if (actionPanel) {
       actionPanel.classList.remove("hidden");
@@ -1026,11 +1057,8 @@ Auth: Bearer / Account Session</div>
     }
   }
 
-  document.getElementById("newAvatarBtn")?.addEventListener("click", () => {
-    if (userSubscription.status !== "active") {
-      showPage("billing");
-      return;
-    }
+  function openNewAvatarBuilder() {
+    if (!ensureActiveSubscription()) return;
     const base = PRESET_AVATARS[0];
     editingAvatar = {
       id: "new-" + Date.now(),
@@ -1044,14 +1072,18 @@ Auth: Bearer / Account Session</div>
     const actionPanel = document.getElementById("avatarActionPanel");
     if (actionPanel) actionPanel.classList.add("hidden");
     if (panel) panel.classList.remove("hidden");
-    document.getElementById("customizeTitle").textContent = "Créer un nouvel avatar";
+    document.getElementById("customizeTitle").textContent = "Create New Avatar";
     document.getElementById("avatarNameInput").value = "";
     document.getElementById("avatarGenderSelect").value = "female";
     document.getElementById("avatarModPrompt").value = "";
     document.getElementById("previewFrontImg").src = base.front;
     document.getElementById("previewBackImg").src = base.back;
     document.getElementById("avatarCustomizeMsg").textContent = "";
-  });
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  document.getElementById("newAvatarBtn")?.addEventListener("click", openNewAvatarBuilder);
+  document.getElementById("tryBuilderBtn")?.addEventListener("click", openNewAvatarBuilder);
 
   document.getElementById("closeCustomizeBtn")?.addEventListener("click", () => {
     document.getElementById("avatarCustomizePanel")?.classList.add("hidden");
@@ -1076,13 +1108,13 @@ Auth: Bearer / Account Session</div>
 
     if (!modText) {
       msgEl.className = "auth-message error";
-      msgEl.textContent = "Décris d'abord ce que tu veux modifier à ABONA AI.";
+      msgEl.textContent = "Please describe what you want to change first.";
       return;
     }
 
     btnEl.disabled = true;
     msgEl.className = "auth-message";
-    msgEl.textContent = "ABONA AI (Fal.ai) génère les vues Face et Dos modifiées...";
+    msgEl.textContent = "ABONA AI (Fal.ai) is updating Front & Back views...";
 
     try {
       const res = await fetch(`${ENGINE_URL}/api/avatar/customize`, {
@@ -1099,7 +1131,7 @@ Auth: Bearer / Account Session</div>
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Erreur lors de la modification avec Fal.ai");
+        throw new Error(data.error || "Error updating avatar with Fal.ai");
       }
 
       if (data.front_image_url) {
@@ -1115,7 +1147,7 @@ Auth: Bearer / Account Session</div>
       editingAvatar.desc = modText;
 
       msgEl.className = "auth-message success";
-      msgEl.textContent = "✓ Aperçu Face & Dos mis à jour ! Clique sur 'Prêt ✓' quand ça te convient.";
+      msgEl.textContent = "✓ Front & Back previews updated! Click 'Ready ✓' when satisfied.";
     } catch (err) {
       msgEl.className = "auth-message error";
       msgEl.textContent = "✗ " + err.message;
@@ -1165,7 +1197,7 @@ Auth: Bearer / Account Session</div>
     } catch (err) {
       if (msgEl) {
         msgEl.className = "auth-message error";
-        msgEl.textContent = "✗ Impossible d'enregistrer l'avatar : " + err.message;
+        msgEl.textContent = "✗ Could not save avatar: " + err.message;
       }
     } finally {
       readyBtn.disabled = false;
@@ -1181,13 +1213,13 @@ Auth: Bearer / Account Session</div>
 
     if (!actionDesc) {
       msgEl.className = "auth-message error";
-      msgEl.textContent = "Décris ce que fait ton avatar avant de cliquer sur Générer.";
+      msgEl.textContent = "Please describe what your avatar is doing before clicking Generate.";
       return;
     }
 
     genBtn.disabled = true;
     msgEl.className = "auth-message";
-    msgEl.textContent = "Lancement de la génération vidéo 9:16 avec ton avatar sur Fal.ai...";
+    msgEl.textContent = "Launching 9:16 video generation with your avatar on Fal.ai...";
 
     try {
       const res = await fetch(`${ENGINE_URL}/api/avatar/generate-video`, {
@@ -1204,7 +1236,7 @@ Auth: Bearer / Account Session</div>
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Erreur lors de la génération vidéo");
+        throw new Error(data.error || "Error launching video generation");
       }
 
       if (typeof data.remaining_credits === "number") {
@@ -1214,7 +1246,7 @@ Auth: Bearer / Account Session</div>
       }
 
       msgEl.className = "auth-message success";
-      msgEl.textContent = "✓ Vidéo lancée ! Tu peux suivre sa progression dans 'My videos'.";
+      msgEl.textContent = "✓ Video launched! Track progress in 'My videos'.";
       document.getElementById("avatarActionPrompt").value = "";
       await loadAdBriefs();
     } catch (err) {
@@ -1624,9 +1656,9 @@ Auth: Bearer / Account Session</div>
         if (contextInput && !contextInput.value && data.store_context) contextInput.value = data.store_context;
         if (badge) {
           badge.classList.remove("hidden");
-          badge.textContent = `✓ ${data.email} connecté et enregistré — ABONA répond automatiquement`;
+          badge.textContent = `✓ ${data.email} connected & active — ABONA replies automatically`;
         }
-        if (btn) btn.textContent = "Mettre à jour la connexion";
+        if (btn) btn.textContent = "Update Email Connection";
       }
     } catch (_) {}
   }
@@ -1818,13 +1850,13 @@ Auth: Bearer / Account Session</div>
     }
 
     if (!currentUser || !email_address || !app_password) {
-      if (statusEl) statusEl.textContent = "Renseigne ton email et ton App Password.";
+      if (statusEl) statusEl.textContent = "Please enter your email address and App Password.";
       return;
     }
 
     if (btnEl) {
       btnEl.disabled = true;
-      btnEl.textContent = "Connexion en cours...";
+      btnEl.textContent = "Connecting...";
     }
 
     try {
@@ -1835,21 +1867,21 @@ Auth: Bearer / Account Session</div>
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Erreur de connexion");
+        throw new Error(data.error || "Connection error");
       }
 
       if (badgeEl) {
         badgeEl.classList.remove("hidden");
-        badgeEl.textContent = `✓ ${email_address} connecté et enregistré — ABONA répond automatiquement`;
+        badgeEl.textContent = `✓ ${email_address} connected & active — ABONA replies automatically`;
       }
-      if (btnEl) btnEl.textContent = "Mettre à jour la connexion";
+      if (btnEl) btnEl.textContent = "Update Email Connection";
     } catch (err) {
       if (badgeEl) badgeEl.classList.add("hidden");
       if (statusEl) {
         statusEl.style.color = "var(--red)";
         statusEl.textContent = "✗ " + err.message;
       }
-      if (btnEl) btnEl.textContent = "Connecter ABONA à l'email";
+      if (btnEl) btnEl.textContent = "Connect ABONA to Email";
     } finally {
       if (btnEl) btnEl.disabled = false;
     }
