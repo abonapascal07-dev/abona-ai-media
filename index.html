@@ -818,6 +818,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bsvLU3PMfiprQ0rgGxMdIA_lOu8F2vh";
   const REDIRECT_URL = "https://abona-ai-media.vercel.app/";
   const ENGINE_URL = "https://abona-ai-media.onrender.com";
+  const CREATOR_EMAIL = "abonapascal07@gmail.com";
 
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: {
@@ -826,6 +827,11 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       detectSessionInUrl: true
     }
   });
+
+  function isCreatorAccount(user) {
+    const email = (user?.email || currentUser?.email || "").toLowerCase().trim();
+    return email === CREATOR_EMAIL;
+  }
 
   let authMode = "signin";
   let currentUser = null;
@@ -1098,6 +1104,14 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
     const creditsBadge = document.getElementById("avatarCreditsBadge");
     const lockEl = document.getElementById("avatarSubscriptionLock");
 
+    if (isCreatorAccount(currentUser)) {
+      userSubscription = {
+        plan: "agency",
+        status: "active",
+        credits: 999999
+      };
+    }
+
     try {
       const { data: subData } = await supabaseClient
         .from("user_subscriptions")
@@ -1106,11 +1120,19 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
         .maybeSingle();
 
       if (subData) {
-        userSubscription = {
-          plan: subData.plan || "free",
-          status: subData.status || "inactive",
-          credits: Number(subData.credits || 0)
-        };
+        if (isCreatorAccount(currentUser)) {
+          userSubscription = {
+            plan: subData.plan || "agency",
+            status: "active",
+            credits: Math.max(Number(subData.credits || 0), 999999)
+          };
+        } else {
+          userSubscription = {
+            plan: subData.plan || "free",
+            status: subData.status || "inactive",
+            credits: Number(subData.credits || 0)
+          };
+        }
       }
     } catch (_) {}
 
@@ -1118,7 +1140,7 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       creditsBadge.textContent = `${userSubscription.credits} credits`;
     }
 
-    const hasActiveSub = userSubscription.status === "active";
+    const hasActiveSub = isCreatorAccount(currentUser) || userSubscription.status === "active";
     if (lockEl) {
       lockEl.classList.toggle("hidden", hasActiveSub);
     }
@@ -1199,6 +1221,13 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
   }
 
   function ensureActiveSubscription() {
+    if (isCreatorAccount(currentUser)) {
+      userSubscription.status = "active";
+      if (!userSubscription.credits || userSubscription.credits < 100) {
+        userSubscription.credits = 999999;
+      }
+      return true;
+    }
     if (userSubscription.status !== "active") {
       showPage("billing");
       return false;
@@ -1443,7 +1472,9 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       }
 
       if (typeof data.remaining_credits === "number") {
-        userSubscription.credits = data.remaining_credits;
+        userSubscription.credits = isCreatorAccount(currentUser)
+          ? Math.max(data.remaining_credits, 999999)
+          : data.remaining_credits;
         const badge = document.getElementById("avatarCreditsBadge");
         if (badge) badge.textContent = `${userSubscription.credits} credits`;
       }
@@ -1789,6 +1820,9 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
 
   function showDashboard(user) {
     currentUser = user;
+    if (isCreatorAccount(user)) {
+      userSubscription = { plan: "agency", status: "active", credits: 999999 };
+    }
     authScreen.style.display = "none";
     appShell.style.display = "grid";
     accountEmailEl.textContent = user.email || "My account";
@@ -2343,8 +2377,13 @@ Protocol: JSON-RPC 2.0 HTTP POST</div>
       renderHomeFeed(currentHomeMode, false);
 
       statSavedBriefs.textContent = String(items.length);
-      statTrialCredit.textContent = "Used (1/1)";
-      statTrialCredit.style.color = "var(--gold)";
+      if (isCreatorAccount(currentUser)) {
+        statTrialCredit.textContent = "Unlimited (Creator)";
+        statTrialCredit.style.color = "var(--lime)";
+      } else {
+        statTrialCredit.textContent = "Used (1/1)";
+        statTrialCredit.style.color = "var(--gold)";
+      }
 
       overviewRecentList.innerHTML = items.slice(0, 3).map(item => `
         <div class="social">
